@@ -1,0 +1,150 @@
+# AI 使用紀錄（Prompt / Problem / Solving）
+
+本專題依老師規定允許使用 AI 完成。使用工具：**Claude Code**。
+每一筆紀錄包含：我給 AI 的指令（Prompt）、過程遇到的問題（Problem）、最後的解法（Solving）。
+網站上的版本在「關於」頁面（`/about#ai-log`），資料來源是 `public/data/ai-log.json`。
+
+## 01. 把老師的所有規定塞進一個能部署的專案
+
+**階段：** 企劃 / 架構　**標籤：** Express、NeDB、架構
+
+**Prompt**
+
+> 網站設計期末「讓路給行人」（一中商圈違停宣導網站，個人作業）。一定要有：Express + NeDB 後端、Three.js 和 Leaflet、RWD、Vue 3 接資料庫、GSAP ScrollTrigger、AI 使用紀錄，最後放 GitHub 並部署到 Render。6 個頁面，collections：hotspots、parkingLots、feedback。
+
+**Problem**
+
+需求很多（Vue、Three.js、Leaflet、GSAP），如果用 CDN，Render 上線後依賴外部服務；如果用 Vite 打包，又多一層建置步驟，Render 部署容易出錯。
+
+**Solving**
+
+所有函式庫用 npm 安裝，Express 直接把 `node_modules` 裡的檔案掛在 `/vendor/*`，前端用 `importmap` 載入 ES Module。不用打包、不用 CDN，`npm start` 就能跑，Render 只要 build: `npm install`。
+
+---
+
+## 02. 上一版太醜：重新定義「道路標線」視覺語言
+
+**階段：** 視覺設計　**標籤：** Design、Typography、CSSDA
+
+**Prompt**
+
+> 上一版設計太醜，這次請把視覺品質放第一，參考 CSS Design Awards 等級的網站（例如 Agrumea Farm、Infia City、Map of Myth、Explore Washington Park）。色彩：深色柏油 #1F2328、紅線 #D7263D、綠 #24794A、白；字體 Noto Sans TC、Bebas Neue、JetBrains Mono。
+
+**Problem**
+
+紅綠白配色很容易變成「交通警示牌」的廉價感；三種字體混用如果沒有規則會很亂。
+
+**Solving**
+
+訂出用色規則：紅色只代表「危險／違規」，綠色只代表「解法／停車場」，其他都是柏油與白。字體分工：Bebas Neue 做超大英文標題、Noto Sans TC 900 做中文標題、JetBrains Mono 做座標、編號這類「資料標籤」。再加上柏油顆粒材質、斑馬線頁面轉場、跟著游標的預覽卡片和 12 欄格線，讓畫面有雜誌感。
+
+---
+
+## 03. 可以旋轉、也可以「玩」的 3D 路口（加分項）
+
+**階段：** Three.js　**標籤：** Three.js、互動、加分
+
+**Prompt**
+
+> 加分項可以做能旋轉的互動 3D。
+
+**Problem**
+
+只是會轉的模型太無聊；而且 OrbitControls 在手機上會吃掉手指往下滑的手勢，使用者會被困在首頁滑不下去。另外拖曳旋轉和點擊選取會互相干擾。
+
+**Solving**
+
+做成小遊戲：路口有 3 台違停車輛，點擊就會被「拖吊」飛走，斑馬線上的行人會從「繞進車道（紅）」變成「安全直行（綠）」。用 pointerdown/pointerup 移動距離小於 6px 判斷是點擊不是拖曳。手機版預設 `touch-action: pan-y` 不攔截捲動，按「啟用旋轉」才交給 3D。
+
+---
+
+## 04. 新版 Three.js 的棄用警告
+
+**階段：** Three.js　**標籤：** Three.js、Debug
+
+**Prompt**
+
+> 用 Playwright 開首頁截圖檢查，並列出 console 錯誤。
+
+**Problem**
+
+Three.js r187 在 console 出現警告：`THREE.Clock` 已棄用、`PCFSoftShadowMap` 已被移除。
+
+**Solving**
+
+陰影改用 `PCFShadowMap`；時間計算改用 `performance.now()` 自己算 delta，順便讓「畫面離開視窗就暫停渲染」的邏輯更單純（IntersectionObserver 控制 pause / resume）。
+
+---
+
+## 05. 中文逐字動畫：標點跑到行首、多出空白
+
+**階段：** GSAP　**標籤：** GSAP、ScrollTrigger、中文排版
+
+**Prompt**
+
+> 截圖檢查首頁宣言段落（捲動時一個字一個字亮起）。
+
+**Problem**
+
+把每個中文字包成 `inline-block` 後，瀏覽器的避頭尾規則失效，「、」跑到行首；HTML 原始碼裡的換行也被當成空白，句子中間出現奇怪的空格。GSAP SplitText 依空白斷詞，對中文也不適用。
+
+**Solving**
+
+逐字亮起的段落改用 `inline` 的 span（opacity 對 inline 元素一樣有效），加上 `line-break: strict`，並把段落原始碼的換行移除。標題的逐行動畫則自己寫：用 `<br>` 切行，每行包一個 overflow:hidden 的遮罩。
+
+---
+
+## 06. TDX 停車場資料要另外申請帳號
+
+**階段：** 資料　**標籤：** NeDB、API、TDX
+
+**Prompt**
+
+> 停車場資料先用 seed JSON（TDX 要另外申請帳號）。
+
+**Problem**
+
+沒有即時資料，停車場頁面會很死；但之後換成 TDX 時又不想重寫前端。
+
+**Solving**
+
+seed JSON 在伺服器啟動時寫入 NeDB；`/api/parking` 依台灣時間的尖峰時段（午餐、夜市）模擬剩餘車位，並在伺服器端計算距離、步行分鐘、排序。API 格式固定，之後只要換掉資料來源，Vue 前端不用改。頁面上清楚標示「模擬即時」。
+
+---
+
+## 07. 沒有實拍素材，30 秒短片怎麼做？
+
+**階段：** 短片　**標籤：** GSAP Timeline、Motion
+
+**Prompt**
+
+> 6 個頁面之一是 30 秒宣導短片。
+
+**Problem**
+
+個人作業沒有拍攝團隊；而且如果短片只是一般 mp4，就沒辦法跟網站的視覺系統一致。用 GSAP 做動畫時，`.call()` 切換字幕在「往回拖曳進度條」時不會反向執行，字幕會錯亂。
+
+**Solving**
+
+整支片是一條 30 秒的 GSAP timeline（俯視角的路口動態圖像），自己做播放器：播放／暫停、拖曳進度條、分鏡跳轉、全螢幕、鍵盤空白鍵。字幕和行人顏色不用 `.call()`，而是在 `onUpdate` 裡依「目前時間」計算，所以任意拖曳都正確。
+
+---
+
+## 08. Render 免費方案的磁碟不是永久的
+
+**階段：** 部署　**標籤：** Render、GitHub、NeDB
+
+**Prompt**
+
+> 最後放 GitHub 並部署到 Render。
+
+**Problem**
+
+Render 免費 Web Service 重新部署或休眠重啟後，本機檔案會被清掉，NeDB 的 `.db` 檔（包含使用者送出的回饋）會消失。
+
+**Solving**
+
+伺服器啟動時偵測 collection 是空的就自動 seed，網站永遠有資料可展示；資料夾位置可用 `DATA_DIR` 環境變數指定，若之後要永久保存回饋，可以掛 Render Disk 或改用 MongoDB Atlas。附上 `render.yaml`，連 GitHub repo 就能一鍵部署。
+
+---
+

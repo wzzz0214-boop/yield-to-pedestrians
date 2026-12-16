@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-Hant" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>讓路給行人 — 一中商圈違停宣導</title>
+  <meta name="description" content="一中商圈違停宣導網站：違停熱點地圖、附近停車場、30 秒宣導短片與問卷回饋。斑馬線是行人的，不是你的停車格。">
+  <meta name="theme-color" content="#1F2328">
+  <meta property="og:title" content="讓路給行人 — YIELD TO PEDESTRIANS">
+  <meta property="og:description" content="一中商圈違停宣導：停進停車場，只要多走 3 分鐘。">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/home.css">
+  <script type="importmap">{ "imports": { "three": "/vendor/three/three.module.js", "three/addons/": "/vendor/three-addons/" } }</script>
+</head>
+<body data-page="home">
+<div class="preloader" aria-hidden="true">
+  <div class="preloader__top mono"><span>讓路給行人 / YIELD TO PEDESTRIANS</span><span>LOADING ROAD DATA</span></div>
+  <div class="preloader__count"><span>0</span><span>0</span><span>0</span></div>
+  <div class="preloader__road"><i></i></div>
+  <div class="preloader__meta mono"><span>一中商圈 · 違停宣導</span><span data-pl-msg>柏油鋪設中…</span></div>
+</div>
+<script>
+  // 同一次瀏覽只播一次 preloader（或使用者偏好減少動態）
+  if (sessionStorage.getItem('ytp-seen') || matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('.preloader').remove();
+  else document.body.classList.add('is-loading');
+</script>
+<main id="main">
+
+  <!-- ============ HERO：3D 路口 ============ -->
+  <section class="hero" id="hero">
+    <canvas class="hero__canvas" data-cursor="DRAG" aria-label="可旋轉的 3D 十字路口，點擊違停車輛即可拖吊"></canvas>
+    <div class="hero__labels" aria-hidden="true"></div>
+    <div class="hero__shade" aria-hidden="true"></div>
+
+    <div class="hero__ui">
+      <div class="hero__top">
+        <span class="mono t-muted">(Campaign 2026)<br>網站設計期末專題</span>
+        <span class="display hero__en" data-chars="now">Yield to<br>Pedestrians</span>
+      </div>
+
+      <div class="hero__bottom">
+        <h1 class="zh-display hero__title" data-split="now">讓路<br>給行人<span class="t-red">.</span></h1>
+        <div class="hero__side" data-reveal="fade" data-delay=".6">
+          <p>每天傍晚，一中街的斑馬線上停滿了車。<br>行人被迫走進車道，和公車搶最後一公尺。</p>
+          <div class="tow-hud" aria-live="polite">
+            <div class="tow-hud__row mono">
+              <span>違停清除</span>
+              <span><b data-tow-count>0</b> / <span data-tow-total>3</span></span>
+            </div>
+            <div class="tow-hud__bar"><i data-tow-bar></i></div>
+            <p class="tow-hud__msg mono t-muted" data-tow-msg>點擊路口上 <span class="t-red">紅圈</span> 標示的違停車輛，把它拖吊走。</p>
+            <div class="tow-hud__actions">
+              <button class="chip" data-tow-reset hidden>↺ 再來一次</button>
+              <button class="chip" data-touch-3d hidden>☝ 啟用旋轉</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__scroll mono" aria-hidden="true"><span>Scroll</span><i></i></div>
+    <div class="hero__coord mono t-muted" aria-hidden="true">
+      <span>DRAG TO ROTATE</span><span>CLICK TO TOW</span>
+    </div>
+  </section>
+
+  <!-- ============ 跑馬燈 ============ -->
+  <section class="tapes" aria-hidden="true">
+    <div class="marquee tape tape--red">
+      <div class="marquee__track">
+        <span class="marquee__item">No stopping <span class="zh">禁止臨停</span><svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="5" fill="currentColor"/></svg>Yield <span class="zh">讓路給行人</span><svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="5" fill="currentColor"/></svg></span>
+      </div>
+    </div>
+    <div class="marquee tape tape--white" data-dir="right">
+      <div class="marquee__track">
+        <span class="marquee__item">Park right <span class="zh">停進停車場</span><svg viewBox="0 0 10 10"><rect width="10" height="10" fill="currentColor"/></svg>Walk 3 min <span class="zh">只要多走三分鐘</span><svg viewBox="0 0 10 10"><rect width="10" height="10" fill="currentColor"/></svg></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 01 宣言 ============ -->
+  <section class="section manifesto wrap">
+    <div class="sec-head">
+      <div class="sec-head__idx"><span class="label label--red">§01 — Why</span></div>
+      <div class="sec-head__title"><h2 class="display" style="font-size:clamp(48px,6vw,96px)" data-split>The last meter<br>belongs to people.</h2></div>
+      <div class="sec-head__meta mono t-dim">一中商圈<br>臺中市北區</div>
+    </div>
+    <p class="manifesto__text" data-scrub-text>一中商圈每天擠滿<span class="hl">學生、居民與觀光客</span>，街道本來就窄。但只要一台車停在<span class="hl">斑馬線</span>、一台機車擋住<span class="hl">騎樓</span>，行人就只能走進車道。違停的人只省了三分鐘，代價卻是<span class="hl">別人的安全</span>。</p>
+    <div class="manifesto__foot">
+      <span class="mono t-dim">↳ 這個網站做三件事：</span>
+      <ol class="manifesto__list mono" data-stagger>
+        <li><b>01</b> 標出違停熱點</li>
+        <li><b>02</b> 找到附近停車場</li>
+        <li><b>03</b> 收集大家的聲音</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ 02 數字 ============ -->
+  <section class="stats" aria-label="資料庫即時統計">
+    <div class="stats__grid wrap">
+      <div class="stat">
+        <span class="mono t-dim">[ DB · hotspots ]</span>
+        <b class="stat__num" data-stat="hotspots">00</b>
+        <span class="stat__cap">個違停熱點</span>
+      </div>
+      <div class="stat stat--red">
+        <span class="mono t-dim">[ Σ reports ]</span>
+        <b class="stat__num" data-stat="reports">000</b>
+        <span class="stat__cap">次民眾回報</span>
+      </div>
+      <div class="stat stat--green">
+        <span class="mono t-dim">[ DB · parkingLots ]</span>
+        <b class="stat__num" data-stat="parkingSpaces">0000</b>
+        <span class="stat__cap">個附近停車位</span>
+      </div>
+      <div class="stat">
+        <span class="mono t-dim">[ DB · feedback ]</span>
+        <b class="stat__num" data-stat="feedback">00</b>
+        <span class="stat__cap">則問卷回饋</span>
+      </div>
+    </div>
+    <p class="stats__note wrap mono t-dim">* 數字即時讀取自 NeDB 資料庫；熱點與停車場為專題示意資料（seed），非官方統計。</p>
+  </section>
+
+  <!-- ============ 03 標線字典（水平捲動） ============ -->
+  <section class="rules" id="rules">
+    <div class="rules__head wrap">
+      <span class="label label--red">§02 — Road Marking Dictionary</span>
+      <h2 class="display rules__title">讀懂地上的線<span class="t-red">.</span></h2>
+      <div class="rules__progress mono"><span data-rule-idx>01</span> / 05</div>
+    </div>
+    <div class="rules__viewport">
+      <div class="rules__track">
+        <article class="rule-card">
+          <div class="rule-card__visual v-red"><div class="curb"></div><div class="line"></div><span class="mono">RED SOLID LINE</span></div>
+          <div class="rule-card__body">
+            <span class="mono t-red">R—01</span>
+            <h3 class="display">Red line</h3>
+            <p class="zh">紅線</p>
+            <p>禁止<strong>臨時停車</strong>及<strong>停車</strong>。連下車買杯飲料都不行。</p>
+            <span class="mono t-dim">道路交通標誌標線號誌設置規則・禁止臨時停車線</span>
+          </div>
+        </article>
+        <article class="rule-card">
+          <div class="rule-card__visual v-yellow"><div class="curb"></div><div class="line"></div><span class="mono">YELLOW SOLID LINE</span></div>
+          <div class="rule-card__body">
+            <span class="mono" style="color:var(--yellow)">R—02</span>
+            <h3 class="display">Yellow line</h3>
+            <p class="zh">黃線</p>
+            <p>禁止<strong>停車</strong>，但可以<strong>臨時停車</strong>（3 分鐘內、駕駛不離車、隨時可以開走）。</p>
+            <span class="mono t-dim">道路交通標誌標線號誌設置規則・禁止停車線</span>
+          </div>
+        </article>
+        <article class="rule-card">
+          <div class="rule-card__visual v-zebra"><div class="stripes"></div><span class="mono">PEDESTRIAN CROSSING</span></div>
+          <div class="rule-card__body">
+            <span class="mono t-red">R—03</span>
+            <h3 class="display">Zebra crossing</h3>
+            <p class="zh">行人穿越道</p>
+            <p>斑馬線上<strong>不能臨停也不能停車</strong>。它是行人的，不是你的停車格。</p>
+            <span class="mono t-dim">道路交通安全規則 第 111、112 條</span>
+          </div>
+        </article>
+        <article class="rule-card">
+          <div class="rule-card__visual v-corner"><div class="cross"></div><div class="measure"><span>10 M</span></div><span class="mono">INTERSECTION BUFFER</span></div>
+          <div class="rule-card__body">
+            <span class="mono t-red">R—04</span>
+            <h3 class="display">10 meters</h3>
+            <p class="zh">交岔路口十公尺內</p>
+            <p>路口、公車站 10 公尺內禁止臨時停車。停在轉角，等於擋住所有人的視線。</p>
+            <span class="mono t-dim">道路交通安全規則 第 111 條</span>
+          </div>
+        </article>
+        <article class="rule-card">
+          <div class="rule-card__visual v-hydrant"><div class="hydrant"></div><div class="measure measure--v"><span>5 M</span></div><span class="mono">FIRE HYDRANT</span></div>
+          <div class="rule-card__body">
+            <span class="mono t-red">R—05</span>
+            <h3 class="display">5 meters</h3>
+            <p class="zh">消防栓五公尺內</p>
+            <p>消防栓前 5 公尺內禁止停車。火警時，每一秒都是別人家的命。</p>
+            <span class="mono t-dim">道路交通安全規則 第 112 條</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 三分鐘路線 ============ -->
+  <section class="route" id="route">
+    <div class="route__pin">
+      <div class="route__text wrap">
+        <span class="label label--green">§03 — The 3-minute walk</span>
+        <div class="route__counter display"><span data-route-sec>000</span><small>SEC</small></div>
+        <p class="route__copy zh-display">停進停車場，<br>只要多走 <span class="t-green">三分鐘</span>。</p>
+        <p class="t-muted route__sub">從育才街公有停車場走到一中街口，大約 240 公尺。<br>省下的不是時間，是別人的安全。</p>
+        <a class="btn btn--green" href="/parking" data-cursor="hover">看附近停車場 <span class="arr">→</span></a>
+      </div>
+      <div class="route__map" aria-hidden="true">
+        <svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <pattern id="zebra" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="6" height="12" fill="#F4F2EC"/></pattern>
+          </defs>
+          <g class="route__blocks" fill="#2A2F36">
+            <rect x="40" y="40" width="200" height="180" rx="4"/><rect x="290" y="40" width="220" height="180" rx="4"/><rect x="560" y="40" width="200" height="180" rx="4"/>
+            <rect x="40" y="270" width="200" height="230" rx="4"/><rect x="290" y="270" width="220" height="230" rx="4"/><rect x="560" y="270" width="200" height="230" rx="4"/>
+            <rect x="40" y="550" width="200" height="210" rx="4"/><rect x="290" y="550" width="220" height="210" rx="4"/><rect x="560" y="550" width="200" height="210" rx="4"/>
+          </g>
+          <g stroke="#F4F2EC" stroke-opacity=".25" stroke-width="2" stroke-dasharray="14 14">
+            <line x1="0" y1="245" x2="800" y2="245"/><line x1="0" y1="525" x2="800" y2="525"/>
+            <line x1="265" y1="0" x2="265" y2="800"/><line x1="535" y1="0" x2="535" y2="800"/>
+          </g>
+          <g fill="url(#zebra)" opacity=".8">
+            <rect x="245" y="228" width="40" height="34"/><rect x="515" y="508" width="40" height="34"/><rect x="515" y="228" width="40" height="34"/>
+          </g>
+          <g stroke="#D7263D" stroke-width="4">
+            <line x1="290" y1="262" x2="510" y2="262"/><line x1="560" y1="508" x2="760" y2="508"/>
+          </g>
+          <path class="route__path-bg" d="M150 650 L150 525 L400 525 L400 245 L650 245 L650 150" fill="none" stroke="#F4F2EC" stroke-opacity=".12" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="route__path" id="routePath" d="M150 650 L150 525 L400 525 L400 245 L650 245 L650 150" fill="none" stroke="#34A466" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <g class="route__p" transform="translate(150 650)">
+            <rect x="-30" y="-30" width="60" height="60" rx="6" fill="#24794A"/><text y="16" text-anchor="middle" fill="#fff" font-family="Bebas Neue" font-size="48">P</text>
+          </g>
+          <g class="route__goal" transform="translate(650 150)">
+            <circle r="34" fill="none" stroke="#F4F2EC" stroke-width="2"/><circle r="10" fill="#F4F2EC"/>
+            <text x="48" y="-16" fill="#F4F2EC" font-family="JetBrains Mono" font-size="16" letter-spacing="2">一中街口</text>
+            <text x="48" y="6" fill="#F4F2EC" fill-opacity=".5" font-family="JetBrains Mono" font-size="13" letter-spacing="2">DESTINATION</text>
+          </g>
+          <g class="route__walker"><circle r="16" fill="#F4F2EC"/><circle r="28" fill="none" stroke="#F4F2EC" stroke-opacity=".4" stroke-width="2"/></g>
+          <g font-family="JetBrains Mono" font-size="13" fill="#F4F2EC" fill-opacity=".45" letter-spacing="2">
+            <text x="60" y="515">育才街</text><text x="300" y="235">太平路</text><text x="275" y="420" transform="rotate(-90 275 420)">三民路三段</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 探索索引 ============ -->
+  <section class="section explore wrap" id="explore">
+    <div class="sec-head">
+      <div class="sec-head__idx"><span class="label">§04 — Index</span></div>
+      <div class="sec-head__title"><h2 class="display" style="font-size:clamp(48px,6vw,96px)" data-split>Explore the<br>campaign.</h2></div>
+      <div class="sec-head__meta mono t-dim">04 Pages<br>Vue 3 + NeDB</div>
+    </div>
+    <ul class="index" data-stagger>
+      <li><a class="index__row" href="/map" data-preview="map" data-cursor="OPEN">
+        <span class="mono t-dim">02</span><span class="index__t display">Hotspots</span><span class="index__z">違停熱點地圖</span><span class="index__d t-muted">Leaflet 地圖標出 10 個熱點，按「我也看到了」即時回報。</span><span class="index__arr">↗</span></a></li>
+      <li><a class="index__row" href="/parking" data-preview="parking" data-cursor="OPEN">
+        <span class="mono t-dim">03</span><span class="index__t display">Parking</span><span class="index__z">附近停車場清單</span><span class="index__d t-muted">依距離、價格、剩餘車位排序，找到離你最近的空位。</span><span class="index__arr">↗</span></a></li>
+      <li><a class="index__row" href="/video" data-preview="video" data-cursor="PLAY">
+        <span class="mono t-dim">04</span><span class="index__t display">30s Film</span><span class="index__z">30 秒宣導短片</span><span class="index__d t-muted">一台機車、一條斑馬線、一個被迫走進車道的人。</span><span class="index__arr">↗</span></a></li>
+      <li><a class="index__row" href="/feedback" data-preview="feedback" data-cursor="OPEN">
+        <span class="mono t-dim">05</span><span class="index__t display">Feedback</span><span class="index__z">問卷回饋</span><span class="index__d t-muted">說說你在一中商圈遇過的違停，留言會即時上牆。</span><span class="index__arr">↗</span></a></li>
+    </ul>
+    <div class="index-preview" aria-hidden="true">
+      <div class="index-preview__inner">
+        <div class="pv pv--map"><i></i><i></i><i></i><i></i></div>
+        <div class="pv pv--parking"><b>P</b><span></span></div>
+        <div class="pv pv--video"><span>▶</span></div>
+        <div class="pv pv--feedback"><span>★★★★★</span></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer id="footer"></footer>
+
+<script src="/vendor/gsap/gsap.min.js"></script>
+<script src="/vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="/vendor/gsap/MotionPathPlugin.min.js"></script>
+<script type="module" src="/js/home.js"></script>
+</body>
+</html>

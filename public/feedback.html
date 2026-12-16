@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-Hant" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>問卷回饋 — 讓路給行人</title>
+  <meta name="description" content="說說你在一中商圈遇過的違停：問卷回饋會即時寫入資料庫並顯示在留言牆。">
+  <meta name="theme-color" content="#1F2328">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <script type="importmap">{ "imports": { "vue": "/vendor/vue/vue.esm-browser.prod.js" } }</script>
+</head>
+<body data-page="feedback">
+<main id="main">
+
+  <section class="page-hero page-hero--red">
+    <div class="page-hero__no" aria-hidden="true">05</div>
+    <div class="page-hero__top">
+      <span class="label label--red">§05 — Your Voice</span>
+      <span class="mono t-dim">Vue 3 · POST /api/feedback · NeDB</span>
+    </div>
+    <h1 class="display page-hero__title" data-split="now">Speak <span class="accent">up</span>.<span class="zh">問卷回饋</span></h1>
+  </section>
+
+  <div id="app" v-cloak>
+    <section class="fb">
+      <!-- 左：即時統計 -->
+      <aside class="fb__stats">
+        <span class="label">Live results · {{ stats.total }} 則</span>
+        <div class="gauge">
+          <b>{{ (stats.avg || 0).toFixed(1) }}</b>
+          <div>
+            <div class="stars" aria-hidden="true"><i v-for="n in 5" :key="n"><span :style="{ width: starFill(n) + '%' }"></span></i></div>
+            <span class="mono t-dim">平均：這個宣導對你有幫助嗎？</span>
+          </div>
+        </div>
+        <div class="roles">
+          <span class="mono t-dim">填答者身分</span>
+          <div class="role-row" v-for="(n, r) in stats.byRole" :key="r">
+            <span>{{ r }}</span>
+            <div class="track"><div class="fill" :style="{ width: (stats.total ? n / maxRole * 100 : 0) + '%' }"></div></div>
+            <span class="n">{{ n }}</span>
+          </div>
+        </div>
+        <div class="pledge-box">
+          <b>{{ stats.pledges }}</b>
+          <div><strong>人承諾不違停</strong><br><span class="t-muted" style="font-size:14px">每一個承諾，都是一條被讓出來的斑馬線。</span></div>
+        </div>
+      </aside>
+
+      <!-- 右：表單 -->
+      <div class="fb__form">
+        <div v-if="done" class="ticket" ref="ticket">
+          <span class="mono">RECEIPT · #{{ done._id.slice(-6).toUpperCase() }} · {{ new Date(done.createdAt).toLocaleString('zh-TW') }}</span>
+          <div class="display">Thank you.</div>
+          <p style="font-weight:900;font-size:22px">已收到你的回饋，{{ done.name }}。</p>
+          <p>你的留言已經寫進資料庫，也出現在下方的留言牆上。</p>
+          <button class="btn" @click="reset">再填一份 <span class="arr">→</span></button>
+        </div>
+
+        <form v-else class="form" @submit.prevent="submit" novalidate>
+          <div class="field">
+            <div class="field__label"><span class="q"><small>Q1</small>你的身分是？</span><span class="field__err" v-if="errors.role">{{ errors.role }}</span></div>
+            <div class="opt-grid" role="radiogroup" aria-label="身分">
+              <button type="button" v-for="r in roles" :key="r" class="opt" :class="{ 'is-on': form.role === r }" role="radio" :aria-checked="form.role === r" @click="form.role = r">{{ r }}</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field__label"><span class="q"><small>Q2</small>這個宣導對你有幫助嗎？</span><span class="field__err" v-if="errors.rating">{{ errors.rating }}</span></div>
+            <div class="signs" role="radiogroup" aria-label="評分 1 到 5">
+              <button type="button" v-for="n in 5" :key="n" class="sign" :class="{ 'is-on': form.rating === n }" role="radio" :aria-checked="form.rating === n" @click="form.rating = n">{{ n }}</button>
+            </div>
+            <span class="sign-cap">{{ ratingText }}</span>
+          </div>
+
+          <div class="field">
+            <div class="field__label"><span class="q"><small>Q3</small>你最常遇到違停的地方？</span><span class="mono t-dim">選填</span></div>
+            <select class="input" v-model="form.hotspot">
+              <option value="">— 沒有特別的地方 —</option>
+              <option v-for="h in hotspots" :key="h.code" :value="h.code">{{ h.code }} · {{ h.name }}</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <div class="field__label"><span class="q"><small>Q4</small>想說的話</span><span class="mono" :class="form.message.length > 500 ? 't-red' : 't-dim'">{{ form.message.length }} / 500</span></div>
+            <textarea class="input" v-model="form.message" placeholder="例：放學時育才街的騎樓常常被機車擋住，推輪椅的阿嬤只能走到馬路上……" maxlength="520"></textarea>
+            <span class="field__err" v-if="errors.message">{{ errors.message }}</span>
+          </div>
+
+          <div class="field">
+            <div class="field__label"><span class="q"><small>Q5</small>怎麼稱呼你？</span><span class="mono t-dim">選填，留空為「匿名行人」</span></div>
+            <input class="input" v-model="form.name" maxlength="20" placeholder="匿名行人" autocomplete="nickname">
+          </div>
+
+          <label class="pledge" :class="{ 'is-on': form.pledge }">
+            <input type="checkbox" v-model="form.pledge">
+            <span class="pledge__box"><svg v-if="form.pledge" width="14" height="14" viewBox="0 0 14 14"><path d="M2 7l3.5 3.5L12 3" stroke="#fff" stroke-width="2" fill="none"/></svg></span>
+            <span><b>我承諾：不把車停在紅線、斑馬線和騎樓。</b><span class="t-muted">勾選後會加入左邊的承諾人數。</span></span>
+          </label>
+
+          <input class="hp" v-model="form.website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="form__submit">
+            <button class="btn btn--red" type="submit" :disabled="sending">{{ sending ? '送出中…' : '送出回饋' }} <span class="arr">→</span></button>
+            <span class="field__err" v-if="errors.form">{{ errors.form }}</span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="wall">
+      <div class="sec-head">
+        <div class="sec-head__idx"><span class="label">§05.1 — The Wall</span></div>
+        <div class="sec-head__title"><h2 class="display" style="font-size:clamp(48px,6vw,96px)">Voices from<br>the street.</h2></div>
+        <div class="sec-head__meta mono t-dim">最新 {{ rows.length }} 則</div>
+      </div>
+      <p v-if="!rows.length && !loading" class="empty">還沒有人留言，成為第一個吧。</p>
+      <div class="wall__grid">
+        <article v-for="r in rows" :key="r._id" class="note" :class="{ 'is-new': r._id === newId }">
+          <div class="note__top"><span class="tag" :class="r.pledge ? 'tag--green' : ''">{{ r.role }}{{ r.pledge ? ' · 已承諾' : '' }}</span><span class="note__stars">{{ '★'.repeat(r.rating) }}{{ '☆'.repeat(5 - r.rating) }}</span></div>
+          <p class="note__msg">{{ r.message }}</p>
+          <div class="note__by"><span>— {{ r.name }}</span><span class="mono">{{ r.hotspot || timeAgo(r.createdAt) }}</span></div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+</main>
+<footer id="footer"></footer>
+
+<script src="/vendor/gsap/gsap.min.js"></script>
+<script src="/vendor/gsap/ScrollTrigger.min.js"></script>
+<script type="module" src="/js/feedback.js"></script>
+</body>
+</html>
