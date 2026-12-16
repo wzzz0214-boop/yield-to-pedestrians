@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-Hant" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>花 30 秒看看行人視角 — 讓路給行人</title>
+  <meta name="description" content="一中商圈 QR Code 掃碼頁：30 秒情境同理短影音，以及周邊合法停車場即時導引。完全自由選擇，不強制觀看。">
+  <meta name="theme-color" content="#1F2328">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/film.css">
+  <link rel="stylesheet" href="/css/scan.css">
+  <script type="importmap">{ "imports": { "vue": "/vendor/vue/vue.esm-browser.prod.js" } }</script>
+</head>
+<body data-page="scan">
+<main id="main" class="scan">
+
+  <!-- 桌機：左側說明 -->
+  <aside class="scan__aside">
+    <span class="label label--red">§02 — QR Code Experience</span>
+    <h1 class="display scan__title" data-split="now">Scan.<br>30 sec.<br><span class="t-green">Park.</span></h1>
+    <p class="lead">這是駕駛在<strong>拖吊保管場、熱點告示牌、停車場入口</strong>掃描 QR Code 後看到的畫面。三個步驟：友善引導 → 30 秒情境同理短影音 → 周邊合法停車場導引。</p>
+    <ol class="scan__steps mono">
+      <li><b>01</b> 友善引導彈窗・可略過</li>
+      <li><b>02</b> 9:16 直式短影音・無聲字幕</li>
+      <li><b>03</b> 即時合法停車場・一鍵導航</li>
+    </ol>
+    <p class="mono t-dim scan__law">依《行政程序法》不當聯結禁止原則：不阻擋繳費或領車；不發放折價券、不放商業廣告。</p>
+    <div class="scan__try">
+      <span class="mono t-dim">模擬不同入口</span>
+      <div class="filters">
+        <a class="chip" href="/scan?src=tow">拖吊保管場</a>
+        <a class="chip" href="/scan?src=hotspot&spot=HS-3">熱點告示牌</a>
+        <a class="chip" href="/scan?src=lot">停車場入口</a>
+        <a class="chip" href="/ticket-demo">罰單繳費完成頁</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Vue：手機畫面 -->
+  <section class="scan__phone" aria-label="掃碼體驗">
+    <div id="app" class="phone" v-cloak>
+
+      <!-- 畫面 1：友善引導彈窗 -->
+      <div v-if="step === 1" class="screen" key="s1">
+        <div class="screen__top mono"><span>◀ 掃碼進入</span><span>{{ srcLabel }}</span></div>
+        <div class="intro-visual" aria-hidden="true">
+          <div class="iv-road"></div><div class="iv-zebra"></div><div class="iv-car"></div><div class="iv-ped"></div>
+          <span class="mono">一中街 × 育才街口</span>
+        </div>
+        <h2 class="screen__h">花 30 秒看看行人視角，<br>一起守護一中街步行安全</h2>
+        <p class="screen__p">以「情境同理短影音」換位思考，<b>不會影響您的繳費或領車流程</b>。</p>
+        <div class="count" aria-hidden="true">
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="bg"/><circle cx="50" cy="50" r="44" class="fg" :style="{ strokeDashoffset: ring }"/></svg>
+          <b>{{ countdown }}</b><span class="mono">SEC</span>
+        </div>
+        <button class="btn btn--red btn--block" @click="watch">立即觀看（30 秒）</button>
+        <button class="btn btn--ghost btn--block" @click="skip">略過此步驟</button>
+        <p class="screen__fine mono">完全自由選擇，不強制觀看</p>
+      </div>
+
+      <!-- 畫面 2：直式短影音 -->
+      <div v-else-if="step === 2" class="screen" key="s2">
+        <div class="screen__top mono"><button @click="step = 1">◀ 返回</button><span>情境同理短影音</span></div>
+        <div class="film-tabs" role="tablist" aria-label="選擇短片">
+          <button v-for="f in films" :key="f.id" class="chip" :class="{ 'is-active': film === f.id }" role="tab" :aria-selected="film === f.id" @click="switchFilm(f.id)">{{ f.id }}・{{ f.short }}</button>
+        </div>
+        <div class="phone-player" ref="player"></div>
+        <div class="badge-card" :class="{ 'is-on': completed }">
+          <div class="badge-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" /><path d="M24 11l3.8 8 8.7 1-6.4 6 1.7 8.6L24 30.4 16.2 34.6 17.9 26l-6.4-6 8.7-1z"/></svg></div>
+          <div>
+            <b>一中商圈友善用路人</b>
+            <span class="t-muted" v-if="completed">已獲得！純公益數位宣導徽章（非商業折價券）</span>
+            <span class="t-muted" v-else>看完短片即可獲得・純公益數位宣導徽章（非商業折價券）</span>
+          </div>
+        </div>
+        <button class="btn btn--green btn--block" @click="toParking">查看周邊合法停車位 <span class="arr">→</span></button>
+      </div>
+
+      <!-- 畫面 3：即時合法停車場導引 -->
+      <div v-else class="screen" key="s3">
+        <div class="screen__top mono"><button @click="step = skipped ? 1 : 2">◀ 返回</button><span>周邊合法停車場</span></div>
+        <div class="pk-map" id="scanmap" aria-label="周邊合法停車場地圖"></div>
+        <p class="screen__fine mono" style="text-align:left">依距離由近到遠排序・每分鐘自動更新（{{ countdown60 }}s）</p>
+        <div class="pk-list">
+          <div v-if="!lots.length" class="skeleton" style="height:76px" v-for="i in 3" :key="i"></div>
+          <div v-for="p in lots" :key="p.code" class="pk">
+            <span class="pk__code">{{ p.code }}</span>
+            <div class="pk__body">
+              <b>{{ p.name }}</b>
+              <span class="mono">約 {{ p.distance }} m｜步行約 {{ p.walkMin }} 分</span>
+              <span class="pk__free">汽車剩 <em>{{ p.carFree }}</em> 格・機車剩 <em>{{ p.scooterFree }}</em> 格<small v-if="p.simulated" class="tag">模擬</small></span>
+            </div>
+            <a class="pk__nav" :href="nav(p)" target="_blank" rel="noopener" @click="track('nav_click')">導航</a>
+          </div>
+        </div>
+        <p class="screen__src mono">資料來源：{{ source === 'TDX' ? '交通部 TDX 即時資料' : '示意數值（串接交通部 TDX、市府開放資料平台後即時更新）' }}<br>僅列出合法公私立停車場，不含任何商業廣告</p>
+        <a class="btn btn--ghost btn--block" :href="'/feedback?src=' + src">1 分鐘不記名問卷 <span class="arr">→</span></a>
+      </div>
+
+      <!-- 徽章彈出 -->
+      <div class="badge-pop" v-if="showBadge" @click="showBadge = false" role="dialog" aria-label="獲得徽章">
+        <div class="badge-pop__card">
+          <div class="badge-big" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" /><path d="M24 11l3.8 8 8.7 1-6.4 6 1.7 8.6L24 30.4 16.2 34.6 17.9 26l-6.4-6 8.7-1z"/></svg></div>
+          <span class="mono">BADGE UNLOCKED</span>
+          <b>一中商圈友善用路人</b>
+          <p>謝謝你花 30 秒，從行人的角度看這個路口。<br><small class="t-dim">純公益數位宣導徽章・非商業折價券</small></p>
+          <button class="btn btn--green" @click.stop="showBadge = false; toParking()">查看周邊合法停車位 →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="/vendor/leaflet/leaflet.js"></script>
+<script src="/vendor/gsap/gsap.min.js"></script>
+<script src="/vendor/gsap/ScrollTrigger.min.js"></script>
+<script type="module" src="/js/scan.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+// 直式播放器：包住 films.js 的動態分鏡；若有實拍 mp4 則改播影片
+import { mountFilm, realVideo, DURATION, FILMS } from './films.js';
+
+const ICON_PLAY = '<svg viewBox="0 0 14 14"><path d="M2 0l11 7-11 7z" fill="currentColor"/></svg>';
+const ICON_PAUSE = '<svg viewBox="0 0 14 14"><rect x="1" width="4" height="14" fill="currentColor"/><rect x="9" width="4" height="14" fill="currentColor"/></svg>';
+const fmt = (t) => `00:${String(Math.min(30, Math.floor(t))).padStart(2, '0')}`;
+
+export function createPlayer(root, { film = 1, onPlay, onComplete, onTime } = {}) {
+  root.classList.add('vplayer');
+  root.innerHTML = `
+    <div class="vplayer__stage"><div class="vstage"></div>
+      <button class="vplayer__big" aria-label="播放"><span>${ICON_PLAY}</span></button>
+    </div>
+    <div class="vplayer__bar">
+      <button class="vplayer__btn" data-play aria-label="播放">${ICON_PLAY}</button>
+      <div class="vplayer__tl" role="slider" tabindex="0" aria-label="播放進度" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0">
+        <i class="tr"></i><i class="fi"></i><i class="hd"></i>
+      </div>
+      <span class="vplayer__tc mono"><b>00:00</b> / 00:30</span>
+    </div>`;
+  const stage = root.querySelector('.vstage');
+  const big = root.querySelector('.vplayer__big');
+  const btn = root.querySelector('[data-play]');
+  const bar = root.querySelector('.vplayer__tl');
+  const fill = bar.querySelector('.fi'); const head = bar.querySelector('.hd');
+  const tc = root.querySelector('.vplayer__tc b');
+
+  let api = null; let video = null; let started = false; let done = false; let current = film;
+
+  const time = () => (video ? video.currentTime : api.tl.time());
+  const dur = () => (video ? video.duration || DURATION : DURATION);
+  const playing = () => (video ? !video.paused : api.tl.isActive());
+  function ui(t = time()) {
+    const p = Math.min(1, t / dur());
+    fill.style.width = `${p * 100}%`; head.style.left = `${p * 100}%`;
+    tc.textContent = fmt(t);
+    bar.setAttribute('aria-valuenow', Math.floor(t));
+    onTime?.(t, current);
+    if (p >= 0.999 && !done) { done = true; setIcon(false); onComplete?.(current); }
+  }
+  function setIcon(on) {
+    btn.innerHTML = on ? ICON_PAUSE : ICON_PLAY;
+    btn.setAttribute('aria-label', on ? '暫停' : '播放');
+    big.classList.toggle('is-hidden', on || started);
+  }
+
+  async function load(id) {
+    current = id; started = false; done = false;
+    if (video) { video.pause(); video = null; }
+    api?.tl.kill();
+    api = mountFilm(stage, id, { onUpdate: (t) => ui(t) });
+    api.tl.eventCallback('onComplete', () => { setIcon(false); ui(DURATION); });
+    // 實拍版
+    const src = await realVideo(id);
+    if (src && current === id) {
+      api.tl.kill();
+      stage.innerHTML = `<video src="${src}" playsinline muted preload="metadata"></video>`;
+      video = stage.querySelector('video');
+      video.addEventListener('timeupdate', () => ui());
+      video.addEventListener('ended', () => { setIcon(false); ui(dur()); });
+    }
+    root.dataset.film = id;
+    big.classList.remove('is-hidden');
+    setIcon(false); ui(0);
+  }
+
+  function play() {
+    if (done || time() >= dur() - 0.05) { done = false; seek(0); }
+    if (!started) { started = true; onPlay?.(current); }
+    video ? video.play() : api.tl.play();
+    setIcon(true);
+  }
+  function pause() { video ? video.pause() : api.tl.pause(); setIcon(false); }
+  function seek(t) {
+    t = Math.max(0, Math.min(dur() - 0.01, t));
+    if (video) video.currentTime = t; else { api.tl.time(t); api.sync(); }
+    if (t < dur() - 0.05) done = false;
+    ui(t);
+  }
+  const toggle = () => (playing() ? pause() : play());
+
+  big.addEventListener('click', play);
+  btn.addEventListener('click', toggle);
+  stage.addEventListener('click', toggle);
+  let drag = false; let was = false;
+  const at = (e) => { const r = bar.getBoundingClientRect(); return ((e.clientX - r.left) / r.width) * dur(); };
+  bar.addEventListener('pointerdown', (e) => { drag = true; was = playing(); pause(); bar.setPointerCapture(e.pointerId); seek(at(e)); });
+  bar.addEventListener('pointermove', (e) => { if (drag) seek(at(e)); });
+  bar.addEventListener('pointerup', () => { drag = false; if (was) play(); });
+  bar.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') seek(time() + 2);
+    if (e.key === 'ArrowLeft') seek(time() - 2);
+    if (e.key === ' ') { e.preventDefault(); toggle(); }
+  });
+  // 分鏡刻度
+  const marks = () => { bar.querySelectorAll('.mk').forEach((m) => m.remove()); FILMS.find((f) => f.id === current).shots.slice(1).forEach((s) => { const m = document.createElement('i'); m.className = 'mk'; m.style.left = `${(s.t / DURATION) * 100}%`; bar.appendChild(m); }); };
+
+  const ready = load(film).then(marks);
+  return {
+    ready, play, pause, seek, toggle,
+    async load(id) { await load(id); marks(); },
+    get film() { return current; },
+    get time() { return time(); },
+  };
+}

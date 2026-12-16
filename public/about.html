@@ -17,9 +17,9 @@
 <main id="main">
 
   <section class="page-hero">
-    <div class="page-hero__no" aria-hidden="true">06</div>
+    <div class="page-hero__no" aria-hidden="true">08</div>
     <div class="page-hero__top">
-      <span class="label">§06 — About the project</span>
+      <span class="label">§08 — About the project</span>
       <span class="mono t-dim">網站設計期末專題 · 個人作業</span>
     </div>
     <h1 class="display page-hero__title" data-split="now">About<span class="t-red">.</span><span class="zh">關於這個計畫</span></h1>
@@ -28,30 +28,53 @@
   <!-- 動機 -->
   <section class="section wrap">
     <div class="about-intro">
-      <p class="about-intro__big" data-reveal="fade">「讓路給行人」是一個針對<em>臺中一中商圈</em>的違停宣導網站。這裡是學生、居民和觀光客每天擠在一起的地方，而違停把本來就窄的人行空間再切掉一半。我想做的不是一張罰單，而是一個<em>讓人願意多走三分鐘</em>的理由。</p>
+      <p class="about-intro__big" data-reveal="fade">這個網站實作的是企劃書<em>《減少汽機車違規停車行為——一中商圈違停改善與情境式數位道安教育配套企劃書》</em>的數位部分：用<em>多場域 QR Code</em> 精準觸及違停駕駛，以 <em>30 秒情境同理短影音</em>取代單向說教，再導引到<em>合法停車場</em>，並把每一步做成可衡量的成效數據。</p>
       <div class="about-intro__side" data-stagger>
-        <div class="kv"><dt>Type</dt><dd style="font-size:24px">期末專題・個人</dd></div>
-        <div class="kv"><dt>Pages</dt><dd>06</dd></div>
-        <div class="kv"><dt>Collections</dt><dd>03</dd></div>
+        <div class="kv"><dt>Based on</dt><dd style="font-size:22px">應用文與習作企劃書（多媒三1 第七組）</dd></div>
+        <div class="kv"><dt>Pages</dt><dd>08<small style="font-size:.45em"> + QR・罰單示意</small></dd></div>
+        <div class="kv"><dt>Collections</dt><dd>04</dd></div>
         <div class="kv"><dt>Deploy</dt><dd style="font-size:24px">GitHub → Render</dd></div>
       </div>
     </div>
   </section>
 
+
+  <!-- 企劃對照 -->
+  <section class="section--tight wrap">
+    <div class="sec-head">
+      <div class="sec-head__idx"><span class="label label--green">§08.0 — Proposal → Website</span></div>
+      <div class="sec-head__title"><h2 class="display" style="font-size:clamp(48px,6vw,96px)" data-split>From paper<br>to product.</h2></div>
+      <div class="sec-head__meta mono t-dim">企劃書章節<br>↔ 網站功能</div>
+    </div>
+    <table class="dtable map-table" data-reveal="fade">
+      <thead><tr><th>企劃書內容</th><th>網站實作</th><th>頁面</th></tr></thead>
+      <tbody>
+        <tr><td>伍、一　雙階段精準分眾觸及（保管場、熱點告示牌、停車場入口）</td><td>三個入口各自的 QR Code 網址，來源分開統計；可列印的告示牌版面</td><td><a href="/scan">/scan</a>・<a href="/qr">/qr</a></td></tr>
+        <tr><td>伍、一　中長期：罰單繳費完成頁地理圍欄觸發</td><td>情境模擬頁＋<code class="mono">/api/geofence</code> 判定，只有一中商圈路段觸發、可略過</td><td><a href="/ticket-demo">/ticket-demo</a></td></tr>
+        <tr><td>伍、二　違停熱點與周邊合法停車場空間配置圖（圖 1）</td><td>Leaflet 地圖：3 個熱點、A–E 停車場、250／500 m 步行圈、步行導引動線</td><td><a href="/map">/map</a></td></tr>
+        <tr><td>伍、三　三支 30 秒情境同理短影音分鏡</td><td>依分鏡製作的 9:16 動態分鏡（無聲字幕）；實拍 mp4 放入後自動替換</td><td><a href="/video">/video</a></td></tr>
+        <tr><td>伍、四　互動網頁 UI 線框圖（畫面 1–3）</td><td>友善引導彈窗 → 直式短影音＋公益徽章 → 即時合法停車場導引</td><td><a href="/scan">/scan</a></td></tr>
+        <tr><td>參、企劃目標（1,200 人次、完播 65%、轉換 40%、認知 75%、減量 20%）</td><td>去識別化事件追蹤＋不記名問卷＋現勘前後測，儀表板即時計算</td><td><a href="/dashboard">/dashboard</a>・<a href="/feedback">/feedback</a></td></tr>
+        <tr><td>附錄四　現地觀察與照片紀錄表</td><td>現勘紀錄表單（前測／後測、汽機車違停數、行人被迫走入車道次數），可匯出 CSV</td><td><a href="/dashboard">/dashboard</a></td></tr>
+        <tr><td>捌、風險管理（行政程序法、公私協力、個資法）</td><td>所有彈窗可略過、不阻擋流程；無折價券與廣告；不收集姓名、IP、車牌</td><td>全站</td></tr>
+      </tbody>
+    </table>
+  </section>
+
   <!-- 技術 -->
   <section class="section--tight wrap">
     <div class="sec-head">
-      <div class="sec-head__idx"><span class="label label--red">§06.1 — Stack</span></div>
+      <div class="sec-head__idx"><span class="label label--red">§08.1 — Stack</span></div>
       <div class="sec-head__title"><h2 class="display" style="font-size:clamp(48px,6vw,96px)" data-split>Built with.</h2></div>
       <div class="sec-head__meta mono t-dim">REQ = 課程必要項目</div>
     </div>
     <div class="stack" data-stagger>
       <div class="stack__item"><span class="tag tag--red req">REQ</span><span class="mono t-dim">Backend</span><h3 class="display">Express</h3><p>REST API：熱點、停車場、回饋、統計，並從 node_modules 直接提供前端函式庫。</p><span class="where mono">server.js · server/api.js</span></div>
-      <div class="stack__item"><span class="tag tag--red req">REQ</span><span class="mono t-dim">Database</span><h3 class="display">NeDB</h3><p>三個 collection：<code class="mono">hotspots</code>、<code class="mono">parkingLots</code>、<code class="mono">feedback</code>。啟動時自動寫入 seed 資料。</p><span class="where mono">server/db.js</span></div>
-      <div class="stack__item"><span class="tag tag--red req">REQ</span><span class="mono t-dim">Frontend</span><h3 class="display">Vue 3</h3><p>地圖清單、停車場篩選排序、問卷表單與留言牆都用 Vue 3 Composition API 接資料庫。</p><span class="where mono">map · parking · feedback</span></div>
+      <div class="stack__item"><span class="tag tag--red req">REQ</span><span class="mono t-dim">Database</span><h3 class="display">NeDB</h3><p>四個 collection：<code class="mono">hotspots</code>（含現勘紀錄）、<code class="mono">parkingLots</code>、<code class="mono">feedback</code>（不記名問卷）、<code class="mono">events</code>（去識別化流量）。</p><span class="where mono">server/db.js</span></div>
+      <div class="stack__item"><span class="tag tag--red req">REQ</span><span class="mono t-dim">Frontend</span><h3 class="display">Vue 3</h3><p>掃碼流程、地圖清單、停車場排序、問卷、儀表板與現勘表單都用 Vue 3 Composition API 接資料庫。</p><span class="where mono">map · parking · feedback</span></div>
       <div class="stack__item"><span class="tag tag--red req">REQ</span><span class="mono t-dim">3D</span><h3 class="display">Three.js</h3><p>首頁夜間十字路口：可拖曳旋轉、點擊違停車輛拖吊、行人會依路口狀況改變路線。</p><span class="where mono">首頁 · js/scene.js</span></div>
       <div class="stack__item"><span class="tag tag--red req">REQ</span><span class="mono t-dim">Map</span><h3 class="display">Leaflet</h3><p>深色底圖的違停熱點地圖與停車場地圖，標記、影響範圍圈與彈出資訊。</p><span class="where mono">map · parking</span></div>
-      <div class="stack__item"><span class="tag tag--red req">REQ</span><span class="mono t-dim">Motion</span><h3 class="display">GSAP</h3><p>ScrollTrigger 水平捲動標線字典、路線描繪、逐字亮起；30 秒短片也是一條 GSAP 時間軸。</p><span class="where mono">全站 · ScrollTrigger</span></div>
+      <div class="stack__item"><span class="tag tag--red req">REQ</span><span class="mono t-dim">Motion</span><h3 class="display">GSAP</h3><p>ScrollTrigger 水平捲動標線字典、路線描繪、逐字亮起；三支 30 秒動態分鏡都是 GSAP 時間軸。</p><span class="where mono">全站 · ScrollTrigger</span></div>
       <div class="stack__item"><span class="tag tag--red req">REQ</span><span class="mono t-dim">Layout</span><h3 class="display">RWD</h3><p>12 欄格線、clamp() 流體字級；1024px / 640px 兩個斷點，手機版 3D 手勢不攔截捲動。</p><span class="where mono">css/*.css</span></div>
       <div class="stack__item"><span class="tag tag--green req">+</span><span class="mono t-dim">Extra</span><h3 class="display">Lenis</h3><p>平滑捲動，和 ScrollTrigger 同步；選單、清單區塊關閉平滑捲動避免衝突。</p><span class="where mono">js/core.js</span></div>
     </div>
@@ -60,7 +83,7 @@
   <!-- AI 紀錄 -->
   <section class="section wrap" id="ai-log">
     <div class="sec-head">
-      <div class="sec-head__idx"><span class="label label--red">§06.2 — AI Log</span></div>
+      <div class="sec-head__idx"><span class="label label--red">§08.2 — AI Log</span></div>
       <div class="sec-head__title"><h2 class="display" style="font-size:clamp(48px,6vw,96px)" data-split>Prompt.<br>Problem.<br>Solving.</h2></div>
       <div class="sec-head__meta mono t-dim">AI 使用紀錄<br>Claude Code</div>
     </div>
@@ -71,12 +94,12 @@
   <!-- 資料聲明 -->
   <section class="section--tight wrap" style="padding-bottom:clamp(96px,12vw,180px)">
     <div class="sec-head">
-      <div class="sec-head__idx"><span class="label">§06.3 — Sources</span></div>
+      <div class="sec-head__idx"><span class="label">§08.3 — Sources</span></div>
       <div class="sec-head__title"><h2 class="display" style="font-size:clamp(48px,6vw,96px)" data-split>Data &amp;<br>credits.</h2></div>
       <div class="sec-head__meta mono t-dim">誠實標示</div>
     </div>
     <div class="disclaimer" data-stagger>
-      <div><span class="mono t-red">Data</span><h3>示意資料</h3><p>熱點位置、回報數與停車場資訊為本專題整理的 seed 資料，用於展示資料庫串接，不代表官方統計。剩餘車位為依時段模擬的數值。</p></div>
+      <div><span class="mono t-red">Data</span><h3>示意資料</h3><p>熱點與 A–E 停車場取自企劃書圖 1，座標為近似值，待現勘校正。剩餘車位在串接交通部 TDX 前為依時段模擬的數值，頁面皆有標示。</p></div>
       <div><span class="mono t-red">Rules</span><h3>法規依據</h3><p>標線與禁停規定參考《道路交通標誌標線號誌設置規則》與《道路交通安全規則》第 111、112 條。實際罰鍰請以最新《道路交通管理處罰條例》為準。</p></div>
       <div><span class="mono t-red">Credits</span><h3>開源與字型</h3><p>底圖 © OpenStreetMap contributors © CARTO。字型 Noto Sans TC、Bebas Neue、JetBrains Mono（Google Fonts）。Three.js、Leaflet、Vue、GSAP、Lenis 皆為開源專案。</p></div>
     </div>

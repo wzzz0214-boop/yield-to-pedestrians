@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>違停熱點地圖 — 讓路給行人</title>
+  <title>違停熱點與步行導引 — 讓路給行人</title>
   <meta name="description" content="一中商圈違停熱點地圖：10 個熱點的位置、尖峰時段、違規類型與民眾回報次數。">
   <meta name="theme-color" content="#1F2328">
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
@@ -19,70 +19,59 @@
 <main id="main">
 
   <section class="page-hero page-hero--red">
-    <div class="page-hero__no" aria-hidden="true">02</div>
+    <div class="page-hero__no" aria-hidden="true">03</div>
     <div class="page-hero__top">
-      <span class="label label--red">§02 — Hotspot Map</span>
-      <span class="mono t-dim">Leaflet · Vue 3 · NeDB / hotspots</span>
+      <span class="label label--red">§03 — Hotspot Map</span>
+      <span class="mono t-dim">Leaflet · Vue 3 · NeDB / hotspots + parkingLots</span>
     </div>
-    <h1 class="display page-hero__title" data-split="now">Hot<span class="accent">spots</span><span class="zh">違停熱點地圖</span></h1>
+    <h1 class="display page-hero__title" data-split="now">Hot<span class="accent">spots</span><span class="zh">違停熱點與步行導引動線</span></h1>
     <div class="page-hero__bottom">
-      <p class="lead" data-reveal="fade">我們把一中商圈最常被違停佔用的 10 個位置標在地圖上。圓圈越大，代表回報越多。看到現場有違停？按下「我也看到了」，數字會即時寫進資料庫。</p>
+      <p class="lead" data-reveal="fade">以一中街 × 育才街口為圓心，標出三個核心違停熱點，以及步行 3–8 分鐘內可到的合法停車場 A–E。虛線是從熱點走到停車場的步行導引動線。</p>
       <dl class="meta" data-stagger>
-        <div class="kv"><dt>熱點</dt><dd data-k="n">—</dd></div>
-        <div class="kv"><dt>回報總數</dt><dd data-k="r">—</dd></div>
-        <div class="kv"><dt>高風險</dt><dd class="t-red" data-k="s">—</dd></div>
-        <div class="kv"><dt>尖峰</dt><dd>18–22<small style="font-size:.5em">時</small></dd></div>
+        <div class="kv"><dt>核心熱點</dt><dd class="t-red" data-k="n">—</dd></div>
+        <div class="kv"><dt>合法停車場</dt><dd class="t-green" data-k="p">—</dd></div>
+        <div class="kv"><dt>步行圈</dt><dd>250<small style="font-size:.5em">/500 m</small></dd></div>
+        <div class="kv"><dt>民眾回報</dt><dd data-k="r">—</dd></div>
       </dl>
     </div>
   </section>
 
-  <!-- Vue App -->
   <section id="app" class="mapapp" v-cloak>
     <aside class="mapapp__panel" aria-label="熱點清單">
       <div class="mapapp__head">
         <div class="mapapp__sum">
-          <div><span class="mono t-dim">顯示中</span><br><b>{{ String(filtered.length).padStart(2, '0') }}<small>/ {{ hotspots.length }}</small></b></div>
-          <div style="text-align:right"><span class="mono t-dim">排序</span><br>
+          <div><span class="mono t-dim">核心違停熱點</span><br><b>{{ String(hotspots.length).padStart(2, '0') }}</b></div>
+          <div style="text-align:right"><span class="mono t-dim">車種</span>
             <div class="filters" style="justify-content:flex-end;margin-top:6px">
-              <button class="chip" :class="{ 'is-active': sort === 'reports' }" @click="sort = 'reports'">回報數</button>
-              <button class="chip" :class="{ 'is-active': sort === 'severity' }" @click="sort = 'severity'">風險</button>
+              <button v-for="o in ['全部', '汽車', '機車']" :key="o" class="chip" :class="{ 'is-active': vehicle === o }" @click="vehicle = o">{{ o }}</button>
             </div>
           </div>
-        </div>
-        <div class="filters" role="group" aria-label="風險等級">
-          <button v-for="o in sevOpts" :key="o.v" class="chip chip--red" :class="{ 'is-active': sev === o.v }" @click="sev = o.v"><span class="dot" v-if="o.v"></span>{{ o.t }}</button>
-        </div>
-        <div class="filters" role="group" aria-label="車種">
-          <button v-for="o in ['全部', '機車', '汽車']" :key="o" class="chip" :class="{ 'is-active': vehicle === o }" @click="vehicle = o">{{ o }}</button>
         </div>
       </div>
 
       <div class="mapapp__list" ref="list" data-lenis-prevent>
-        <div v-if="loading" style="padding:24px;display:grid;gap:12px">
-          <div class="skeleton" style="height:84px" v-for="i in 5" :key="i"></div>
-        </div>
+        <div v-if="loading" style="padding:24px;display:grid;gap:12px"><div class="skeleton" style="height:84px" v-for="i in 3" :key="i"></div></div>
         <p v-else-if="error" class="empty" style="margin:24px">資料載入失敗：{{ error }}</p>
-        <p v-else-if="!filtered.length" class="empty" style="margin:24px">這個條件下沒有熱點 🎉</p>
-        <div v-for="(h, i) in filtered" :key="h._id" class="hs" :class="{ 'is-active': active === h._id }" :data-id="h._id"
+        <div v-for="h in filtered" :key="h._id" class="hs" :class="{ 'is-active': active === h._id }" :data-id="h._id"
              role="button" tabindex="0" @click="select(h, true)" @keydown.enter="select(h, true)">
           <div class="hs__top">
-            <span class="mono t-dim">{{ h.code }}</span>
+            <span class="mono t-dim">{{ h.code }}・{{ h.road }}</span>
             <span class="sev" :aria-label="'風險 ' + h.severity"><i v-for="n in 3" :key="n" :class="{ on: n <= h.severity }"></i></span>
           </div>
           <div>
             <div class="hs__name">{{ h.name }}</div>
-            <div class="hs__meta"><span class="mono">{{ h.peak }}</span><span class="tag" v-for="v in h.vehicles" :key="v">{{ v }}</span></div>
+            <div class="hs__meta"><span class="tag tag--red">{{ h.issue }}</span><span class="tag" v-for="v in h.vehicles" :key="v">{{ v }}</span></div>
           </div>
           <div class="hs__count"><b>{{ h.reports }}</b><span class="mono t-dim">回報</span></div>
           <div class="hs__detail" v-if="active === h._id">
             <div class="hs__detail-in">
               <p>{{ h.note }}</p>
               <div class="hs__rule"><span class="mono">RULE</span>{{ h.rule }}</div>
+              <p class="mono t-dim" style="text-transform:none">觀察時段：{{ h.peak }}</p>
+              <p class="mono t-dim" style="text-transform:none">最近合法停車場：{{ nearest(h) }}</p>
               <div class="hs__actions">
-                <button class="btn btn--red" :disabled="reported.includes(h._id)" @click.stop="report(h)">
-                  {{ reported.includes(h._id) ? '已回報 ✓' : '我也看到了 +1' }}
-                </button>
-                <a class="btn btn--ghost" href="/parking" @click.stop>附近停車場 <span class="arr">→</span></a>
+                <button class="btn btn--red" :disabled="reported.includes(h._id)" @click.stop="report(h)">{{ reported.includes(h._id) ? '已回報 ✓' : '我也看到了 +1' }}</button>
+                <a class="btn btn--ghost" :href="'/video?film=' + h.film" @click.stop>看第 {{ h.film }} 支短片 <span class="arr">→</span></a>
               </div>
             </div>
           </div>
@@ -91,32 +80,26 @@
     </aside>
 
     <div class="mapapp__map">
-      <div id="map" aria-label="一中商圈違停熱點地圖"></div>
-      <div class="map-hud map-hud--tl mono"><span>CENTER</span><span>{{ center }}</span><span>ZOOM {{ zoom }}</span></div>
+      <div id="map" aria-label="一中商圈違停熱點與合法停車場地圖"></div>
+      <div class="map-hud map-hud--tl mono"><span>CENTER 一中街 × 育才街口</span><span>{{ center }}</span><span>ZOOM {{ zoom }}</span></div>
       <div class="map-hud map-hud--bl">
-        <div class="legend-row"><i></i>違停熱點（點越大越嚴重）</div>
-        <div class="legend-row"><i class="ring"></i>影響範圍（依回報數）</div>
-        <div class="legend-row"><i class="sq"></i>停車場</div>
-        <label class="map-toggle"><input type="checkbox" v-model="showParking" class="sr-only"><span class="switch"></span>顯示停車場</label>
+        <div class="legend-row"><i></i>違停熱點（示意位置）</div>
+        <div class="legend-row"><i class="sq"></i>合法停車場（A–E）</div>
+        <div class="legend-row"><i class="ring"></i>步行圈 250 m／500 m</div>
+        <div class="legend-row"><i class="dash"></i>步行導引動線</div>
+        <label class="map-toggle"><input type="checkbox" v-model="showRoutes" class="sr-only"><span class="switch"></span>顯示導引動線</label>
       </div>
     </div>
   </section>
 
-  <!-- 排行 -->
   <section class="section wrap">
     <div class="sec-head">
-      <div class="sec-head__idx"><span class="label">§02.1 — Ranking</span></div>
-      <div class="sec-head__title"><h2 class="display" style="font-size:clamp(48px,6vw,96px)" data-split>Where it<br>hurts most.</h2></div>
-      <div class="sec-head__meta mono t-dim">依回報數排序</div>
+      <div class="sec-head__idx"><span class="label">§03.1 — Hotspot Files</span></div>
+      <div class="sec-head__title"><h2 class="display" style="font-size:clamp(48px,6vw,96px)" data-split>Three corners,<br>three stories.</h2></div>
+      <div class="sec-head__meta mono t-dim">每個熱點<br>對應一支短片</div>
     </div>
-    <div class="ranking">
-      <div class="ranking__chart" id="ranking"></div>
-      <div class="ranking__aside">
-        <p class="big-quote" data-reveal="fade">最嚴重的熱點，<span class="t-red">都在晚上</span>。夜市開張的 18:00–22:00，是行人最多、違停也最多的時候。</p>
-        <p class="t-muted" data-reveal="fade">資料說明：熱點位置與回報數為本專題整理的示意資料（seed），用來展示資料庫與地圖串接；「我也看到了」的回報會真實寫入 NeDB。</p>
-        <a class="btn" href="/parking" data-reveal="fade" style="justify-self:start">改停停車場 <span class="arr">→</span></a>
-      </div>
-    </div>
+    <div class="hfiles" id="hfiles"></div>
+    <p class="mono t-dim" style="text-transform:none;margin-top:32px">位置為依企劃書圖 1 標示的近似座標，請於第 1–2 週現勘時校正（data/seed/hotspots.json）。現勘數據請到<a href="/dashboard" style="text-decoration:underline">成效儀表板</a>填寫。</p>
   </section>
 
 </main>

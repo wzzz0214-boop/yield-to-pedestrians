@@ -2,7 +2,7 @@ import { createApp, ref, computed, watch, onMounted, nextTick } from 'vue';
 import { gsap, ScrollTrigger, api, countUp, intro, reduced } from './core.js';
 
 const L = window.L;
-const SCHOOL = [24.1494, 120.6853];
+const SCHOOL = [24.1495, 120.684]; // 一中街 × 育才街口
 const TILES = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
 const ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>';
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -12,14 +12,14 @@ createApp({
     const lots = ref([]);
     const loading = ref(true);
     const sort = ref('distance');
-    const type = ref('全部');
     const q = ref('');
     const active = ref(null);
     const origin = ref(null);
     const usingGeo = ref(false);
     const geoMsg = ref('◎ 用我的位置');
     const countdown = ref(60);
-    const sorts = [{ v: 'distance', t: '距離' }, { v: 'price', t: '價格' }, { v: 'free', t: '空位' }];
+    const sorts = [{ v: 'distance', t: '距離' }, { v: 'free', t: '空位' }];
+    const source = ref('simulated');
 
     const shown = computed(() => lots.value.filter((p) => !q.value || (p.name + p.address).includes(q.value)));
 
@@ -27,11 +27,10 @@ createApp({
 
     async function load() {
       const params = new URLSearchParams({ sort: sort.value });
-      if (type.value !== '全部') params.set('type', type.value);
       if (origin.value) { params.set('lat', origin.value[0]); params.set('lng', origin.value[1]); }
       const data = await api(`/api/parking?${params}`);
       const first = !lots.value.length;
-      lots.value = data.rows;
+      lots.value = data.rows; source.value = data.source;
       loading.value = false;
       countdown.value = 60;
       drawMarkers();
@@ -46,9 +45,9 @@ createApp({
       const set = (k, v) => { const el = document.querySelector(`[data-k="${k}"]`); if (el) countUp(el, v, { duration: 1.4 }); };
       intro.then(() => {
         set('n', ls.length);
-        set('t', ls.reduce((s, p) => s + p.carSpaces + p.scooterSpaces, 0));
         const w = document.querySelector('[data-k="w"]'); if (w) w.innerHTML = `${Math.min(...ls.map((p) => p.walkMin))}<small style="font-size:.5em"> 分</small>`;
-        const p = document.querySelector('[data-k="p"]'); if (p) p.innerHTML = `${Math.min(...ls.filter((x) => x.ratePerHour).map((x) => x.ratePerHour))}<small style="font-size:.5em"> 元</small>`;
+        const t = document.querySelector('[data-k="t"]'); if (t) t.innerHTML = `${Math.max(...ls.map((p) => p.walkMin))}<small style="font-size:.5em"> 分</small>`;
+        const p = document.querySelector('[data-k="p"]'); if (p) p.textContent = source.value === 'TDX' ? 'TDX 即時' : '模擬值';
       });
     }
 
@@ -67,9 +66,9 @@ createApp({
       markers.forEach((m) => m.remove()); markers.clear();
       lots.value.forEach((p, i) => {
         const m = L.marker([p.lat, p.lng], {
-          icon: L.divIcon({ className: '', iconSize: [28, 28], iconAnchor: [14, 14], html: `<div class="ppin" data-pid="${p._id}">${i + 1}</div>` }),
+          icon: L.divIcon({ className: '', iconSize: [28, 28], iconAnchor: [14, 14], html: `<div class="ppin" data-pid="${p._id}">${p.code}</div>` }),
           title: p.name,
-        }).bindPopup(`<div class="popup"><span class="mono" style="color:#5FD08E">${esc(p.code)} · ${esc(p.type)}</span><h4>${esc(p.name)}</h4><p>${esc(p.rate)}</p><p class="mono" style="margin-top:6px">步行 ${p.walkMin} 分 · 使用率 ${p.occupancy}%</p></div>`, { closeButton: false })
+        }).bindPopup(`<div class="popup"><span class="mono" style="color:#5FD08E">${esc(p.code)} · ${esc(p.type)}</span><h4>${esc(p.name)}</h4><p>${esc(p.rate)}</p><p class="mono" style="margin-top:6px">步行約 ${p.walkMin} 分</p></div>`, { closeButton: false })
           .on('click', () => { active.value = p._id; })
           .addTo(map);
         markers.set(p._id, m);
@@ -103,7 +102,7 @@ createApp({
       }, () => { geoMsg.value = '無法取得位置'; }, { timeout: 8000 });
     }
 
-    watch([sort, type], load);
+    watch(sort, load);
 
     onMounted(() => {
       initMap();
@@ -111,6 +110,6 @@ createApp({
       setInterval(() => { countdown.value -= 1; if (countdown.value <= 0) load(); }, 1000);
     });
 
-    return { lots, shown, loading, sort, type, q, sorts, active, usingGeo, geoMsg, countdown, hover, focus, navUrl, level, locate };
+    return { lots, shown, loading, sort, source, q, sorts, active, usingGeo, geoMsg, countdown, hover, focus, navUrl, level, locate };
   },
 }).mount('#app');

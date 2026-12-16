@@ -291,11 +291,11 @@ export function createScene(canvas, { labels, gsap, onHover, onTow, onCleared, i
     }
   }
   const car1 = makeCar(0xf4f2ec); car1.userData.isCar = true;
-  addOffender(car1, new THREE.Vector3(-3.4, 0, -CW), 0, { code: 'HS-01', label: '汽車停在斑馬線' });
+  addOffender(car1, new THREE.Vector3(-3.4, 0, -CW), 0, { code: 'HS-1', label: '紅線轉角遮蔽視線' });
   const sc1 = makeScooter(0xd7263d);
-  addOffender(sc1, new THREE.Vector3(3.2, 0, CW), Math.PI / 2.3, { code: 'HS-02', label: '機車擋住行人穿越道' });
+  addOffender(sc1, new THREE.Vector3(3.2, 0, CW), Math.PI / 2.3, { code: 'HS-2', label: '機車擋住行人通道' });
   const car2 = makeCar(0x3a4049); car2.userData.isCar = true;
-  addOffender(car2, new THREE.Vector3(CURB + 9, 0, -ROAD + 1.3), Math.PI / 2, { code: 'HS-06', label: '紅線並排停車' });
+  addOffender(car2, new THREE.Vector3(CURB + 9, 0, -ROAD + 1.3), Math.PI / 2, { code: 'HS-3', label: '並排臨停買飲料' });
 
   /* ---------- 行人 ---------- */
   const pedMat = (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.6, emissive: c, emissiveIntensity: 0.25 });

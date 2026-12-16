@@ -124,7 +124,7 @@ function rules() {
   if (reduced) return;
   cards.forEach((card) => {
     const st = { trigger: card, containerAnimation: tween, start: 'left 85%', end: 'left 30%', scrub: true };
-    const line = card.querySelector('.line');
+    const line = card.querySelector('.line, .walkway');
     const stripes = card.querySelector('.stripes');
     const measure = card.querySelector('.measure');
     if (line) gsap.from(line, { scaleY: 0, ease: 'none', scrollTrigger: st });

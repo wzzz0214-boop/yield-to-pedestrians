@@ -85,7 +85,8 @@ input:checked + .switch::after { transform: translateX(16px); }
 .lot:hover, .lot.is-active { border-color: var(--line-2); }
 .lot:hover::after, .lot.is-active::after { transform: scaleY(1); }
 .lot__top { display: flex; justify-content: space-between; align-items: center; }
-.lot__rank { font-family: var(--f-display); font-size: 20px; color: var(--dim); }
+.lot__rank { font-family: var(--f-mono); font-size: 11px; color: var(--dim); letter-spacing: .08em; }
+.lot__rank b { font-family: var(--f-display); font-weight: 400; font-size: 28px; color: var(--green-l); margin-left: 6px; vertical-align: -3px; }
 .lot__name { font-weight: 900; font-size: 22px; line-height: 1.3; margin: 0; }
 .lot__addr { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
 .lot__nums { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -340,3 +341,49 @@ select.input { appearance: none; -webkit-appearance: none; background: var(--asp
   .map-hud--bl { left: 12px; bottom: 16px; padding: 10px 12px; }
   .map-hud--bl .legend-row { display: none; }
 }
+
+/* 問卷：KPI 與複選 */
+.kpi-big { display: grid; gap: 6px; }
+.kpi-big b { font-family: var(--f-display); font-weight: 400; font-size: clamp(110px, 11vw, 190px); line-height: .8; }
+.kpi-big b small { font-size: .4em; color: var(--muted); }
+.meter { position: relative; height: 10px; background: var(--asphalt-d); margin-top: 18px; }
+.meter i { position: absolute; inset: 0 auto 0 0; background: var(--red); transition: width 1s var(--ease-out); }
+.meter em { position: absolute; top: -8px; bottom: -8px; width: 2px; background: var(--white); }
+.meter em span { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-family: var(--f-mono); font-size: 10px; font-style: normal; white-space: nowrap; color: var(--white); }
+.kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.kpi-row > div { border-top: 1px solid var(--line); padding-top: 10px; display: grid; gap: 4px; }
+.kpi-row b { font-family: var(--f-display); font-weight: 400; font-size: 44px; line-height: 1; }
+.kpi-row b small { font-size: .5em; color: var(--muted); }
+.checks { display: grid; gap: 8px; }
+.check { display: flex; align-items: center; gap: 14px; text-align: left; padding: 14px 18px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--line-2); font-size: 16px; transition: background .3s, box-shadow .3s; }
+.check:hover { box-shadow: inset 0 0 0 1px var(--white); }
+.check.is-on { background: var(--white); color: var(--asphalt); box-shadow: none; font-weight: 700; }
+.check__box { width: 22px; height: 22px; flex: none; border-radius: 4px; box-shadow: inset 0 0 0 1px currentColor; display: grid; place-items: center; }
+.check.is-on .check__box { background: var(--red); color: #fff; box-shadow: none; }
+
+/* 地圖：步行圈標籤、停車場名稱、導引線圖例、熱點檔案 */
+.ring-lbl { position: absolute; transform: translate(-50%, -130%); white-space: nowrap; font-family: var(--f-mono); font-size: 10px; color: var(--white); background: rgba(15,17,20,.8); padding: 2px 6px; border-radius: 2px; }
+.ppin__lbl { position: absolute; left: 36px; top: 50%; transform: translateY(-50%); white-space: nowrap; font-size: 12px; font-weight: 700; color: var(--white); background: rgba(15,17,20,.82); padding: 3px 8px; border-radius: 3px; line-height: 1.35; pointer-events: none; }
+.ppin__lbl small { font-weight: 400; color: #5FD08E; font-size: 10px; }
+.legend-row i.dash { width: 16px; height: 0; border-radius: 0; background: none; border-top: 2px dashed var(--green-l); }
+.pin__code { font-size: 11px; }
+.hfiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+.hfile { background: var(--asphalt-d); border: 1px solid var(--line); border-radius: 4px; padding: 28px; display: grid; gap: 14px; align-content: start; box-shadow: inset 0 3px 0 var(--red); }
+.hfile__top { display: flex; justify-content: space-between; align-items: center; }
+.hfile__top .display { font-size: 56px; color: var(--red); }
+.hfile h3 { margin: 0; font-size: 24px; font-weight: 900; }
+.hfile p { margin: 0; font-size: 14px; }
+.hfile dl { margin: 0; display: grid; border-top: 1px solid var(--line); }
+.hfile dl div { display: grid; grid-template-columns: 110px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.hfile dt { color: var(--dim); font-family: var(--f-mono); font-size: 11px; }
+.hfile dd { margin: 0; }
+.hfile__links { display: flex; flex-wrap: wrap; gap: 8px; }
+.hfile__links .btn { height: 42px; padding: 0 18px; font-size: 11px; }
+@media (max-width: 1024px) { .hfiles { grid-template-columns: 1fr; } }
+.map-table td { vertical-align: top; line-height: 1.6; }
+.map-table td:first-child { color: var(--muted); width: 38%; }
+.map-table td:last-child { font-family: var(--f-mono); font-size: 12px; white-space: nowrap; }
+.map-table a { text-decoration: underline; text-underline-offset: 3px; }
+.dtable { width: 100%; border-collapse: collapse; font-size: 14px; }
+.dtable th { text-align: left; font-family: var(--f-mono); font-size: 10px; letter-spacing: .08em; color: var(--dim); font-weight: 400; padding: 10px; border-bottom: 1px solid var(--line-2); }
+.dtable td { padding: 14px 10px; border-bottom: 1px solid var(--line); }

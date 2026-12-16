@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-Hant" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>罰單繳費完成頁觸發示意 — 讓路給行人</title>
+  <meta name="description" content="中長期提案示意：只有違規地點屬一中商圈的罰單，在線上繳費完成後才彈出可略過的宣導視窗。">
+  <meta name="theme-color" content="#1F2328">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/ticket.css">
+  <script type="importmap">{ "imports": { "vue": "/vendor/vue/vue.esm-browser.prod.js" } }</script>
+</head>
+<body data-page="ticket">
+<main id="main">
+
+  <section class="page-hero">
+    <div class="page-hero__top">
+      <span class="label label--red">Phase 2 — Policy Proposal</span>
+      <span class="mono t-dim">中長期制度化管道・第 12 週結案後向機關提案</span>
+    </div>
+    <h1 class="display page-hero__title" data-split="now">Geo<span class="t-red">fence</span>.<span class="zh">罰單繳費完成頁・觸發示意</span></h1>
+    <div class="page-hero__bottom">
+      <p class="lead" data-reveal="fade">企劃書的中長期目標：建議在罰單線上查詢／繳費系統中，<strong style="color:var(--white)">只有違規地點屬北區一中商圈的罰單</strong>，在繳費完成確認頁才彈出可略過的宣導視窗，避免全市無差別推播，也不阻擋繳費。下方是這個機制的<strong style="color:var(--white)">情境模擬</strong>。</p>
+    </div>
+  </section>
+
+  <section class="wrap tdemo" id="app" v-cloak>
+    <div class="tdemo__flow">
+      <span class="label">觸發流程</span>
+      <ol class="flow">
+        <li :class="{ on: stage >= 1 }"><b>01</b><span>違停舉發</span><small>罰單違規地點屬北區三民路、一中街、育才街、太平路等路段</small></li>
+        <li :class="{ on: stage >= 2 }"><b>02</b><span>地理圍欄判定</span><small>依「違規地點代碼」判定，只推播一中商圈案件</small></li>
+        <li :class="{ on: stage >= 3 }"><b>03</b><span>繳費完成確認頁</span><small>彈出宣導視窗；可略過，不阻擋繳費、領車</small></li>
+      </ol>
+      <div class="sim-ctrl">
+        <span class="mono t-dim">模擬一張罰單的違規地點</span>
+        <div class="loc-grid">
+          <button v-for="l in locations" :key="l.label" class="loc" :class="{ 'is-on': loc.road === l.road, out: !l.expect }" @click="pick(l)">
+            <span>{{ l.district }}</span><b>{{ l.road }}</b><small>{{ l.expect ? '一中商圈' : '商圈外' }}</small>
+          </button>
+        </div>
+        <button class="btn btn--red" @click="pay" :disabled="busy">{{ busy ? '處理中…' : '模擬「繳費完成」' }} <span class="arr">→</span></button>
+        <p v-if="result" class="geo-result" :class="result.inside ? 'in' : 'out'"><b>{{ result.inside ? '✓ 觸發宣導視窗' : '— 不觸發' }}</b>{{ result.reason }}</p>
+      </div>
+    </div>
+
+    <div class="tdemo__device">
+      <div class="sim-banner mono">情境模擬・非任何政府機關官方頁面・不含真實罰單資料</div>
+      <div class="sim-page">
+        <div class="sim-head"><span class="sim-logo">罰單線上繳費（示意）</span><span class="mono">STEP 3 / 3</span></div>
+        <div v-if="stage < 3" class="sim-empty">
+          <p>選擇左邊的違規地點，按「模擬繳費完成」。</p>
+        </div>
+        <div v-else class="sim-done">
+          <div class="sim-check">✓</div>
+          <h3>繳費完成</h3>
+          <dl>
+            <div><dt>單號</dt><dd class="mono">示意-{{ no }}</dd></div>
+            <div><dt>違規地點</dt><dd>臺中市{{ loc.district }}{{ loc.road }}</dd></div>
+            <div><dt>違規事實</dt><dd>違規停車（示意）</dd></div>
+            <div><dt>金額</dt><dd>●●● 元（示意）</dd></div>
+          </dl>
+          <p class="sim-fine">本頁為宣導機制示意，非實際繳費頁面。</p>
+        </div>
+
+        <div class="sim-modal" v-if="popup" role="dialog" aria-label="宣導視窗">
+          <div class="sim-modal__card">
+            <span class="mono">一中商圈・情境同理短影音</span>
+            <h4>花 30 秒看看行人視角，<br>一起守護一中街步行安全</h4>
+            <p>您的繳費已完成。這個視窗<b>不影響任何繳費或領車流程</b>，隨時可以關閉。</p>
+            <a class="btn btn--red btn--block" href="/scan?src=ticket">立即觀看（30 秒）</a>
+            <button class="btn btn--ghost btn--block" @click="popup = false">略過，關閉視窗</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight wrap" style="padding-bottom:clamp(96px,12vw,160px)">
+    <div class="disclaimer" data-stagger>
+      <div><span class="mono t-red">Law</span><h3>不當聯結禁止</h3><p>依《行政程序法》第 94 條精神，宣導視窗只出現在繳費「完成後」，且一律可略過，不以觀看影片作為繳費或領車的條件。</p></div>
+      <div><span class="mono t-red">Precision</span><h3>只推一中商圈</h3><p>以罰單的違規地點代碼做地理圍欄判定，只有指定路段的案件才觸發，不打擾全市其他民眾。API：<code class="mono">GET /api/geofence?district=北區&amp;road=一中街</code></p></div>
+      <div><span class="mono t-red">Status</span><h3>屬提案階段</h3><p>實際系統由主管機關維運，修改需行政審核，無法在 12 週內上線；本頁用於向機關說明機制與使用者體驗。</p></div>
+    </div>
+  </section>
+
+</main>
+<footer id="footer"></footer>
+
+<script src="/vendor/gsap/gsap.min.js"></script>
+<script src="/vendor/gsap/ScrollTrigger.min.js"></script>
+<script type="module">
+import { createApp, ref } from 'vue';
+import { api } from '/js/core.js';
+import { track } from '/js/track.js';
+const locations = [
+  { district: '北區', road: '一中街', expect: true },
+  { district: '北區', road: '育才街', expect: true },
+  { district: '北區', road: '三民路三段', expect: true },
+  { district: '北區', road: '太平路', expect: true },
+  { district: '西屯區', road: '臺灣大道三段', expect: false },
+  { district: '南屯區', road: '公益路二段', expect: false },
+];
+createApp({
+  setup() {
+    const loc = ref(locations[0]); const stage = ref(0); const popup = ref(false); const result = ref(null); const busy = ref(false);
+    const no = ref('0000');
+    const pick = (l) => { loc.value = l; stage.value = 1; popup.value = false; result.value = null; };
+    async function pay() {
+      busy.value = true; popup.value = false; result.value = null; stage.value = 1;
+      no.value = String(Math.floor(Math.random() * 9000) + 1000);
+      await new Promise((r) => setTimeout(r, 500));
+      const g = await api(`/api/geofence?district=${encodeURIComponent(loc.value.district)}&road=${encodeURIComponent(loc.value.road)}`);
+      stage.value = 2; result.value = g;
+      await new Promise((r) => setTimeout(r, 500));
+      stage.value = 3;
+      if (g.inside) { setTimeout(() => { popup.value = true; track('ticket_popup', { src: 'ticket' }); }, 700); }
+      busy.value = false;
+    }
+    return { locations, loc, stage, popup, result, busy, no, pick, pay };
+  },
+}).mount('#app');
+</script>
+</body>
+</html>

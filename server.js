@@ -20,6 +20,7 @@ app.use('/vendor/three', express.static(nm('three/build'), cache));
 app.use('/vendor/three-addons', express.static(nm('three/examples/jsm'), cache));
 app.use('/vendor/leaflet', express.static(nm('leaflet/dist'), cache));
 app.use('/vendor/lenis', express.static(nm('lenis/dist'), cache));
+app.use('/vendor/qrcode', express.static(nm('qrcode-generator/dist'), cache));
 app.use('/vendor/gsap', express.static(nm('gsap/dist'), cache));
 
 app.use('/api', api);

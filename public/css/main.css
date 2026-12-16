@@ -242,11 +242,11 @@ input, select, textarea { font: inherit; color: inherit; }
 .menu__item { overflow: hidden; border-bottom: 1px solid var(--line); }
 .menu__link {
   display: grid; grid-template-columns: 56px 1fr auto; align-items: baseline; gap: 16px;
-  padding: clamp(6px, 1.2vh, 14px) 0;
+  padding: clamp(4px, .9vh, 10px) 0;
   transition: color .4s, padding .5s var(--ease-out);
 }
 .menu__link .n { font-family: var(--f-mono); font-size: 12px; color: var(--dim); }
-.menu__link .t { font-family: var(--f-display); font-size: clamp(44px, 6.4vw, 104px); line-height: .9; }
+.menu__link .t { font-family: var(--f-display); font-size: clamp(36px, 5vw, 84px); line-height: .9; }
 .menu__link .z { font-weight: 700; font-size: clamp(14px, 1.2vw, 18px); color: var(--muted); }
 .menu__link:hover { color: var(--red); padding-left: 16px; }
 .menu__link.is-current .n { color: var(--red); }

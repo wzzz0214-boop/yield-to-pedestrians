@@ -4,28 +4,24 @@
 
 > 斑馬線是行人的，不是你的停車格。停進停車場，只要多走三分鐘。
 
+## 依據企劃書
+
+本網站實作應用文與習作企劃書《減少汽機車違規停車行為——一中商圈違停改善與情境式數位道安教育配套企劃書》（多媒三1 第七組）的數位部分：多場域 QR Code → 30 秒情境同理短影音 → 合法停車場導引，並把每一步做成可衡量的 KPI。
+
 ## 頁面
 
-| # | 路徑 | 頁面 | 重點技術 |
-|---|------|------|----------|
-| 01 | `/` | 首頁 | **Three.js** 可旋轉、可點擊拖吊違停車輛的 3D 路口；**GSAP ScrollTrigger** 水平捲動標線字典、路線描繪、逐字亮起 |
-| 02 | `/map` | 違停熱點地圖 | **Leaflet** + **Vue 3** 讀 `hotspots`，篩選、排序、「我也看到了 +1」寫回資料庫 |
-| 03 | `/parking` | 附近停車場清單 | **Vue 3** 讀 `parkingLots`，距離／價格／空位排序、定位、Leaflet 地圖 |
-| 04 | `/video` | 30 秒宣導短片 | 以 **GSAP Timeline** 製作的動態影像＋自製播放器（拖曳、分鏡跳轉、全螢幕） |
-| 05 | `/feedback` | 問卷回饋 | **Vue 3** 表單驗證 → `POST /api/feedback` → `feedback` collection，即時統計＋留言牆 |
-| 06 | `/about` | 關於・AI 使用紀錄 | 技術說明、資料聲明、AI 使用紀錄（Prompt / Problem / Solving） |
-
-## 課程規定對照
-
-- [x] Express 後端（`server.js`、`server/api.js`）
-- [x] NeDB 資料庫，三個 collections：`hotspots`、`parkingLots`、`feedback`（`server/db.js`）
-- [x] Three.js（首頁 3D 路口，`public/js/scene.js`）＋**加分：可旋轉互動 3D**（拖曳旋轉、點擊拖吊）
-- [x] Leaflet（熱點地圖、停車場地圖）
-- [x] RWD（1024px / 640px 斷點，手機 3D 手勢不攔截捲動）
-- [x] Vue 3 接資料庫（map / parking / feedback 三頁）
-- [x] GSAP ScrollTrigger（全站）
-- [x] AI 使用紀錄（`AI_LOG.md`＋網站 `/about#ai-log`）
-- [x] GitHub + Render（`render.yaml`）
+| # | 路徑 | 頁面 | 對應企劃書 | 重點技術 |
+|---|------|------|-----------|----------|
+| 01 | `/` | 首頁 | 摘要、緣起、運作方式 | **Three.js** 可旋轉、可點擊拖吊違停車輛的 3D 路口；**GSAP ScrollTrigger** |
+| 02 | `/scan?src=tow\|hotspot\|lot` | 掃碼體驗 | 伍、四 UI 線框圖（畫面 1–3） | **Vue 3**：友善引導彈窗 → 9:16 短影音＋公益徽章 → 合法停車場＋**Leaflet** |
+| 03 | `/map` | 違停熱點地圖 | 伍、二 圖 1 | **Leaflet**：3 熱點、A–E 停車場、250／500 m 步行圈、導引動線 |
+| 04 | `/parking` | 合法停車場 | 伍、四 畫面三 | **Vue 3**：距離／空位排序、定位、導航；TDX 選用串接 |
+| 05 | `/video` | 三支情境短影音 | 伍、三 分鏡腳本 | 9:16 **GSAP** 動態分鏡，實拍 mp4 放入 `public/media/` 自動替換 |
+| 06 | `/feedback` | 不記名認知問卷 | 參、目標（認知 75%） | **Vue 3** 表單 → `feedback` collection |
+| 07 | `/dashboard` | 成效儀表板 | 參、目標＋附錄四 | KPI 對照目標、前後測圖表、現勘紀錄表單、CSV 匯出 |
+| 08 | `/about` | 企劃・AI 紀錄 | — | 企劃對照表、技術說明、AI 使用紀錄 |
+| — | `/ticket-demo` | 罰單繳費完成頁觸發示意 | 伍、一 中長期 | 地理圍欄 `/api/geofence`；標示為情境模擬 |
+| — | `/qr` | QR Code 告示牌 | 伍、一 短期試辦 | 三種告示牌，可列印 A4 |
 
 ## 本機執行
 
@@ -42,13 +38,26 @@ npm run reset-db   # 清空資料庫，下次啟動重新寫入 seed
 
 | Method | Path | 說明 |
 |--------|------|------|
-| GET | `/api/hotspots?severity=&vehicle=` | 熱點清單（依回報數排序） |
-| GET | `/api/hotspots/:id` | 單一熱點（`_id` 或 `code`） |
-| POST | `/api/hotspots/:id/report` | 回報次數 +1 |
-| GET | `/api/parking?sort=distance\|price\|free&type=&lat=&lng=` | 停車場（含距離、步行分鐘、模擬剩餘車位） |
-| GET | `/api/feedback?limit=` | 最新回饋＋統計 |
-| POST | `/api/feedback` | 新增回饋（伺服器端驗證、honeypot、30 秒限流） |
-| GET | `/api/stats` | 首頁統計數字 |
+| GET | `/api/hotspots` | 熱點清單（含現勘紀錄） |
+| POST | `/api/hotspots/:id/report` | 「我也看到了」回報 +1 |
+| POST | `/api/hotspots/:id/observations` | 新增現勘紀錄（前測／後測） |
+| GET | `/api/parking?sort=distance\|free&lat=&lng=` | 合法停車場（距離、步行分鐘、剩餘車位；TDX 或模擬） |
+| POST | `/api/events` | 去識別化事件（scan / play / complete / skip / parking_view / nav_click …） |
+| GET | `/api/feedback` / POST `/api/feedback` | 不記名認知問卷 |
+| GET | `/api/kpi` | 儀表板 KPI |
+| GET | `/api/geofence?district=&road=` | 罰單違規地點是否屬一中商圈 |
+| GET | `/api/stats` | 首頁統計 |
+
+NeDB collections：`hotspots`、`parkingLots`、`feedback`、`events`。
+
+## TDX 即時車位（選用）
+
+申請交通部 TDX 帳號後：
+1. 設定環境變數 `TDX_CLIENT_ID`、`TDX_CLIENT_SECRET`（Render → Environment）。
+2. 執行 `npm run tdx:check 停車場名稱關鍵字`，找到 CarParkID，填進 `data/seed/parkingLots.json` 的 `tdxId`。
+3. 刪除 `data/db` 讓 seed 重新寫入（或 `npm run reset-db`），重啟後 `/api/parking` 會回傳 `source: "TDX"`。
+
+> 這段串接尚未用真實帳號測試，啟用前請先用 `tdx:check` 確認欄位格式。
 
 ## 部署到 Render
 
@@ -61,8 +70,11 @@ npm run reset-db   # 清空資料庫，下次啟動重新寫入 seed
 
 ## 資料聲明
 
-熱點與停車場為專題示意資料（`data/seed/*.json`），非官方統計；剩餘車位依時段模擬。之後申請 TDX 帳號後，只要替換 `/api/parking` 的資料來源即可，前端不用改。
-法規依據：《道路交通標誌標線號誌設置規則》、《道路交通安全規則》第 111、112 條。
+- 熱點（3 個）與停車場（A–E）取自企劃書圖 1，**座標為近似值**，請於現勘時校正 `data/seed/*.json`。
+- 剩餘車位在串接 TDX 前為**依時段模擬的數值**，頁面上皆標示「模擬」。
+- 回報數、掃碼人次、問卷都從 0 開始累積，沒有預填數字。
+- 罰單觸發頁為情境模擬，不仿照任何政府機關頁面，不含真實罰單資料。
+- 法規依據：《道路交通標誌標線號誌設置規則》、《道路交通安全規則》第 111、112 條。
 
 ## 設計系統
 

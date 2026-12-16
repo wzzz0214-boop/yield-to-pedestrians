@@ -19,19 +19,19 @@
 <main id="main">
 
   <section class="page-hero page-hero--green">
-    <div class="page-hero__no" aria-hidden="true">03</div>
+    <div class="page-hero__no" aria-hidden="true">04</div>
     <div class="page-hero__top">
-      <span class="label label--green">§03 — Parking Nearby</span>
+      <span class="label label--green">§04 — Legal Parking</span>
       <span class="mono t-dim">Vue 3 · NeDB / parkingLots · Leaflet</span>
     </div>
-    <h1 class="display page-hero__title" data-split="now">Park <span class="accent">here</span>,<br>not there.<span class="zh">附近停車場清單</span></h1>
+    <h1 class="display page-hero__title" data-split="now">Park <span class="accent">here</span>,<br>not there.<span class="zh">周邊合法停車場</span></h1>
     <div class="page-hero__bottom">
-      <p class="lead" data-reveal="fade">一中商圈周邊其實有不少停車場，多數離一中街走路不到 5 分鐘。依距離、費率或剩餘車位排序，也可以用你現在的位置重新計算。</p>
+      <p class="lead" data-reveal="fade">從一中街口走 2 到 8 分鐘，就有 5 座合法停車場。依距離或剩餘車位排序，也可以用你現在的位置重新計算，一鍵用 Google Maps 導航過去。只列合法公私立停車場，不放任何商業廣告或折價券。</p>
       <dl class="meta" data-stagger>
         <div class="kv"><dt>停車場</dt><dd data-k="n">—</dd></div>
-        <div class="kv"><dt>總車位</dt><dd class="t-green" data-k="t">—</dd></div>
+        <div class="kv"><dt>最遠</dt><dd data-k="t">—</dd></div>
         <div class="kv"><dt>最近</dt><dd data-k="w">—</dd></div>
-        <div class="kv"><dt>最低費率</dt><dd data-k="p">—</dd></div>
+        <div class="kv"><dt>車位資料</dt><dd data-k="p" style="font-size:24px">—</dd></div>
       </dl>
     </div>
   </section>
@@ -41,10 +41,6 @@
       <div class="park-controls__group">
         <span class="mono">Sort</span>
         <button v-for="o in sorts" :key="o.v" class="chip chip--green" :class="{ 'is-active': sort === o.v }" @click="sort = o.v">{{ o.t }}</button>
-      </div>
-      <div class="park-controls__group">
-        <span class="mono">Type</span>
-        <button v-for="o in ['全部', '汽車', '機車']" :key="o" class="chip" :class="{ 'is-active': type === o }" @click="type = o">{{ o }}</button>
       </div>
       <div class="park-controls__group">
         <label class="search"><span class="sr-only">搜尋停車場</span>
@@ -58,8 +54,8 @@
     <div class="park-layout">
       <div class="park-list">
         <div class="park-status mono">
-          <span class="live">模擬即時車位 · 每 60 秒更新（下次 {{ countdown }}s）</span>
-          <span>起點：{{ usingGeo ? '你的位置' : '臺中一中' }} · {{ shown.length }} 筆</span>
+          <span class="live">{{ source === 'TDX' ? 'TDX 即時車位' : '模擬車位數' }} · 每 60 秒更新（下次 {{ countdown }}s）</span>
+          <span>起點：{{ usingGeo ? '你的位置' : '一中街 × 育才街口' }} · {{ shown.length }} 筆</span>
         </div>
         <template v-if="loading">
           <div class="skeleton" style="height:380px" v-for="i in 4" :key="i"></div>
@@ -68,21 +64,21 @@
         <article v-for="(p, i) in shown" :key="p._id" class="lot" :class="{ 'is-active': active === p._id }"
                  @mouseenter="hover(p)" @mouseleave="hover(null)">
           <div class="lot__top">
-            <span class="lot__rank">{{ String(i + 1).padStart(2, '0') }}</span>
-            <span class="tag tag--green">{{ p.type }}</span>
+            <span class="lot__rank">停車場 <b>{{ p.code }}</b></span>
+            <span class="tag" :class="p.simulated ? 'tag--yellow' : 'tag--green'">{{ p.simulated ? '模擬數值' : 'TDX 即時' }}</span>
           </div>
           <div>
             <h3 class="lot__name">{{ p.name }}</h3>
-            <p class="lot__addr">{{ p.address }} · {{ p.hours }}</p>
+            <p class="lot__addr">{{ p.address }}・企劃書標示：{{ p.proposalDistance }}</p>
           </div>
           <div class="lot__nums">
-            <div class="lot__num" :class="level(p.carFree, p.carSpaces)">
+            <div class="lot__num" :class="{ 'is-low': p.carFree < 10 }">
               <span class="mono">汽車剩餘</span>
-              <b>{{ p.carSpaces ? p.carFree : '—' }}<small v-if="p.carSpaces">/{{ p.carSpaces }}</small></b>
+              <b>{{ p.carFree }}<small v-if="p.carTotal">/{{ p.carTotal }}</small><small v-else> 格</small></b>
             </div>
-            <div class="lot__num" :class="level(p.scooterFree, p.scooterSpaces)">
+            <div class="lot__num" :class="{ 'is-low': p.scooterFree < 10 }">
               <span class="mono">機車剩餘</span>
-              <b>{{ p.scooterSpaces ? p.scooterFree : '—' }}<small v-if="p.scooterSpaces">/{{ p.scooterSpaces }}</small></b>
+              <b>{{ p.scooterFree }}<small v-if="p.scooterTotal">/{{ p.scooterTotal }}</small><small v-else> 格</small></b>
             </div>
           </div>
           <div class="occ">
@@ -92,7 +88,7 @@
           <div class="lot__facts">
             <div><span class="mono">步行</span><span class="walk">{{ p.walkMin }}<small class="mono"> MIN</small></span></div>
             <div><span class="mono">距離</span><span>{{ p.distance >= 1000 ? (p.distance / 1000).toFixed(1) + ' km' : p.distance + ' m' }}</span></div>
-            <div><span class="mono">費率</span><span>{{ p.ratePerHour ? p.ratePerHour + ' 元/時' : '免費' }}</span></div>
+            <div><span class="mono">費率</span><span>{{ p.rate }}</span></div>
           </div>
           <div class="lot__actions">
             <button class="btn btn--green" @click="focus(p)">在地圖上看</button>
@@ -106,14 +102,14 @@
 
   <section class="section wrap">
     <div class="sec-head">
-      <div class="sec-head__idx"><span class="label label--green">§03.1 — Data</span></div>
+      <div class="sec-head__idx"><span class="label label--green">§04.1 — Data</span></div>
       <div class="sec-head__title"><h2 class="display" style="font-size:clamp(48px,6vw,96px)" data-split>About the<br>numbers.</h2></div>
       <div class="sec-head__meta mono t-dim">TDX · 待串接</div>
     </div>
     <div class="disclaimer" data-stagger>
-      <div><span class="mono t-green">01</span><h3>目前是 seed 資料</h3><p>停車場名稱、位置、車位數為專題示意資料，存放在 <code class="mono">data/seed/parkingLots.json</code>，伺服器啟動時寫入 NeDB。</p></div>
-      <div><span class="mono t-green">02</span><h3>剩餘車位是模擬值</h3><p>依照台灣時間的尖峰時段（午餐、夜市）加上隨機變化計算，每 5 分鐘變化一次，用來展示即時資料的介面。</p></div>
-      <div><span class="mono t-green">03</span><h3>之後改接 TDX</h3><p>申請 TDX 運輸資料流通服務帳號後，只要把 <code class="mono">/api/parking</code> 的資料來源換成 TDX 停車場 API，前端完全不用改。</p></div>
+      <div><span class="mono t-green">01</span><h3>停車場來自企劃書</h3><p>A–E 五座停車場與步行距離取自企劃書圖 1，座標為近似值，存放在 <code class="mono">data/seed/parkingLots.json</code>。費率與營業時間請依現場公告。</p></div>
+      <div><span class="mono t-green">02</span><h3>剩餘車位目前是模擬值</h3><p>還沒串接 TDX 前，依平日傍晚、假日尖峰時段加上隨機變化產生示意數字，每張卡片都標示「模擬數值」，不代表真實車位。</p></div>
+      <div><span class="mono t-green">03</span><h3>申請 TDX 後自動切換</h3><p>設定 <code class="mono">TDX_CLIENT_ID</code>／<code class="mono">TDX_CLIENT_SECRET</code>，並用 <code class="mono">npm run tdx:check</code> 查出各停車場的 CarParkID 填入 <code class="mono">tdxId</code>，即改用交通部 TDX 即時資料（每分鐘更新）。</p></div>
     </div>
   </section>
 

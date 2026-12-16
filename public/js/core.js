@@ -13,11 +13,13 @@ export const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').mat
 
 export const PAGES = [
   { href: '/', key: 'home', n: '01', t: 'Home', z: '首頁' },
-  { href: '/map', key: 'map', n: '02', t: 'Hotspots', z: '違停熱點地圖' },
-  { href: '/parking', key: 'parking', n: '03', t: 'Parking', z: '附近停車場' },
-  { href: '/video', key: 'video', n: '04', t: '30s Film', z: '30 秒宣導短片' },
-  { href: '/feedback', key: 'feedback', n: '05', t: 'Feedback', z: '問卷回饋' },
-  { href: '/about', key: 'about', n: '06', t: 'About', z: '關於・AI 紀錄' },
+  { href: '/scan', key: 'scan', n: '02', t: 'Scan', z: '掃碼體驗（QR）' },
+  { href: '/map', key: 'map', n: '03', t: 'Hotspots', z: '違停熱點地圖' },
+  { href: '/parking', key: 'parking', n: '04', t: 'Parking', z: '合法停車場' },
+  { href: '/video', key: 'video', n: '05', t: '30s Films', z: '三支情境短影音' },
+  { href: '/feedback', key: 'feedback', n: '06', t: 'Survey', z: '不記名問卷' },
+  { href: '/dashboard', key: 'dashboard', n: '07', t: 'Results', z: '成效儀表板' },
+  { href: '/about', key: 'about', n: '08', t: 'About', z: '企劃・AI 紀錄' },
 ];
 const page = document.body.dataset.page || 'home';
 
@@ -66,7 +68,7 @@ function renderChrome() {
         <div class="zebra-v"></div>
         <div class="big">GIVE<br>WAY.</div>
         <div class="info mono t-muted">
-          <span>網站設計期末專題 — 一中商圈違停宣導</span>
+          <span>一中商圈違停改善與情境式數位道安教育</span>
           <span>EXPRESS · NEDB · VUE 3 · THREE.JS · LEAFLET · GSAP</span>
           <span data-clock>--:--:--</span>
         </div>
@@ -91,10 +93,10 @@ function renderChrome() {
           </div>
         </div>
         <div class="site-footer__cols">
-          <div><span class="mono t-dim">Index</span>${PAGES.slice(0, 3).map((p) => `<a href="${p.href}">${p.n} ${p.z}</a>`).join('')}</div>
-          <div><span class="mono t-dim">&nbsp;</span>${PAGES.slice(3).map((p) => `<a href="${p.href}">${p.n} ${p.z}</a>`).join('')}</div>
+          <div><span class="mono t-dim">Index</span>${PAGES.slice(0, 4).map((p) => `<a href="${p.href}">${p.n} ${p.z}</a>`).join('')}</div>
+          <div><span class="mono t-dim">&nbsp;</span>${PAGES.slice(4).map((p) => `<a href="${p.href}">${p.n} ${p.z}</a>`).join('')}</div>
           <div><span class="mono t-dim">Location</span><span class="t-muted">臺中市北區・一中商圈</span><span class="t-muted mono">24.1494°N 120.6853°E</span></div>
-          <div><span class="mono t-dim">Colophon</span><span class="t-muted">網站設計期末專題（個人）</span><span class="t-muted">資料為示意 seed，非官方統計</span><a href="/about#ai-log">AI 使用紀錄 →</a></div>
+          <div><span class="mono t-dim">Colophon</span><span class="t-muted">網站設計期末專題（個人）</span><span class="t-muted">依《減少汽機車違規停車行為》企劃書實作</span><span class="t-muted">車位數未串接 TDX 前為模擬值</span><a href="/about#ai-log">AI 使用紀錄 →</a></div>
         </div>
         <div class="site-footer__giant" aria-hidden="true">YIELD<span>.</span></div>
       </div>`;

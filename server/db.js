@@ -12,6 +12,7 @@ const db = {
   hotspots: make('hotspots'),
   parkingLots: make('parkingLots'),
   feedback: make('feedback'),
+  events: make('events'), // 去識別化流量事件（掃碼、播放、完播、查詢車位）
 };
 
 async function seedIfEmpty(store, file) {

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-Hant" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>成效儀表板 — 讓路給行人</title>
+  <meta name="description" content="12 週試辦成效儀表板：掃碼人次、短影音完播率、合法停車查詢、認知正確率與熱點違停前後測。">
+  <meta name="theme-color" content="#1F2328">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <script type="importmap">{ "imports": { "vue": "/vendor/vue/vue.esm-browser.prod.js" } }</script>
+</head>
+<body data-page="dashboard">
+<main id="main">
+
+  <section class="page-hero">
+    <div class="page-hero__no" aria-hidden="true">07</div>
+    <div class="page-hero__top">
+      <span class="label label--green">§07 — 12-week Pilot Results</span>
+      <span class="mono t-dim">GET /api/kpi · 去識別化統計 · 每 30 秒更新</span>
+    </div>
+    <h1 class="display page-hero__title" data-split="now">Results<span class="t-green">.</span><span class="zh">成效儀表板</span></h1>
+    <div class="page-hero__bottom">
+      <p class="lead" data-reveal="fade">對照企劃書「參、企劃目標」的量化指標。掃碼、播放、完播、查詢車位都只記錄隨機的瀏覽工作階段代碼，不記錄 IP、姓名或車牌。</p>
+    </div>
+  </section>
+
+  <div id="app" v-cloak>
+    <!-- KPI -->
+    <section class="wrap dash-sec">
+      <div class="dash-head"><span class="label">§07.1 — KPI vs Target</span><span class="mono t-dim">更新於 {{ updated }}</span></div>
+      <div class="kpis">
+        <article v-for="k in kpis" :key="k.key" class="kpi" :class="{ 'is-met': k.met }">
+          <div class="kpi__top"><span class="mono">{{ k.label }}</span><span class="kpi__status mono"><i aria-hidden="true">{{ k.met ? '✓' : k.pending ? '…' : '→' }}</i>{{ k.met ? '已達標' : k.pending ? '待資料' : '進行中' }}</span></div>
+          <b class="kpi__num">{{ k.display }}<small v-if="k.unit">{{ k.unit }}</small></b>
+          <div class="kpi__meter" role="img" :aria-label="k.label + ' ' + k.display + k.unit + '，目標 ' + k.target + k.unit"><i :style="{ width: Math.min(100, k.progress) + '%' }"></i></div>
+          <div class="kpi__foot mono"><span>目標 {{ k.targetText }}</span><span>{{ k.sub }}</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 圖表 -->
+    <section class="wrap dash-sec dash-charts">
+      <article class="chart">
+        <header><h3>掃碼人次・依入口</h3><span class="mono t-dim">不重複工作階段</span></header>
+        <div class="hbars">
+          <div v-for="r in srcRows" :key="r.k" class="hbar" @mousemove="tip($event, r.name + '：' + r.v + ' 人次')" @mouseleave="tip(null)">
+            <span class="hbar__name">{{ r.name }}</span>
+            <span class="hbar__track"><i :style="{ width: (r.v / srcMax * 100) + '%' }"></i></span>
+            <span class="hbar__v">{{ r.v }}</span>
+          </div>
+        </div>
+      </article>
+      <article class="chart">
+        <header><h3>短影音完播率</h3><span class="mono t-dim">完播 ÷ 播放・虛線為目標 65%</span></header>
+        <div class="vbars">
+          <div class="vbars__target" style="bottom:65%"><span class="mono">65%</span></div>
+          <div v-for="f in kpi.byFilm" :key="f.film" class="vbar" @mousemove="tip($event, '第 ' + f.film + ' 支：' + f.completes + ' / ' + f.plays + ' 次播放，完播率 ' + f.rate + '%')" @mouseleave="tip(null)">
+            <span class="vbar__v">{{ f.plays ? f.rate + '%' : '—' }}</span>
+            <span class="vbar__col"><i :style="{ height: f.rate + '%' }"></i></span>
+            <span class="vbar__name">第 {{ f.film }} 支<br><small class="t-muted">{{ filmNames[f.film] }}</small></span>
+          </div>
+        </div>
+      </article>
+      <article class="chart chart--wide">
+        <header>
+          <h3>熱點違停輛次・前測 vs 後測</h3>
+          <div class="legend mono"><span><i class="sw sw--pre"></i>前測（第 1–2 週）</span><span><i class="sw sw--post"></i>後測（第 10–11 週）</span></div>
+          <button class="chip" @click="showTable = !showTable">{{ showTable ? '看圖表' : '看表格' }}</button>
+        </header>
+        <div v-if="!showTable" class="gbars">
+          <div v-for="h in kpi.reduction" :key="h.code" class="gbar">
+            <div class="gbar__cols">
+              <span class="gcol" @mousemove="tip($event, h.name + ' 前測平均：' + fmt(h.pre) + ' 輛（' + h.preCount + ' 筆）')" @mouseleave="tip(null)"><em>{{ fmt(h.pre) }}</em><i class="pre" :style="{ height: pct(h.pre) + '%' }"></i></span>
+              <span class="gcol" @mousemove="tip($event, h.name + ' 後測平均：' + fmt(h.post) + ' 輛（' + h.postCount + ' 筆）')" @mouseleave="tip(null)"><em>{{ fmt(h.post) }}</em><i class="post" :style="{ height: pct(h.post) + '%' }"></i></span>
+            </div>
+            <span class="gbar__name"><b>{{ h.code }}</b> {{ h.name }}</span>
+            <span class="gbar__chg mono">{{ h.change === null ? '待前後測資料' : (h.change >= 0 ? '↓ 減少 ' + h.change + '%' : '↑ 增加 ' + (-h.change) + '%') }}</span>
+          </div>
+        </div>
+        <table v-else class="dtable">
+          <thead><tr><th>熱點</th><th>前測平均（輛/30 分）</th><th>筆數</th><th>後測平均</th><th>筆數</th><th>變化</th></tr></thead>
+          <tbody><tr v-for="h in kpi.reduction" :key="h.code"><td>{{ h.code }} {{ h.name }}</td><td>{{ fmt(h.pre) }}</td><td>{{ h.preCount }}</td><td>{{ fmt(h.post) }}</td><td>{{ h.postCount }}</td><td>{{ h.change === null ? '—' : h.change + '%' }}</td></tr></tbody>
+        </table>
+        <p class="mono t-dim chart__note">違停輛次＝觀察 30 分鐘內汽車＋機車累積違停數；同熱點多筆紀錄取平均。</p>
+      </article>
+    </section>
+
+    <!-- 現勘紀錄 -->
+    <section class="wrap dash-sec obs">
+      <div class="sec-head">
+        <div class="sec-head__idx"><span class="label label--red">§07.2 — Field Survey</span></div>
+        <div class="sec-head__title"><h2 class="display" style="font-size:clamp(48px,6vw,96px)">Field<br>records.</h2></div>
+        <div class="sec-head__meta mono t-dim">對應附錄四<br>現地觀察紀錄表</div>
+      </div>
+      <div class="obs__grid">
+        <form class="obs__form" @submit.prevent="addObs" novalidate>
+          <label class="ofield"><span class="mono">觀察熱點</span>
+            <select class="input" v-model="obs.hotspot"><option v-for="h in hotspots" :key="h._id" :value="h._id">{{ h.code }} {{ h.name }}</option></select></label>
+          <div class="ofield"><span class="mono">調查階段</span>
+            <div class="opt-grid"><button type="button" class="opt" :class="{ 'is-on': obs.phase === 'pre' }" @click="obs.phase = 'pre'">前測（第 1–2 週）</button><button type="button" class="opt" :class="{ 'is-on': obs.phase === 'post' }" @click="obs.phase = 'post'">後測（第 10–11 週）</button></div></div>
+          <div class="ofield-row">
+            <label class="ofield"><span class="mono">日期</span><input class="input" type="date" v-model="obs.date"></label>
+            <label class="ofield"><span class="mono">時段</span><select class="input" v-model="obs.slot"><option value="weekday">平日傍晚 17:00–19:00</option><option value="weekend">假日尖峰 14:00–20:00</option></select></label>
+          </div>
+          <div class="ofield-row three">
+            <label class="ofield"><span class="mono">汽車違停（輛）</span><input class="input" type="number" min="0" max="500" v-model.number="obs.car"></label>
+            <label class="ofield"><span class="mono">機車違停（輛）</span><input class="input" type="number" min="0" max="500" v-model.number="obs.scooter"></label>
+            <label class="ofield"><span class="mono">行人被迫走入車道（次）</span><input class="input" type="number" min="0" max="500" v-model.number="obs.pedForced"></label>
+          </div>
+          <label class="ofield"><span class="mono">違停與視線受阻描述（選填，勿寫車牌）</span><input class="input" v-model="obs.note" maxlength="200"></label>
+          <div class="form__submit"><button class="btn btn--red" :disabled="saving">{{ saving ? '儲存中…' : '新增紀錄' }} <span class="arr">→</span></button><span class="field__err" v-if="obsErr">{{ obsErr }}</span><span class="t-green" v-if="obsOk">已儲存 ✓</span></div>
+        </form>
+        <div class="obs__list">
+          <div class="dash-head"><span class="mono t-dim">最近紀錄 {{ records.length }} 筆</span><button class="chip" @click="exportCsv" :disabled="!records.length">匯出 CSV</button></div>
+          <p v-if="!records.length" class="empty">尚無現勘紀錄。第 1–2 週現勘時在左側填入前測數據。</p>
+          <table v-else class="dtable">
+            <thead><tr><th>熱點</th><th>階段</th><th>日期</th><th>汽車</th><th>機車</th><th>行人入車道</th></tr></thead>
+            <tbody><tr v-for="r in records.slice(0, 12)" :key="r.key"><td>{{ r.code }}</td><td>{{ r.phase === 'pre' ? '前測' : '後測' }}</td><td class="mono">{{ r.date }}</td><td>{{ r.car }}</td><td>{{ r.scooter }}</td><td>{{ r.pedForced }}</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div class="dtip" ref="tipEl" v-show="tipText" :style="tipPos">{{ tipText }}</div>
+  </div>
+
+</main>
+<footer id="footer"></footer>
+
+<script src="/vendor/gsap/gsap.min.js"></script>
+<script src="/vendor/gsap/ScrollTrigger.min.js"></script>
+<script type="module" src="/js/dashboard.js"></script>
+</body>
+</html>
