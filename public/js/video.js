@@ -145,6 +145,10 @@ CHAPTERS.slice(1).forEach((c) => {
   bar.appendChild(m);
 });
 
+// 網址加 ?t=秒數 可直接跳到指定畫面（分享某個鏡頭用）
+const startAt = parseFloat(new URLSearchParams(location.search).get('t'));
+if (startAt > 0) { seek(startAt); update(); }
+
 // 分鏡表
 $('storyboard').innerHTML = CHAPTERS.map((c, i) => `
   <button class="shot" data-t="${c.t}">
