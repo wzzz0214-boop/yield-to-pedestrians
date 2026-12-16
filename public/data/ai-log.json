@@ -116,5 +116,17 @@
     "prompt": "那個 30 秒的影片是不能略過的，他需要強制播放，只要他需要繳費，他就需要看完才能繳費。",
     "problem": "原設計依企劃書「捌、風險管理」做成可略過，避免《行政程序法》不當聯結爭議；改為強制後，除了拿掉略過按鈕，還要防止快轉、切分頁偷跑，以及直接改網頁跳過——只在前端擋是不夠的。",
     "solving": "需要繳費的入口（保管場 <code>src=tow</code>、罰單 <code>src=ticket</code>）改為強制觀看：播放器鎖定模式不能快轉超過已看過的位置、切換分頁自動暫停；開始播放向伺服器取得 token，伺服器確認實際經過 ≥ 29.5 秒才核發觀看憑證 <code>V-XXXXXX</code>，繳費步驟再用 <code>GET /api/views/:code</code> 驗證，通過後才開啟「確認繳費」。熱點與停車場入口不涉及繳費，維持可略過。另在罰單示意頁註記：強制觀看可能涉及不當聯結禁止原則，正式導入前需法制評估。"
+  },
+  {
+    "phase": "網路安全",
+    "title": "ZAP by Checkmarx 掃描：從 3 個中風險到全部通過",
+    "tags": [
+      "ZAP",
+      "CSP",
+      "資安"
+    ],
+    "prompt": "老師有說過可以加 ZAP by Checkmarx 掃描做足網路安全，能加分。",
+    "problem": "第一次掃描（強化前）有 3 個 Medium、1 個 Low：沒有 CSP、缺少防點擊劫持標頭、Google Fonts 沒有 SRI、缺少 nosniff。要上嚴格 CSP 又遇到三個障礙：頁面裡有 inline script（import map、preloader、QR 頁）、Vue 瀏覽器版在執行時編譯範本需要 <code>unsafe-eval</code>、Google Fonts 是外部且無法加 SRI。 第一次「通過」的掃描其實漏掉了 DOM XSS 測試——ZAP 找不到瀏覽器而自動跳過，報告上看不出來，是讀 zap.log 才發現的。",
+    "solving": "inline script 全部移到檔案；import map 改用伺服器啟動時自動計算的 SHA-256 雜湊放進 CSP；寫 <code>scripts/build-templates.js</code> 把 Vue 範本預先編譯成 render 函式、改用 Vue runtime；字型改用 @fontsource 自架；加上 helmet 安全標頭、Permissions-Policy、速率限制與 API 不快取。過程中速率限制擋到測試的憑證請求，因此加上自動重試。重新掃描（含主動攻擊測試）結果 High／Medium／Low 皆為 0，報告放在 <code>security/</code>，網站「關於」頁顯示 ZAP 通過標記。 接著讓 ZAP 使用 Chromium（加 <code>--no-sandbox</code>）執行 AJAX 爬蟲與 DOM XSS 測試，爬到的網址從 68 個增加到 282 個；多出的 1 個 Low（Timestamp Disclosure）經查是 Three.js 註解裡的 GitHub 留言編號，以 <code>alertFilter</code> 只針對該檔案標記為 False Positive 並寫明理由。最終：High 0／Medium 0／Low 0。"
   }
 ]

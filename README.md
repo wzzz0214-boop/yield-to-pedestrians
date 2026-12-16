@@ -32,7 +32,7 @@ npm run dev        # 存檔自動重啟
 npm run reset-db   # 清空資料庫，下次啟動重新寫入 seed
 ```
 
-需要 Node.js 20 以上。不需要打包工具：前端函式庫由 Express 直接從 `node_modules` 提供（`/vendor/*`），頁面用 `importmap` 載入 ES Module。
+需要 Node.js 20 以上。前端函式庫由 Express 直接從 `node_modules` 提供（`/vendor/*`），頁面用 `importmap` 載入 ES Module。唯一的建置步驟是 `npm run build`：把 Vue 範本預先編譯成 render 函式（`public/js/tpl/`，已提交，修改範本後需重跑），讓 CSP 不必開放 `unsafe-eval`。
 
 ## API
 

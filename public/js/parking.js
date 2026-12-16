@@ -1,3 +1,4 @@
+import { render } from './tpl/parking.js';
 import { createApp, ref, computed, watch, onMounted, nextTick } from 'vue';
 import { gsap, ScrollTrigger, api, countUp, intro, reduced } from './core.js';
 
@@ -8,6 +9,7 @@ const ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStree
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 createApp({
+  render,
   setup() {
     const lots = ref([]);
     const loading = ref(true);

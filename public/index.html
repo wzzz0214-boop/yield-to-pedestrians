@@ -9,9 +9,7 @@
   <meta property="og:title" content="讓路給行人 — YIELD TO PEDESTRIANS">
   <meta property="og:description" content="一中商圈違停宣導：停進停車場，只要多走 3 分鐘。">
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/fonts.css">
   <link rel="stylesheet" href="/css/main.css">
   <link rel="stylesheet" href="/css/home.css">
   <script type="importmap">{ "imports": { "three": "/vendor/three/three.module.js", "three/addons/": "/vendor/three-addons/" } }</script>
@@ -23,11 +21,7 @@
   <div class="preloader__road"><i></i></div>
   <div class="preloader__meta mono"><span>一中商圈 · 違停宣導</span><span data-pl-msg>柏油鋪設中…</span></div>
 </div>
-<script>
-  // 同一次瀏覽只播一次 preloader（或使用者偏好減少動態）
-  if (sessionStorage.getItem('ytp-seen') || matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('.preloader').remove();
-  else document.body.classList.add('is-loading');
-</script>
+<script src="/js/preload.js"></script>
 <main id="main">
 
   <!-- ============ HERO：3D 路口 ============ -->

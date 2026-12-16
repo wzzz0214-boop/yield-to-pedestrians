@@ -7,9 +7,7 @@
   <meta name="description" content="三種試辦場域的 QR Code 告示牌：拖吊保管場、違停熱點、合法停車場入口。可直接列印。">
   <meta name="theme-color" content="#1F2328">
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/fonts.css">
   <link rel="stylesheet" href="/css/main.css">
   <link rel="stylesheet" href="/css/pages.css">
   <link rel="stylesheet" href="/css/qr.css">
@@ -31,7 +29,7 @@
     <label class="qr-url"><span class="mono t-dim">網站網址</span><input class="input" id="base" spellcheck="false"></label>
     <label class="qr-url"><span class="mono t-dim">熱點告示牌對應熱點</span>
       <select class="input" id="spot"><option value="HS-1">HS-1 一中街 × 育才街口</option><option value="HS-2">HS-2 三民路三段標線型人行道</option><option value="HS-3">HS-3 太平路沿線</option></select></label>
-    <button class="btn btn--red" onclick="window.print()">列印告示牌 <span class="arr">→</span></button>
+    <button class="btn btn--red" id="printBtn">列印告示牌 <span class="arr">→</span></button>
   </section>
 
   <section class="signs-wrap">
@@ -71,24 +69,6 @@
 
 <script src="/vendor/gsap/gsap.min.js"></script>
 <script src="/vendor/gsap/ScrollTrigger.min.js"></script>
-<script type="module">
-import '/js/core.js';
-import qrcode from '/vendor/qrcode/qrcode.mjs';
-const base = document.getElementById('base');
-const spot = document.getElementById('spot');
-base.value = localStorage.getItem('ytp-base') || location.origin;
-const names = { 'HS-1': '一中街 × 育才街口', 'HS-2': '三民路三段標線型人行道', 'HS-3': '太平路沿線' };
-function draw() {
-  const b = base.value.replace(/\/+$/, '');
-  localStorage.setItem('ytp-base', b);
-  const urls = { tow: `${b}/scan?src=tow`, hotspot: `${b}/scan?src=hotspot&spot=${spot.value}`, lot: `${b}/scan?src=lot` };
-  document.querySelectorAll('[data-qr]').forEach((el) => {
-    const qr = qrcode(0, 'M'); qr.addData(urls[el.dataset.qr]); qr.make();
-    el.innerHTML = qr.createSvgTag({ cellSize: 8, margin: 2, scalable: true }) + `<span class="s-url">${urls[el.dataset.qr].replace(/^https?:\/\//, '')}</span>`;
-  });
-  document.getElementById('spotName').textContent = names[spot.value];
-}
-base.addEventListener('input', draw); spot.addEventListener('change', draw); draw();
-</script>
+<script type="module" src="/js/qr.js"></script>
 </body>
 </html>

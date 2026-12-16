@@ -1,3 +1,4 @@
+import { render } from './tpl/scan.js';
 import { createApp, ref, computed, nextTick, onMounted, watch } from 'vue';
 import { api } from './core.js';
 import { track as send, sid } from './track.js';
@@ -14,7 +15,18 @@ const MANDATORY = ['tow', 'ticket'].includes(src);
 const PAY_WORD = { tow: '繳費領車', ticket: '繳費' }[src] || '繳費';
 const TILES = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
 
+// 觀看憑證：遇到暫時性錯誤（429 太頻繁、409 時間差）自動重試
+async function claimCert(api, token, tries = 4) {
+  for (let i = 0; i < tries; i++) {
+    try { return await api('/api/views/complete', { method: 'POST', body: { token } }); } catch (e) {
+      if (![409, 429].includes(e.status) || i === tries - 1) throw e;
+      await new Promise((r) => setTimeout(r, (e.data?.remaining ? e.data.remaining * 1000 : 0) + 2500));
+    }
+  }
+}
+
 createApp({
+  render,
   setup() {
     const step = ref(1);
     const film = ref(Number(qs.get('film')) || DEFAULT_FILM[src]);
@@ -53,7 +65,7 @@ createApp({
         onComplete: async (id) => {
           track('complete', { film: id });
           if (MANDATORY && token && !cert.value) {
-            try { cert.value = await api('/api/views/complete', { method: 'POST', body: { token } }); sessionStorage.setItem('ytp-cert', cert.value.code); }
+            try { cert.value = await claimCert(api, token); sessionStorage.setItem('ytp-cert', cert.value.code); }
             catch (e) { certErr.value = e.data?.error || '憑證核發失敗，請重新播放'; }
           }
           if (!completed.value) { completed.value = true; showBadge.value = true; localStorage.setItem('ytp-badge', new Date().toISOString()); }

@@ -387,3 +387,19 @@ select.input { appearance: none; -webkit-appearance: none; background: var(--asp
 .dtable { width: 100%; border-collapse: collapse; font-size: 14px; }
 .dtable th { text-align: left; font-family: var(--f-mono); font-size: 10px; letter-spacing: .08em; color: var(--dim); font-weight: 400; padding: 10px; border-bottom: 1px solid var(--line-2); }
 .dtable td { padding: 14px 10px; border-bottom: 1px solid var(--line); }
+
+/* ZAP 安全掃描 */
+.zap { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--gap) clamp(32px, 4vw, 64px); align-items: center; }
+.zap__badge { display: flex; gap: 28px; align-items: center; padding: 32px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--asphalt-d); }
+.zap.is-pass .zap__badge { border-color: var(--green); background: rgba(36,121,74,.12); }
+.zap__badge b { display: block; font-size: clamp(24px, 2.4vw, 36px); font-weight: 900; margin: 6px 0; }
+.zap__badge .mono { color: var(--green-l); }
+.zap__check { width: clamp(84px, 8vw, 120px); flex: none; }
+.zap__check svg { width: 100%; height: auto; }
+.zap__check circle { fill: var(--asphalt-l); }
+.zap__check path { fill: none; stroke: var(--white); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 48; stroke-dashoffset: 48; transition: stroke-dashoffset 1s .3s var(--ease-out); }
+.zap.is-pass .zap__check circle { fill: var(--green); }
+.zap.is-pass .zap__check path { stroke-dashoffset: 0; }
+.zap__table td:not(:first-child), .zap__table th:not(:first-child) { text-align: right; }
+.zap__links { grid-column: 1 / -1; display: flex; gap: 10px; flex-wrap: wrap; }
+@media (max-width: 1024px) { .zap { grid-template-columns: 1fr; } }

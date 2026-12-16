@@ -96,7 +96,7 @@ function renderChrome() {
           <div><span class="mono t-dim">Index</span>${PAGES.slice(0, 4).map((p) => `<a href="${p.href}">${p.n} ${p.z}</a>`).join('')}</div>
           <div><span class="mono t-dim">&nbsp;</span>${PAGES.slice(4).map((p) => `<a href="${p.href}">${p.n} ${p.z}</a>`).join('')}</div>
           <div><span class="mono t-dim">Location</span><span class="t-muted">臺中市北區・一中商圈</span><span class="t-muted mono">24.1494°N 120.6853°E</span></div>
-          <div><span class="mono t-dim">Colophon</span><span class="t-muted">網站設計期末專題（個人）</span><span class="t-muted">依《減少汽機車違規停車行為》企劃書實作</span><span class="t-muted">車位數未串接 TDX 前為模擬值</span><a href="/about#ai-log">AI 使用紀錄 →</a></div>
+          <div><span class="mono t-dim">Colophon</span><span class="t-muted">網站設計期末專題（個人）</span><span class="t-muted">依《減少汽機車違規停車行為》企劃書實作</span><span class="t-muted">車位數未串接 TDX 前為模擬值</span><a href="/about#ai-log">AI 使用紀錄 →</a><a href="/about#security">ZAP 安全掃描 ✓ →</a></div>
         </div>
         <div class="site-footer__giant" aria-hidden="true">YIELD<span>.</span></div>
       </div>`;

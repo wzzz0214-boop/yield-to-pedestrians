@@ -1,0 +1,101 @@
+{
+  "tool": "ZAP by Checkmarx",
+  "after": {
+    "generated": "Wed, 16 Dec 2026 06:22:10",
+    "version": "2.17.1",
+    "counts": {
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 4,
+      "falsePositive": 1
+    },
+    "alerts": [
+      {
+        "risk": "false-positive",
+        "id": "10096",
+        "name": "Timestamp Disclosure - Unix",
+        "count": 0
+      },
+      {
+        "risk": "info",
+        "id": "10027",
+        "name": "Information Disclosure - Suspicious Comments",
+        "count": 15
+      },
+      {
+        "risk": "info",
+        "id": "10109",
+        "name": "Modern Web Application",
+        "count": 5
+      },
+      {
+        "risk": "info",
+        "id": "10112",
+        "name": "Session Management Response Identified",
+        "count": 1
+      },
+      {
+        "risk": "info",
+        "id": "10104",
+        "name": "User Agent Fuzzer",
+        "count": 3
+      }
+    ]
+  },
+  "before": {
+    "generated": "Wed, 16 Dec 2026 05:50:05",
+    "version": "2.17.1",
+    "counts": {
+      "high": 0,
+      "medium": 3,
+      "low": 1,
+      "info": 3,
+      "falsePositive": 0
+    },
+    "alerts": [
+      {
+        "risk": "medium",
+        "id": "10038",
+        "name": "Content Security Policy (CSP) Header Not Set",
+        "count": 5
+      },
+      {
+        "risk": "medium",
+        "id": "10020",
+        "name": "Missing Anti-clickjacking Header",
+        "count": 5
+      },
+      {
+        "risk": "medium",
+        "id": "90003",
+        "name": "Sub Resource Integrity Attribute Missing",
+        "count": 5
+      },
+      {
+        "risk": "low",
+        "id": "10021",
+        "name": "X-Content-Type-Options Header Missing",
+        "count": 2
+      },
+      {
+        "risk": "info",
+        "id": "10109",
+        "name": "Modern Web Application",
+        "count": 5
+      },
+      {
+        "risk": "info",
+        "id": "10112",
+        "name": "Session Management Response Identified",
+        "count": 1
+      },
+      {
+        "risk": "info",
+        "id": "10104",
+        "name": "User Agent Fuzzer",
+        "count": 3
+      }
+    ]
+  }
+}

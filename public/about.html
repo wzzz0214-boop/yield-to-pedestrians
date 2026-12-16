@@ -7,9 +7,7 @@
   <meta name="description" content="讓路給行人專題說明：動機、技術架構、資料來源與 AI 使用紀錄（Prompt / Problem / Solving）。">
   <meta name="theme-color" content="#1F2328">
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/fonts.css">
   <link rel="stylesheet" href="/css/main.css">
   <link rel="stylesheet" href="/css/pages.css">
 </head>
@@ -56,6 +54,7 @@
         <tr><td>伍、四　互動網頁 UI 線框圖（畫面 1–3）</td><td>友善引導彈窗 → 直式短影音＋公益徽章 → 即時合法停車場導引</td><td><a href="/scan">/scan</a></td></tr>
         <tr><td>參、企劃目標（1,200 人次、完播 65%、轉換 40%、認知 75%、減量 20%）</td><td>去識別化事件追蹤＋不記名問卷＋現勘前後測，儀表板即時計算</td><td><a href="/dashboard">/dashboard</a>・<a href="/feedback">/feedback</a></td></tr>
         <tr><td>附錄四　現地觀察與照片紀錄表</td><td>現勘紀錄表單（前測／後測、汽機車違停數、行人被迫走入車道次數），可匯出 CSV</td><td><a href="/dashboard">/dashboard</a></td></tr>
+        <tr><td>網路安全（課程加分項）</td><td>ZAP by Checkmarx 被動＋主動掃描：High／Medium／Low 皆為 0；嚴格 CSP、安全標頭、速率限制</td><td><a href="#security">#security</a></td></tr>
         <tr><td>捌、風險管理（行政程序法、公私協力、個資法）</td><td>繳費情境改為強制觀看（已註記需法制評估）；無折價券與廣告；不收集姓名、IP、車牌</td><td>全站</td></tr>
       </tbody>
     </table>
@@ -91,10 +90,46 @@
     <div class="ailog" id="ailog"></div>
   </section>
 
+
+  <!-- 網路安全 -->
+  <section class="section wrap" id="security">
+    <div class="sec-head">
+      <div class="sec-head__idx"><span class="label label--green">§08.3 — Security</span></div>
+      <div class="sec-head__title"><h2 class="display" style="font-size:clamp(48px,6vw,96px)" data-split>Scanned.<br><span class="t-green">Passed.</span></h2></div>
+      <div class="sec-head__meta mono t-dim">ZAP by Checkmarx<br>被動＋主動掃描</div>
+    </div>
+    <div class="zap" id="zap">
+      <div class="zap__badge" aria-live="polite">
+        <div class="zap__check" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30"/><path d="M18 33l9 9 19-20"/></svg></div>
+        <div>
+          <span class="mono">ZAP by Checkmarx · <span data-zap="version">—</span></span>
+          <b data-zap="headline">載入中…</b>
+          <span class="t-muted" data-zap="date"></span>
+        </div>
+      </div>
+      <table class="dtable zap__table">
+        <thead><tr><th>風險等級</th><th>強化前</th><th>強化後</th></tr></thead>
+        <tbody data-zap="table"></tbody>
+      </table>
+      <div class="zap__links">
+        <a class="btn btn--green" href="/security/zap-report.html" target="_blank" rel="noopener">完整掃描報告 <span class="arr">↗</span></a>
+        <a class="btn btn--ghost" href="/security/zap-report-before.html" target="_blank" rel="noopener">強化前報告 <span class="arr">↗</span></a>
+      </div>
+    </div>
+    <div class="disclaimer" data-stagger style="margin-top:clamp(48px,6vw,88px)">
+      <div><span class="mono t-green">CSP</span><h3>嚴格內容安全政策</h3><p>JavaScript 只允許本站檔案與各頁 import map 的 SHA-256 雜湊；不允許 inline script、<code class="mono">eval</code>、外部網域。Vue 範本改為預先編譯，瀏覽器不需要 <code class="mono">unsafe-eval</code>。</p></div>
+      <div><span class="mono t-green">Headers</span><h3>安全標頭</h3><p>X-Frame-Options／frame-ancestors 防點擊劫持、nosniff、HSTS、Referrer-Policy、跨來源隔離（COOP／COEP／CORP），Permissions-Policy 只開放本站定位。</p></div>
+      <div><span class="mono t-green">No 3rd party</span><h3>不依賴外部資源</h3><p>字型改為自架（@fontsource），函式庫全部由本站提供；唯一的外部資源是地圖底圖圖片，且只允許 CARTO 四個網域。</p></div>
+      <div><span class="mono t-green">API</span><h3>輸入驗證與速率限制</h3><p>所有寫入 API 由伺服器驗證欄位與長度、JSON 上限 20 KB、honeypot 防機器人；寫入每分鐘 60 次、讀取 600 次上限；API 回應不快取。</p></div>
+      <div><span class="mono t-green">Privacy</span><h3>不收集個資</h3><p>問卷不記名；流量統計只用瀏覽器端隨機產生的工作階段代碼，不記錄 IP、User-Agent、姓名或車牌。</p></div>
+      <div><span class="mono t-green">Integrity</span><h3>觀看憑證由伺服器把關</h3><p>強制觀看的時間由伺服器計算，前端改程式碼也無法提早取得憑證；憑證在繳費前再次向伺服器驗證。</p></div>
+    </div>
+  </section>
+
   <!-- 資料聲明 -->
   <section class="section--tight wrap" style="padding-bottom:clamp(96px,12vw,180px)">
     <div class="sec-head">
-      <div class="sec-head__idx"><span class="label">§08.3 — Sources</span></div>
+      <div class="sec-head__idx"><span class="label">§08.4 — Sources</span></div>
       <div class="sec-head__title"><h2 class="display" style="font-size:clamp(48px,6vw,96px)" data-split>Data &amp;<br>credits.</h2></div>
       <div class="sec-head__meta mono t-dim">誠實標示</div>
     </div>

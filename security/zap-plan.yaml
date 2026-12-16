@@ -1,0 +1,48 @@
+# ZAP by Checkmarx 自動化掃描計畫（Automation Framework）
+# 被動掃描（傳統爬蟲＋AJAX 瀏覽器爬蟲＋標頭／內容檢查）＋ 主動掃描（SQL/NoSQL 注入、XSS、DOM XSS、路徑穿越、指令注入等攻擊測試）
+env:
+  contexts:
+    - name: yield
+      urls: ["TARGET"]
+      includePaths: ["TARGET.*"]
+  parameters:
+    failOnError: false
+    progressToStdout: true
+jobs:
+  # 已確認的誤判（False Positive）：理由見 SECURITY.md
+  - type: alertFilter
+    alertFilters:
+      - ruleId: 10096          # Timestamp Disclosure：three.module.js 註解裡的 GitHub 留言編號 issuecomment-1645185067，不是時間戳記
+        newRisk: "False Positive"
+        url: "TARGET/vendor/three/three.module.js"
+        urlRegex: false
+  - type: passiveScan-config
+    parameters: { maxAlertsPerRule: 10 }
+  - type: requestor
+    requests:
+      - { url: "TARGET/api/hotspots", method: GET }
+      - { url: "TARGET/api/hotspots/HS-1", method: GET }
+      - { url: "TARGET/api/parking?sort=distance&lat=24.1495&lng=120.684", method: GET }
+      - { url: "TARGET/api/feedback?limit=12", method: GET }
+      - { url: "TARGET/api/kpi", method: GET }
+      - { url: "TARGET/api/stats", method: GET }
+      - { url: "TARGET/api/geofence?district=%E5%8C%97%E5%8D%80&road=%E4%B8%80%E4%B8%AD%E8%A1%97", method: GET }
+      - { url: "TARGET/api/views/V-TEST00", method: GET }
+      - { url: "TARGET/api/feedback", method: POST, data: '{"role":"行人","impacts":["sightline"],"willPark":"yes","helpful":5,"message":"zap scan"}', headers: ["Content-Type: application/json"] }
+      - { url: "TARGET/api/events", method: POST, data: '{"type":"scan","src":"web","sid":"zapscan0001"}', headers: ["Content-Type: application/json"] }
+      - { url: "TARGET/api/views/start", method: POST, data: '{"film":1,"src":"tow","sid":"zapscan0001"}', headers: ["Content-Type: application/json"] }
+      - { url: "TARGET/api/views/complete", method: POST, data: '{"token":"ABCDEFGHJKLMNPQRSTUVWXYZ"}', headers: ["Content-Type: application/json"] }
+  - type: spider
+    parameters: { context: yield, maxDuration: 3 }
+  - type: spiderAjax          # 用瀏覽器執行 JavaScript 爬蟲（Vue 動態產生的內容）
+    parameters: { context: yield, browserId: chrome-headless, maxDuration: 4, maxCrawlDepth: 5, numberOfBrowsers: 2 }
+  - type: passiveScan-wait
+    parameters: { maxDuration: 5 }
+  - type: activeScan
+    parameters: { context: yield, maxRuleDurationInMins: 3, maxScanDurationInMins: 25 }
+  - type: report
+    parameters: { template: traditional-html, reportDir: OUTDIR, reportFile: zap-report.html, reportTitle: "讓路給行人 — ZAP by Checkmarx 掃描報告" }
+  - type: report
+    parameters: { template: traditional-json, reportDir: OUTDIR, reportFile: zap-report.json }
+  - type: report
+    parameters: { template: traditional-md, reportDir: OUTDIR, reportFile: zap-report.md }

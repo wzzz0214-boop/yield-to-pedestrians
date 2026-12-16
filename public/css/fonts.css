@@ -1,0 +1,9 @@
+/* 自架字型（@fontsource，從 node_modules 提供）：不依賴 Google Fonts，CSP 只需允許 'self' */
+@import url('/vendor/fontsource/bebas-neue/400.css');
+@import url('/vendor/fontsource/jetbrains-mono/400.css');
+@import url('/vendor/fontsource/jetbrains-mono/500.css');
+@import url('/vendor/fontsource/jetbrains-mono/700.css');
+@import url('/vendor/fontsource/noto-sans-tc/400.css');
+@import url('/vendor/fontsource/noto-sans-tc/500.css');
+@import url('/vendor/fontsource/noto-sans-tc/700.css');
+@import url('/vendor/fontsource/noto-sans-tc/900.css');

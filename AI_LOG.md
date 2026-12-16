@@ -184,3 +184,21 @@ Render 免費 Web Service 重新部署或休眠重啟後，本機檔案會被清
 
 ---
 
+## 11. ZAP by Checkmarx 掃描：從 3 個中風險到全部通過
+
+**階段：** 網路安全　**標籤：** ZAP、CSP、資安
+
+**Prompt**
+
+> 老師有說過可以加 ZAP by Checkmarx 掃描做足網路安全，能加分。
+
+**Problem**
+
+第一次掃描（強化前）有 3 個 Medium、1 個 Low：沒有 CSP、缺少防點擊劫持標頭、Google Fonts 沒有 SRI、缺少 nosniff。要上嚴格 CSP 又遇到三個障礙：頁面裡有 inline script（import map、preloader、QR 頁）、Vue 瀏覽器版在執行時編譯範本需要 `unsafe-eval`、Google Fonts 是外部且無法加 SRI。 第一次「通過」的掃描其實漏掉了 DOM XSS 測試——ZAP 找不到瀏覽器而自動跳過，報告上看不出來，是讀 zap.log 才發現的。
+
+**Solving**
+
+inline script 全部移到檔案；import map 改用伺服器啟動時自動計算的 SHA-256 雜湊放進 CSP；寫 `scripts/build-templates.js` 把 Vue 範本預先編譯成 render 函式、改用 Vue runtime；字型改用 @fontsource 自架；加上 helmet 安全標頭、Permissions-Policy、速率限制與 API 不快取。過程中速率限制擋到測試的憑證請求，因此加上自動重試。重新掃描（含主動攻擊測試）結果 High／Medium／Low 皆為 0，報告放在 `security/`，網站「關於」頁顯示 ZAP 通過標記。 接著讓 ZAP 使用 Chromium（加 `--no-sandbox`）執行 AJAX 爬蟲與 DOM XSS 測試，爬到的網址從 68 個增加到 282 個；多出的 1 個 Low（Timestamp Disclosure）經查是 Three.js 註解裡的 GitHub 留言編號，以 `alertFilter` 只針對該檔案標記為 False Positive 並寫明理由。最終：High 0／Medium 0／Low 0。
+
+---
+

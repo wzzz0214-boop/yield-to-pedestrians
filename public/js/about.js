@@ -38,3 +38,16 @@ api('/data/ai-log.json').then((items) => {
     ScrollTrigger.refresh();
   });
 }).catch(() => { box.innerHTML = '<p class="empty">AI 紀錄載入失敗</p>'; });
+
+// ZAP 掃描摘要
+api('/data/zap-summary.json').then((z) => {
+  const $ = (k) => document.querySelector(`[data-zap="${k}"]`);
+  const a = z.after; const b = z.before;
+  const bad = a.counts.high + a.counts.medium + a.counts.low;
+  $('version').textContent = a.version || '';
+  $('headline').textContent = bad ? `尚有 ${bad} 項待處理` : 'High・Medium・Low 風險皆為 0';
+  $('date').textContent = a.generated ? `掃描時間：${a.generated}` : '';
+  document.getElementById('zap').classList.toggle('is-pass', !bad);
+  const rows = [['high', 'High 高風險'], ['medium', 'Medium 中風險'], ['low', 'Low 低風險'], ['info', 'Informational 資訊'], ['falsePositive', 'False Positive 已確認誤判']];
+  $('table').innerHTML = rows.map(([k, n]) => `<tr><td>${n}</td><td class="mono">${b ? (b.counts[k] ?? 0) : '—'}</td><td class="mono ${a.counts[k] === 0 ? 't-green' : ''}">${a.counts[k] ?? 0}${a.counts[k] === 0 && !['info', 'falsePositive'].includes(k) ? ' ✓' : ''}</td></tr>`).join('');
+}).catch(() => {});

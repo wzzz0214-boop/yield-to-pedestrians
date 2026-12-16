@@ -1,3 +1,4 @@
+import { render } from './tpl/dashboard.js';
 import { createApp, ref, reactive, computed, onMounted } from 'vue';
 import { api, ScrollTrigger } from './core.js';
 import { FILMS } from './films.js';
@@ -6,6 +7,7 @@ const SRC = [['tow', '拖吊保管場'], ['hotspot', '熱點告示牌'], ['lot',
 const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
 
 createApp({
+  render,
   setup() {
     const kpi = ref({ targets: {}, bySrc: {}, byFilm: [], reduction: [], survey: {} });
     const hotspots = ref([]);

@@ -1,3 +1,4 @@
+import { render } from './tpl/map.js';
 import { createApp, ref, computed, watch, onMounted, nextTick } from 'vue';
 import { gsap, ScrollTrigger, api, countUp, intro, reduced } from './core.js';
 import { FILMS } from './films.js';
@@ -10,6 +11,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const dist = (a, b) => { const R = 6371000; const t = (d) => (d * Math.PI) / 180; const h = Math.sin(t(b[0] - a[0]) / 2) ** 2 + Math.cos(t(a[0])) * Math.cos(t(b[0])) * Math.sin(t(b[1] - a[1]) / 2) ** 2; return Math.round(2 * R * Math.asin(Math.sqrt(h))); };
 
 createApp({
+  render,
   setup() {
     const hotspots = ref([]); const lots = ref([]);
     const loading = ref(true); const error = ref('');

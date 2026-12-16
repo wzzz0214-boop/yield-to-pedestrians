@@ -1,3 +1,4 @@
+import { render } from './tpl/feedback.js';
 import { createApp, ref, reactive, computed, onMounted, nextTick } from 'vue';
 import { gsap, ScrollTrigger, api, reduced } from './core.js';
 import { track } from './track.js';
@@ -16,6 +17,7 @@ const src = new URLSearchParams(location.search).get('src') || 'web';
 const blank = () => ({ role: '', impacts: [], willPark: '', helpful: 0, message: '', pledge: false, website: '' });
 
 createApp({
+  render,
   setup() {
     const form = reactive(blank());
     const errors = ref({});
