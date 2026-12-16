@@ -6,7 +6,7 @@ const { compile } = require('@vue/compiler-dom');
 
 const PUB = path.join(__dirname, '..', 'public');
 const OUT = path.join(PUB, 'js', 'tpl');
-const PAGES = ['scan', 'map', 'parking', 'feedback', 'dashboard', 'ticket-demo'];
+const PAGES = ['check', 'scan', 'map', 'parking', 'feedback', 'dashboard', 'ticket-demo'];
 fs.mkdirSync(OUT, { recursive: true });
 
 function extractApp(html, file) {

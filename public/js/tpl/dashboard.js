@@ -83,7 +83,7 @@ export function render(_ctx, _cache) {
   return (_openBlock(), _createElementBlock(_Fragment, null, [
     _createElementVNode("section", _hoisted_1, [
       _createElementVNode("div", _hoisted_2, [
-        _cache[16] || (_cache[16] = _createElementVNode("span", { class: "label" }, "§07.1 — KPI vs Target", -1 /* CACHED */)),
+        _cache[16] || (_cache[16] = _createElementVNode("span", { class: "label" }, "§08.1 — KPI vs Target", -1 /* CACHED */)),
         _createElementVNode("span", _hoisted_3, "更新於 " + _toDisplayString(_ctx.updated), 1 /* TEXT */)
       ]),
       _createElementVNode("div", _hoisted_4, [
@@ -268,7 +268,7 @@ export function render(_ctx, _cache) {
       ])
     ]),
     _createElementVNode("section", _hoisted_35, [
-      _cache[36] || (_cache[36] = _createStaticVNode("<div class=\"sec-head\"><div class=\"sec-head__idx\"><span class=\"label label--red\">§07.2 — Field Survey</span></div><div class=\"sec-head__title\"><h2 class=\"display\" style=\"font-size:clamp(48px,6vw,96px);\">Field<br>records.</h2></div><div class=\"sec-head__meta mono t-dim\">對應附錄四<br>現地觀察紀錄表</div></div>", 1)),
+      _cache[36] || (_cache[36] = _createStaticVNode("<div class=\"sec-head\"><div class=\"sec-head__idx\"><span class=\"label label--red\">§08.2 — Field Survey</span></div><div class=\"sec-head__title\"><h2 class=\"display\" style=\"font-size:clamp(48px,6vw,96px);\">Field<br>records.</h2></div><div class=\"sec-head__meta mono t-dim\">對應附錄四<br>現地觀察紀錄表</div></div>", 1)),
       _createElementVNode("div", _hoisted_36, [
         _createElementVNode("form", {
           class: "obs__form",

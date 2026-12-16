@@ -36,6 +36,7 @@ createApp({
         { key: 'parking', label: '查詢合法車位人次', display: n(k.parkingUsers), unit: '', target: t.parkingUsers, targetText: `${n(t.parkingUsers)} 人次`, progress: (k.parkingUsers / t.parkingUsers) * 100, met: k.parkingUsers >= t.parkingUsers, sub: `點擊導航 ${n(k.navClicks)} 次` },
         { key: 'conversion', label: '掃碼 → 查詢轉換率', display: k.conversion ?? 0, unit: '%', target: t.conversion, targetText: `${t.conversion}%`, progress: (k.conversion / t.conversion) * 100, met: k.scans > 0 && k.conversion >= t.conversion, pending: !k.scans, sub: '查詢人次 ÷ 掃碼人次' },
         { key: 'correct', label: '問卷認知正確率', display: k.survey?.correctRate ?? 0, unit: '%', target: t.correctRate, targetText: `${t.correctRate}%`, progress: ((k.survey?.correctRate || 0) / t.correctRate) * 100, met: k.survey?.total > 0 && k.survey.correctRate >= t.correctRate, pending: !k.survey?.total, sub: `${n(k.survey?.total)} 份問卷` },
+        { key: 'redirect', label: '停車前勸離率', display: k.check?.redirectRate ?? 0, unit: '%', target: 0, targetText: '新增指標', progress: k.check?.redirectRate ?? 0, met: false, pending: !k.check?.warn, sub: `${n(k.check?.redirect)} / ${n(k.check?.warn)} 次提醒改停合法車格` },
         { key: 'reduction', label: '熱點違停減量', display: avgRed === null ? '—' : avgRed, unit: avgRed === null ? '' : '%', target: t.reduction, targetText: `減少 ${t.reduction}%`, progress: avgRed === null ? 0 : (avgRed / t.reduction) * 100, met: avgRed !== null && avgRed >= t.reduction, pending: avgRed === null, sub: avgRed === null ? '需前測＋後測紀錄' : `${red.length} 個熱點平均` },
       ];
     });

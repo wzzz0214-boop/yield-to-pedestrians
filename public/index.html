@@ -39,7 +39,7 @@
       <div class="hero__bottom">
         <h1 class="zh-display hero__title" data-split="now">讓路<br>給行人<span class="t-red">.</span></h1>
         <div class="hero__side" data-reveal="fade" data-delay=".6">
-          <p>紅線轉角、標線型人行道、飲料店門口——<br>違停壓縮了一中商圈的步行空間。<br>我們不只開罰，而是請駕駛花 30 秒，換個位置看這個路口。</p>
+          <p>停車前，手機先問你一句「確定要停這裡嗎？」；<br>還是違停，繳費前就得花 30 秒，<br>從行人的位置看一次這個路口。</p>
           <div class="tow-hud" aria-live="polite">
             <div class="tow-hud__row mono">
               <span>違停清除</span>
@@ -99,8 +99,23 @@
   <section class="section--tight how wrap" id="how">
     <div class="sec-head">
       <div class="sec-head__idx"><span class="label">§01.5 — How it works</span></div>
-      <div class="sec-head__title"><h2 class="display" style="font-size:clamp(48px,6vw,96px)" data-split>Scan. Watch.<br><span class="t-green">Park right.</span></h2></div>
-      <div class="sec-head__meta mono t-dim">雙階段<br>精準分眾觸及</div>
+      <div class="sec-head__title"><h2 class="display" style="font-size:clamp(48px,6vw,96px)" data-split>Before you park.<br><span class="t-red">After you don't.</span></h2></div>
+      <div class="sec-head__meta mono t-dim">事前預防<br>＋事後勸導</div>
+    </div>
+    <div class="stages" data-stagger>
+      <a class="stage stage--pre" href="/check">
+        <span class="mono">STAGE 1・停車前・預防</span>
+        <b>停車前檢查地圖</b>
+        <p>車停進禁停區，手機跳出：<strong>「確定要在這裡停車嗎？這裡近 30 天已開出 46 張罰單。」</strong><small class="t-dim">（罰單數為示意數據）</small>並直接導航到最近的合法停車場。</p>
+        <span class="stage__go">試試看：拖曳車子停車 →</span>
+      </a>
+      <div class="stage__arrow" aria-hidden="true">→</div>
+      <a class="stage stage--post" href="/scan?src=tow">
+        <span class="mono">STAGE 2・停車後・勸導</span>
+        <b>30 秒情境同理短影音</b>
+        <p>還是違停而被開單、被拖吊：<strong>繳費或領車前必須完整看完 30 秒</strong>行人視角短片，不可略過、不可快轉。</p>
+        <span class="stage__go">看強制觀看流程 →</span>
+      </a>
     </div>
     <div class="how__grid">
       <div class="how__col">
@@ -268,24 +283,27 @@
     <div class="sec-head">
       <div class="sec-head__idx"><span class="label">§04 — Index</span></div>
       <div class="sec-head__title"><h2 class="display" style="font-size:clamp(48px,6vw,96px)" data-split>Explore the<br>campaign.</h2></div>
-      <div class="sec-head__meta mono t-dim">06 Pages<br>Vue 3 + NeDB</div>
+      <div class="sec-head__meta mono t-dim">07 Pages<br>Vue 3 + NeDB</div>
     </div>
     <ul class="index" data-stagger>
+      <li><a class="index__row" href="/check" data-preview="check" data-cursor="OPEN">
+        <span class="mono t-dim">02</span><span class="index__t display">Park Check</span><span class="index__z">停車前檢查地圖</span><span class="index__d t-muted">停在禁停區時跳出提醒，顯示罰單數並導航到合法停車場。</span><span class="index__arr">↗</span></a></li>
       <li><a class="index__row" href="/scan" data-preview="scan" data-cursor="SCAN">
-        <span class="mono t-dim">02</span><span class="index__t display">Scan</span><span class="index__z">掃碼體驗</span><span class="index__d t-muted">友善彈窗 → 30 秒短影音 → 合法車位，企劃的核心流程。</span><span class="index__arr">↗</span></a></li>
+        <span class="mono t-dim">03</span><span class="index__t display">Scan</span><span class="index__z">掃碼體驗</span><span class="index__d t-muted">友善彈窗 → 30 秒短影音 → 合法車位，企劃的核心流程。</span><span class="index__arr">↗</span></a></li>
       <li><a class="index__row" href="/map" data-preview="map" data-cursor="OPEN">
-        <span class="mono t-dim">03</span><span class="index__t display">Hotspots</span><span class="index__z">違停熱點地圖</span><span class="index__d t-muted">三個核心熱點、250／500 m 步行圈與步行導引動線。</span><span class="index__arr">↗</span></a></li>
+        <span class="mono t-dim">04</span><span class="index__t display">Hotspots</span><span class="index__z">違停熱點地圖</span><span class="index__d t-muted">三個核心熱點、250／500 m 步行圈與步行導引動線。</span><span class="index__arr">↗</span></a></li>
       <li><a class="index__row" href="/parking" data-preview="parking" data-cursor="OPEN">
-        <span class="mono t-dim">04</span><span class="index__t display">Parking</span><span class="index__z">合法停車場</span><span class="index__d t-muted">A–E 五座停車場，依距離與剩餘車位排序，一鍵導航。</span><span class="index__arr">↗</span></a></li>
+        <span class="mono t-dim">05</span><span class="index__t display">Parking</span><span class="index__z">合法停車場</span><span class="index__d t-muted">A–E 五座停車場，依距離與剩餘車位排序，一鍵導航。</span><span class="index__arr">↗</span></a></li>
       <li><a class="index__row" href="/video" data-preview="video" data-cursor="PLAY">
-        <span class="mono t-dim">05</span><span class="index__t display">3 Films</span><span class="index__z">三支情境短影音</span><span class="index__d t-muted">紅線轉角、被占用的人行道、只停三分鐘的連鎖效應。</span><span class="index__arr">↗</span></a></li>
+        <span class="mono t-dim">06</span><span class="index__t display">3 Films</span><span class="index__z">三支情境短影音</span><span class="index__d t-muted">紅線轉角、被占用的人行道、只停三分鐘的連鎖效應。</span><span class="index__arr">↗</span></a></li>
       <li><a class="index__row" href="/feedback" data-preview="feedback" data-cursor="OPEN">
-        <span class="mono t-dim">06</span><span class="index__t display">Survey</span><span class="index__z">不記名問卷</span><span class="index__d t-muted">一分鐘問卷，測量駕駛是否看見違停對行人的影響。</span><span class="index__arr">↗</span></a></li>
+        <span class="mono t-dim">07</span><span class="index__t display">Survey</span><span class="index__z">不記名問卷</span><span class="index__d t-muted">一分鐘問卷，測量駕駛是否看見違停對行人的影響。</span><span class="index__arr">↗</span></a></li>
       <li><a class="index__row" href="/dashboard" data-preview="results" data-cursor="OPEN">
-        <span class="mono t-dim">07</span><span class="index__t display">Results</span><span class="index__z">成效儀表板</span><span class="index__d t-muted">掃碼人次、完播率、查詢轉換率與熱點前後測。</span><span class="index__arr">↗</span></a></li>
+        <span class="mono t-dim">08</span><span class="index__t display">Results</span><span class="index__z">成效儀表板</span><span class="index__d t-muted">掃碼人次、完播率、查詢轉換率與熱點前後測。</span><span class="index__arr">↗</span></a></li>
     </ul>
     <div class="index-preview" aria-hidden="true">
       <div class="index-preview__inner">
+        <div class="pv pv--check"><span>!</span></div>
         <div class="pv pv--scan"><span>QR</span></div>
         <div class="pv pv--map"><i></i><i></i><i></i><i></i></div>
         <div class="pv pv--parking"><b>P</b><span></span></div>

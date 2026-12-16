@@ -1,0 +1,12 @@
+[
+  { "code": "Z-01", "name": "一中街 × 育才街口（路口 10 公尺內）", "type": "junction", "hotspot": "HS-1", "film": 1, "rule": "交岔路口 10 公尺內禁止臨時停車", "geom": { "kind": "circle", "center": [24.14950, 120.68400], "radius": 12 }, "tickets30d": 46, "ticketsYear": 512 },
+  { "code": "Z-02", "name": "育才街北側紅線", "type": "redline", "hotspot": "HS-1", "film": 1, "rule": "紅線：禁止臨時停車及停車", "geom": { "kind": "line", "coords": [[24.14958, 120.68412], [24.14972, 120.68470]], "buffer": 3.5 }, "tickets30d": 31, "ticketsYear": 348 },
+  { "code": "Z-03", "name": "一中街東側紅線", "type": "redline", "hotspot": "HS-1", "film": 1, "rule": "紅線：禁止臨時停車及停車", "geom": { "kind": "line", "coords": [[24.14962, 120.68396], [24.15010, 120.68376]], "buffer": 3.5 }, "tickets30d": 27, "ticketsYear": 301 },
+  { "code": "Z-04", "name": "一中街行人穿越道", "type": "crosswalk", "hotspot": "HS-1", "film": 1, "rule": "行人穿越道禁止臨時停車", "geom": { "kind": "line", "coords": [[24.14934, 120.68388], [24.14939, 120.68413]], "buffer": 3 }, "tickets30d": 19, "ticketsYear": 207 },
+  { "code": "Z-05", "name": "育才街消防栓", "type": "hydrant", "hotspot": "HS-1", "film": 1, "rule": "消防栓前 5 公尺內禁止停車", "geom": { "kind": "circle", "center": [24.14985, 120.68440], "radius": 5 }, "tickets30d": 8, "ticketsYear": 86 },
+  { "code": "Z-06", "name": "三民路三段標線型人行道", "type": "walkway", "hotspot": "HS-2", "film": 2, "rule": "人行道（含標線型人行道）禁止停車", "geom": { "kind": "line", "coords": [[24.15020, 120.68345], [24.15140, 120.68378]], "buffer": 2.5 }, "tickets30d": 58, "ticketsYear": 655 },
+  { "code": "Z-07", "name": "三民路三段公車站", "type": "busstop", "hotspot": "HS-2", "film": 2, "rule": "公車站 10 公尺內禁止臨時停車", "geom": { "kind": "circle", "center": [24.15112, 120.68356], "radius": 10 }, "tickets30d": 22, "ticketsYear": 240 },
+  { "code": "Z-08", "name": "太平路雙黃線（飲料店段）", "type": "yellow2", "hotspot": "HS-3", "film": 3, "rule": "雙黃線禁止臨時停車；不得並排停車", "geom": { "kind": "line", "coords": [[24.14790, 120.68195], [24.14890, 120.68248]], "buffer": 4 }, "tickets30d": 37, "ticketsYear": 419 },
+  { "code": "Z-09", "name": "太平路路口（10 公尺內）", "type": "junction", "hotspot": "HS-3", "film": 3, "rule": "交岔路口 10 公尺內禁止臨時停車", "geom": { "kind": "circle", "center": [24.14897, 120.68253], "radius": 12 }, "tickets30d": 24, "ticketsYear": 262 },
+  { "code": "Z-10", "name": "太平路消防栓", "type": "hydrant", "hotspot": "HS-3", "film": 3, "rule": "消防栓前 5 公尺內禁止停車", "geom": { "kind": "circle", "center": [24.14818, 120.68209], "radius": 5 }, "tickets30d": 6, "ticketsYear": 71 }
+]

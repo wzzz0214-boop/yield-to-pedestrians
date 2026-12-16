@@ -20,19 +20,22 @@ ZAP by [Checkmarx](https://checkmarx.com/).
 | Level | Reason | Site | Description | Statistic |
 | --- | --- | --- | --- | --- |
 | Low | Warning |  | ZAP errors logged - see the zap.log file for details | 2    |
-| Low | Warning |  | ZAP warnings logged - see the zap.log file for details | 35    |
-| Info | Informational |  | Percentage of network failures | 1 % |
+| Low | Warning |  | ZAP warnings logged - see the zap.log file for details | 29    |
+| Low | Exceeded Low |  | Percentage of network failures | 5 % |
 | Info | Informational | http://localhost:3000 | Percentage of responses with status code 2xx | 59 % |
-| Info | Informational | http://localhost:3000 | Percentage of responses with status code 4xx | 40 % |
+| Info | Informational | http://localhost:3000 | Percentage of responses with status code 3xx | 1 % |
+| Info | Informational | http://localhost:3000 | Percentage of responses with status code 4xx | 38 % |
 | Info | Informational | http://localhost:3000 | Percentage of endpoints with content type application/json | 14 % |
-| Info | Informational | http://localhost:3000 | Percentage of endpoints with content type font/woff2 | 36 % |
+| Info | Informational | http://localhost:3000 | Percentage of endpoints with content type application/manifest+json | 1 % |
+| Info | Informational | http://localhost:3000 | Percentage of endpoints with content type font/woff2 | 34 % |
+| Info | Informational | http://localhost:3000 | Percentage of endpoints with content type image/png | 1 % |
 | Info | Informational | http://localhost:3000 | Percentage of endpoints with content type image/svg+xml | 1 % |
 | Info | Informational | http://localhost:3000 | Percentage of endpoints with content type text/css | 12 % |
-| Info | Informational | http://localhost:3000 | Percentage of endpoints with content type text/html | 8 % |
+| Info | Informational | http://localhost:3000 | Percentage of endpoints with content type text/html | 9 % |
 | Info | Informational | http://localhost:3000 | Percentage of endpoints with content type text/javascript | 26 % |
 | Info | Informational | http://localhost:3000 | Percentage of endpoints with method GET | 96 % |
 | Info | Informational | http://localhost:3000 | Percentage of endpoints with method POST | 3 % |
-| Info | Informational | http://localhost:3000 | Count of total endpoints | 147    |
+| Info | Informational | http://localhost:3000 | Count of total endpoints | 154    |
 
 
 
@@ -231,12 +234,12 @@ Remove all comments that return information that may help an attacker and fix an
 
 The application appears to be a modern web application. If you need to explore it automatically then the Client Spider may well be more effective than the standard one.
 
-* URL: http://localhost:3000/parking
-  * Node Name: `http://localhost:3000/parking`
+* URL: http://localhost:3000/check
+  * Node Name: `http://localhost:3000/check`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
-  * Evidence: `<a class="btn btn--ghost" :href="navUrl(p)" target="_blank" rel="noopener">導航 <span class="arr">↗</span></a>`
+  * Evidence: `<a class="btn btn--green" :href="navUrl(route.lot)" target="_blank" rel="noopener" @click="trackNav">Google Maps 導航 <span class="arr">↗</span></a>`
   * Other Info: `Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application.`
 * URL: http://localhost:3000/qr
   * Node Name: `http://localhost:3000/qr`
@@ -252,7 +255,7 @@ The application appears to be a modern web application. If you need to explore i
   * Attack: ``
   * Evidence: `<a v-if="cert && src === 'ticket'" class="btn btn--red btn--block" :href="'/ticket-demo?cert=' + cert.code">返回繳費 <span class="arr">→</span></a>`
   * Other Info: `Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application.`
-* URL: http://localhost:3000/scan%3Fsrc=tow
+* URL: http://localhost:3000/scan%3Fsrc=lot
   * Node Name: `http://localhost:3000/scan (src)`
   * Method: `GET`
   * Parameter: ``

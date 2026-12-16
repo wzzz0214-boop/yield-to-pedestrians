@@ -218,7 +218,7 @@ td {
 	</h2>
 
 	<h3>
-		Generated on Wed, 16 Dec 2026 06:22:10
+		Generated on Wed, 16 Dec 2026 06:41:30
 	</h3>
 
 	<h3>
@@ -326,16 +326,16 @@ td {
 					<div>ZAP warnings logged - see the zap.log file for details</div>
 				</td>
 				<td align="center">
-					<div>35   </div>
+					<div>29   </div>
 				</td>
 				</tr>
 			
 				<tr>
-				<td class="risk-0">
-					<div>Info</div>
+				<td class="risk-1">
+					<div>Low</div>
 				</td>
 				<td>
-					<div>Informational</div>
+					<div>Exceeded Low</div>
 				</td>
 				<td>
 					<div></div>
@@ -344,7 +344,7 @@ td {
 					<div>Percentage of network failures</div>
 				</td>
 				<td align="center">
-					<div>1 %</div>
+					<div>5 %</div>
 				</td>
 				</tr>
 			
@@ -377,10 +377,28 @@ td {
 					<div>http://localhost:3000</div>
 				</td>
 				<td>
+					<div>Percentage of responses with status code 3xx</div>
+				</td>
+				<td align="center">
+					<div>1 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Info</div>
+				</td>
+				<td>
+					<div>Informational</div>
+				</td>
+				<td>
+					<div>http://localhost:3000</div>
+				</td>
+				<td>
 					<div>Percentage of responses with status code 4xx</div>
 				</td>
 				<td align="center">
-					<div>40 %</div>
+					<div>38 %</div>
 				</td>
 				</tr>
 			
@@ -413,10 +431,46 @@ td {
 					<div>http://localhost:3000</div>
 				</td>
 				<td>
+					<div>Percentage of endpoints with content type application/manifest+json</div>
+				</td>
+				<td align="center">
+					<div>1 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Info</div>
+				</td>
+				<td>
+					<div>Informational</div>
+				</td>
+				<td>
+					<div>http://localhost:3000</div>
+				</td>
+				<td>
 					<div>Percentage of endpoints with content type font/woff2</div>
 				</td>
 				<td align="center">
-					<div>36 %</div>
+					<div>34 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Info</div>
+				</td>
+				<td>
+					<div>Informational</div>
+				</td>
+				<td>
+					<div>http://localhost:3000</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with content type image/png</div>
+				</td>
+				<td align="center">
+					<div>1 %</div>
 				</td>
 				</tr>
 			
@@ -470,7 +524,7 @@ td {
 					<div>Percentage of endpoints with content type text/html</div>
 				</td>
 				<td align="center">
-					<div>8 %</div>
+					<div>9 %</div>
 				</td>
 				</tr>
 			
@@ -542,7 +596,7 @@ td {
 					<div>Count of total endpoints</div>
 				</td>
 				<td align="center">
-					<div>147   </div>
+					<div>154   </div>
 				</td>
 				</tr>
 			
@@ -1365,12 +1419,12 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://localhost:3000/parking">http://localhost:3000/parking</a></td>
+						<td width="80%"><a href="http://localhost:3000/check">http://localhost:3000/check</a></td>
 					</tr>
 					<tr>
 						<td width="20%"
 							class="indent2">Node Name</td>
-						<td width="80%">http://localhost:3000/parking</td>
+						<td width="80%">http://localhost:3000/check</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -1390,7 +1444,7 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent2">Evidence</td>
-						<td width="80%">&lt;a class=&quot;btn btn--ghost&quot; :href=&quot;navUrl(p)&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;導航 &lt;span class=&quot;arr&quot;&gt;↗&lt;/span&gt;&lt;/a&gt;</td>
+						<td width="80%">&lt;a class=&quot;btn btn--green&quot; :href=&quot;navUrl(route.lot)&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; @click=&quot;trackNav&quot;&gt;Google Maps 導航 &lt;span class=&quot;arr&quot;&gt;↗&lt;/span&gt;&lt;/a&gt;</td>
 					</tr>
 					<tr>
 						<td width="20%"
@@ -1482,7 +1536,7 @@ td {
 					<tr>
 						<td width="20%"
 							class="indent1">URL</td>
-						<td width="80%"><a href="http://localhost:3000/scan?src=tow">http://localhost:3000/scan?src=tow</a></td>
+						<td width="80%"><a href="http://localhost:3000/scan?src=lot">http://localhost:3000/scan?src=lot</a></td>
 					</tr>
 					<tr>
 						<td width="20%"

@@ -1,0 +1,21 @@
+{
+  "name": "讓路給行人 — 停車前檢查",
+  "short_name": "讓路給行人",
+  "description": "停在禁停區時提醒你：確定要在這裡停車嗎？並導引到最近的合法停車場。",
+  "start_url": "/check",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1F2328",
+  "theme_color": "#1F2328",
+  "lang": "zh-Hant",
+  "icons": [
+    { "src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "停車前檢查", "url": "/check" },
+    { "name": "合法停車場", "url": "/parking" }
+  ]
+}

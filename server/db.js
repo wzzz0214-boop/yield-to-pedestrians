@@ -12,6 +12,7 @@ const db = {
   hotspots: make('hotspots'),
   parkingLots: make('parkingLots'),
   feedback: make('feedback'),
+  zones: make('zones'),   // 禁停區（停車前檢查地圖）：罰單數為示意數據
   events: make('events'), // 去識別化流量事件（掃碼、播放、完播、查詢車位）
 };
 
@@ -29,6 +30,7 @@ async function init() {
   await db.parkingLots.ensureIndexAsync({ fieldName: 'code', unique: true });
   const a = await seedIfEmpty(db.hotspots, 'hotspots.json');
   const b = await seedIfEmpty(db.parkingLots, 'parkingLots.json');
+  await seedIfEmpty(db.zones, 'zones.json');
   if (a || b) console.log(`[db] seeded hotspots=${a} parkingLots=${b}`);
   // 每天壓縮一次資料檔，避免 append-only 檔案無限長大
   Object.values(db).forEach((s) => s.setAutocompactionInterval(24 * 60 * 60 * 1000));

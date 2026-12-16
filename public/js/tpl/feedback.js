@@ -392,7 +392,7 @@ export function render(_ctx, _cache) {
     _createElementVNode("section", _hoisted_47, [
       _createElementVNode("div", _hoisted_48, [
         _cache[27] || (_cache[27] = _createElementVNode("div", { class: "sec-head__idx" }, [
-          _createElementVNode("span", { class: "label" }, "§06.1 — The Wall")
+          _createElementVNode("span", { class: "label" }, "§07.1 — The Wall")
         ], -1 /* CACHED */)),
         _cache[28] || (_cache[28] = _createElementVNode("div", { class: "sec-head__title" }, [
           _createElementVNode("h2", {

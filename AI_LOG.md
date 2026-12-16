@@ -198,7 +198,25 @@ Render 免費 Web Service 重新部署或休眠重啟後，本機檔案會被清
 
 **Solving**
 
-inline script 全部移到檔案；import map 改用伺服器啟動時自動計算的 SHA-256 雜湊放進 CSP；寫 `scripts/build-templates.js` 把 Vue 範本預先編譯成 render 函式、改用 Vue runtime；字型改用 @fontsource 自架；加上 helmet 安全標頭、Permissions-Policy、速率限制與 API 不快取。過程中速率限制擋到測試的憑證請求，因此加上自動重試。重新掃描（含主動攻擊測試）結果 High／Medium／Low 皆為 0，報告放在 `security/`，網站「關於」頁顯示 ZAP 通過標記。 接著讓 ZAP 使用 Chromium（加 `--no-sandbox`）執行 AJAX 爬蟲與 DOM XSS 測試，爬到的網址從 68 個增加到 282 個；多出的 1 個 Low（Timestamp Disclosure）經查是 Three.js 註解裡的 GitHub 留言編號，以 `alertFilter` 只針對該檔案標記為 False Positive 並寫明理由。最終：High 0／Medium 0／Low 0。
+inline script 全部移到檔案；import map 改用伺服器啟動時自動計算的 SHA-256 雜湊放進 CSP；寫 `scripts/build-templates.js` 把 Vue 範本預先編譯成 render 函式、改用 Vue runtime；字型改用 @fontsource 自架；加上 helmet 安全標頭、Permissions-Policy、速率限制與 API 不快取。過程中速率限制擋到測試的憑證請求，因此加上自動重試。重新掃描（含主動攻擊測試）結果 High／Medium／Low 皆為 0，報告放在 `security/`，網站「關於」頁顯示 ZAP 通過標記。 接著讓 ZAP 使用 Chromium（加 `--no-sandbox`）執行 AJAX 爬蟲與 DOM XSS 測試，爬到的網址從 75 個增加到 311 個；多出的 1 個 Low（Timestamp Disclosure）經查是 Three.js 註解裡的 GitHub 留言編號，以 `alertFilter` 只針對該檔案標記為 False Positive 並寫明理由。最終：High 0／Medium 0／Low 0。
+
+---
+
+## 12. 停車前檢查地圖：事前預防＋事後勸導
+
+**階段：** 企劃延伸　**標籤：** PWA、Leaflet、地理圍欄
+
+**Prompt**
+
+> 老師說可以更激進：做停車地圖，車停在不對的地方時跳出「確定要在這裡停車嗎？這裡已經產生了好一些的罰單」。能不能接 Google Maps 之類的主流地圖？不行的話也可以做 App。罰單數據先模擬，並保留罰單影片的後續勸導，兩者結合。
+
+**Problem**
+
+查證後發現 Google Maps App 沒有第三方外掛機制，無法在它裡面跳提醒；Google Maps Platform 只能用來做自己的地圖；真正能接主流地圖的是 Waze for Cities，但必須由政府機關申請。網頁也無法在背景偵測停車，只有原生 App 能做背景地理圍欄與「行駛→停止」判斷。課堂展示時也不可能真的開車。
+
+**Solving**
+
+在網站內做成可安裝的 PWA（manifest＋Service Worker）：禁停區以「線段加寬／圓形」表示並在前端判斷是否落在範圍內；即時定位模式停留約 20 秒判定為停車，示範模式可拖曳車子；跳出提醒時顯示罰單數（明確標示示意數據）、最近合法停車場與導航，並可看 30 秒短片；若仍堅持停車，再提醒「被開單時繳費前須完整觀看短片」，與既有的事後勸導串成兩階段。原生 App、Android Auto 停車類 App 與 Waze for Cities 寫入提案作為下一階段。
 
 ---
 

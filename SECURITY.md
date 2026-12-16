@@ -17,7 +17,7 @@
 
 強化前的問題：未設定 CSP、缺少防點擊劫持標頭、Google Fonts 外部樣式沒有 SRI、部分回應缺少 `X-Content-Type-Options`。
 
-強化後的掃描另外加上 **AJAX 爬蟲**（用 Chromium 實際執行 JavaScript，找到 282 個網址，傳統爬蟲只有 68 個）與 **DOM XSS 主動測試**。剩下 4 項為 **Informational（資訊性提示，非漏洞）**：
+強化後的掃描另外加上 **AJAX 爬蟲**（用 Chromium 實際執行 JavaScript，找到 311 個網址，傳統爬蟲只有 75 個）與 **DOM XSS 主動測試**。剩下 4 項為 **Informational（資訊性提示，非漏洞）**：
 - *Information Disclosure - Suspicious Comments*：第三方函式庫（Three.js、Vue 等）原始碼裡含有 TODO、bug 等字眼的註解
 - *Modern Web Application*：偵測到網站使用 JavaScript（已用 AJAX 爬蟲涵蓋）
 - *Session Management Response Identified*：偵測到觀看憑證 API 回傳 `token` 欄位

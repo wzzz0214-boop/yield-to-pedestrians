@@ -1,8 +1,8 @@
 {
 	"@programName": "ZAP",
 	"@version": "2.17.1",
-	"@generated": "Wed, 16 Dec 2026 06:22:10",
-	"created": "2026-12-16T06:22:10.861402794Z",
+	"@generated": "Wed, 16 Dec 2026 06:41:30",
+	"created": "2026-12-16T06:41:30.835558302Z",
 	"insights":[
 		{
 			"level": "Low",
@@ -18,15 +18,15 @@
 			"site": "",
 			"key": "insight.log.warn",
 			"description": "ZAP warnings logged - see the zap.log file for details",
-			"statistic": "35"
+			"statistic": "29"
 		},
 		{
-			"level": "Info",
-			"reason": "Informational",
+			"level": "Low",
+			"reason": "Exceeded Low",
 			"site": "",
 			"key": "insight.network.failure",
 			"description": "Percentage of network failures",
-			"statistic": "1"
+			"statistic": "5"
 		},
 		{
 			"level": "Info",
@@ -40,9 +40,17 @@
 			"level": "Info",
 			"reason": "Informational",
 			"site": "http://localhost:3000",
+			"key": "insight.code.3xx",
+			"description": "Percentage of responses with status code 3xx",
+			"statistic": "1"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:3000",
 			"key": "insight.code.4xx",
 			"description": "Percentage of responses with status code 4xx",
-			"statistic": "40"
+			"statistic": "38"
 		},
 		{
 			"level": "Info",
@@ -56,9 +64,25 @@
 			"level": "Info",
 			"reason": "Informational",
 			"site": "http://localhost:3000",
+			"key": "insight.endpoint.ctype.application/manifest+json",
+			"description": "Percentage of endpoints with content type application/manifest+json",
+			"statistic": "1"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:3000",
 			"key": "insight.endpoint.ctype.font/woff2",
 			"description": "Percentage of endpoints with content type font/woff2",
-			"statistic": "36"
+			"statistic": "34"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:3000",
+			"key": "insight.endpoint.ctype.image/png",
+			"description": "Percentage of endpoints with content type image/png",
+			"statistic": "1"
 		},
 		{
 			"level": "Info",
@@ -82,7 +106,7 @@
 			"site": "http://localhost:3000",
 			"key": "insight.endpoint.ctype.text/html",
 			"description": "Percentage of endpoints with content type text/html",
-			"statistic": "8"
+			"statistic": "9"
 		},
 		{
 			"level": "Info",
@@ -114,7 +138,7 @@
 			"site": "http://localhost:3000",
 			"key": "insight.endpoint.total",
 			"description": "Count of total endpoints",
-			"statistic": "147"
+			"statistic": "154"
 		}
 	],
 	"site":[ 
@@ -135,7 +159,7 @@
 					"desc": "<p>The response appears to contain suspicious comments which may help an attacker.</p>",
 					"instances":[ 
 						{
-							"id": "11",
+							"id": "13",
 							"uri": "http://localhost:3000/vendor/lenis/lenis.mjs",
 							"nodeName": "http:\/\/localhost:3000\/vendor\/lenis\/lenis.mjs",
 							"method": "GET",
@@ -145,7 +169,7 @@
 							"otherinfo": "The following pattern was used: \\bUSER\\b and was detected 4 times, the first in likely comment: \"/**\n\t* Whether or not the user is touching the screen\n\t*/\", see evidence field for the suspicious comment/snippet."
 						},
 						{
-							"id": "12",
+							"id": "14",
 							"uri": "http://localhost:3000/vendor/lenis/lenis.mjs",
 							"nodeName": "http:\/\/localhost:3000\/vendor\/lenis\/lenis.mjs",
 							"method": "GET",
@@ -155,7 +179,7 @@
 							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 3 times, the first in likely comment: \"/**\n\t* Set up the animation from a starting value to an ending value\n\t* with optional parameters for lerping, duration, easing, \", see evidence field for the suspicious comment/snippet."
 						},
 						{
-							"id": "13",
+							"id": "15",
 							"uri": "http://localhost:3000/vendor/lenis/lenis.mjs",
 							"nodeName": "http:\/\/localhost:3000\/vendor\/lenis\/lenis.mjs",
 							"method": "GET",
@@ -165,7 +189,7 @@
 							"otherinfo": "The following pattern was used: \\bWHERE\\b and was detected in likely comment: \"/**\n\t* Stop the current scroll animation where it is and sync Lenis to the page\n\t*\n\t* Call it before something else scrolls the \", see evidence field for the suspicious comment/snippet."
 						},
 						{
-							"id": "23",
+							"id": "19",
 							"uri": "http://localhost:3000/vendor/three-addons/controls/OrbitControls.js",
 							"nodeName": "http:\/\/localhost:3000\/vendor\/three-addons\/controls\/OrbitControls.js",
 							"method": "GET",
@@ -175,7 +199,7 @@
 							"otherinfo": "The following pattern was used: \\bLATER\\b and was detected 2 times, the first in likely comment: \"/**\n\t * Save the current state of the controls. This can later be recovered with `reset()`.\n\t */\", see evidence field for the suspicious comment/snippet."
 						},
 						{
-							"id": "25",
+							"id": "21",
 							"uri": "http://localhost:3000/vendor/three-addons/controls/OrbitControls.js",
 							"nodeName": "http:\/\/localhost:3000\/vendor\/three-addons\/controls\/OrbitControls.js",
 							"method": "GET",
@@ -185,7 +209,7 @@
 							"otherinfo": "The following pattern was used: \\bWHERE\\b and was detected in likely comment: \"// update() resets the cursor zoom, so keep zooming towards the position where the drag started\", see evidence field for the suspicious comment/snippet."
 						},
 						{
-							"id": "24",
+							"id": "20",
 							"uri": "http://localhost:3000/vendor/three-addons/controls/OrbitControls.js",
 							"nodeName": "http:\/\/localhost:3000\/vendor\/three-addons\/controls\/OrbitControls.js",
 							"method": "GET",
@@ -195,7 +219,7 @@
 							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 7 times, the first in likely comment: \"/**\n * Orbit controls allow the camera to orbit around a target.\n *\n * OrbitControls performs orbiting, dollying (zooming), and \", see evidence field for the suspicious comment/snippet."
 						},
 						{
-							"id": "17",
+							"id": "16",
 							"uri": "http://localhost:3000/vendor/three-addons/postprocessing/EffectComposer.js",
 							"nodeName": "http:\/\/localhost:3000\/vendor\/three-addons\/postprocessing\/EffectComposer.js",
 							"method": "GET",
@@ -205,7 +229,7 @@
 							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 4 times, the first in likely comment: \"/**\n * Used to implement post-processing effects in three.js.\n * The class manages a chain of post-processing passes to produce \", see evidence field for the suspicious comment/snippet."
 						},
 						{
-							"id": "16",
+							"id": "23",
 							"uri": "http://localhost:3000/vendor/three-addons/postprocessing/OutputPass.js",
 							"nodeName": "http:\/\/localhost:3000\/vendor\/three-addons\/postprocessing\/OutputPass.js",
 							"method": "GET",
@@ -215,7 +239,7 @@
 							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 2 times, the first in likely comment: \"/**\n * This pass is responsible for including tone mapping and color space conversion\n * into your pass chain. In most cases, th\", see evidence field for the suspicious comment/snippet."
 						},
 						{
-							"id": "19",
+							"id": "24",
 							"uri": "http://localhost:3000/vendor/three-addons/postprocessing/Pass.js",
 							"nodeName": "http:\/\/localhost:3000\/vendor\/three-addons\/postprocessing\/Pass.js",
 							"method": "GET",
@@ -225,7 +249,7 @@
 							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 3 times, the first in likely comment: \"/**\n * Abstract base class for all post processing passes.\n *\n * This module is only relevant for post processing with {@link We\", see evidence field for the suspicious comment/snippet."
 						},
 						{
-							"id": "15",
+							"id": "18",
 							"uri": "http://localhost:3000/vendor/three-addons/postprocessing/RenderPass.js",
 							"nodeName": "http:\/\/localhost:3000\/vendor\/three-addons\/postprocessing\/RenderPass.js",
 							"method": "GET",
@@ -235,7 +259,7 @@
 							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected in likely comment: \"// TODO: Avoid using autoClear properties, see https://github.com/mrdoob/three.js/pull/15571#issuecomment-465669600\", see evidence field for the suspicious comment/snippet."
 						},
 						{
-							"id": "14",
+							"id": "17",
 							"uri": "http://localhost:3000/vendor/three-addons/postprocessing/RenderPass.js",
 							"nodeName": "http:\/\/localhost:3000\/vendor\/three-addons\/postprocessing\/RenderPass.js",
 							"method": "GET",
@@ -245,7 +269,7 @@
 							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 2 times, the first in likely comment: \"/**\n * This class represents a render pass. It takes a camera and a scene and produces\n * a beauty pass for subsequent post proc\", see evidence field for the suspicious comment/snippet."
 						},
 						{
-							"id": "22",
+							"id": "27",
 							"uri": "http://localhost:3000/vendor/three-addons/postprocessing/ShaderPass.js",
 							"nodeName": "http:\/\/localhost:3000\/vendor\/three-addons\/postprocessing\/ShaderPass.js",
 							"method": "GET",
@@ -255,7 +279,7 @@
 							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected in likely comment: \"// TODO: Avoid using autoClear properties, see https://github.com/mrdoob/three.js/pull/15571#issuecomment-465669600\", see evidence field for the suspicious comment/snippet."
 						},
 						{
-							"id": "21",
+							"id": "26",
 							"uri": "http://localhost:3000/vendor/three-addons/postprocessing/ShaderPass.js",
 							"nodeName": "http:\/\/localhost:3000\/vendor\/three-addons\/postprocessing\/ShaderPass.js",
 							"method": "GET",
@@ -265,7 +289,7 @@
 							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 2 times, the first in likely comment: \"/**\n * This pass can be used to create a post processing effect\n * with a raw GLSL shader object. Useful for implementing custom\", see evidence field for the suspicious comment/snippet."
 						},
 						{
-							"id": "18",
+							"id": "22",
 							"uri": "http://localhost:3000/vendor/three-addons/postprocessing/UnrealBloomPass.js",
 							"nodeName": "http:\/\/localhost:3000\/vendor\/three-addons\/postprocessing\/UnrealBloomPass.js",
 							"method": "GET",
@@ -275,7 +299,7 @@
 							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected 2 times, the first in likely comment: \"/**\n * This pass is inspired by the bloom pass of Unreal Engine. It creates a\n * mip map chain of bloom textures and blurs them \", see evidence field for the suspicious comment/snippet."
 						},
 						{
-							"id": "20",
+							"id": "25",
 							"uri": "http://localhost:3000/vendor/three-addons/shaders/CopyShader.js",
 							"nodeName": "http:\/\/localhost:3000\/vendor\/three-addons\/shaders\/CopyShader.js",
 							"method": "GET",
@@ -292,7 +316,7 @@
 					"reference": "",
 					"cweid": "615",
 					"wascid": "13",
-					"sourceid": "212"
+					"sourceid": "229"
 				},
 				{
 					"pluginid": "10109",
@@ -305,13 +329,13 @@
 					"desc": "<p>The application appears to be a modern web application. If you need to explore it automatically then the Client Spider may well be more effective than the standard one.</p>",
 					"instances":[ 
 						{
-							"id": "5",
-							"uri": "http://localhost:3000/parking",
-							"nodeName": "http:\/\/localhost:3000\/parking",
+							"id": "1",
+							"uri": "http://localhost:3000/check",
+							"nodeName": "http:\/\/localhost:3000\/check",
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "<a class=\"btn btn--ghost\" :href=\"navUrl(p)\" target=\"_blank\" rel=\"noopener\">\u5C0E\u822A <span class=\"arr\">\u2197</span></a>",
+							"evidence": "<a class=\"btn btn--green\" :href=\"navUrl(route.lot)\" target=\"_blank\" rel=\"noopener\" @click=\"trackNav\">Google Maps \u5C0E\u822A <span class=\"arr\">\u2197</span></a>",
 							"otherinfo": "Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application."
 						},
 						{
@@ -325,7 +349,7 @@
 							"otherinfo": "No links have been found while there are scripts, which is an indication that this is a modern web application."
 						},
 						{
-							"id": "3",
+							"id": "5",
 							"uri": "http://localhost:3000/scan?spot=HS-1&src=hotspot",
 							"nodeName": "http:\/\/localhost:3000\/scan (spot,src)",
 							"method": "GET",
@@ -335,8 +359,8 @@
 							"otherinfo": "Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application."
 						},
 						{
-							"id": "1",
-							"uri": "http://localhost:3000/scan?src=tow",
+							"id": "4",
+							"uri": "http://localhost:3000/scan?src=lot",
 							"nodeName": "http:\/\/localhost:3000\/scan (src)",
 							"method": "GET",
 							"param": "",
@@ -345,7 +369,7 @@
 							"otherinfo": "Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application."
 						},
 						{
-							"id": "4",
+							"id": "3",
 							"uri": "http://localhost:3000/ticket-demo",
 							"nodeName": "http:\/\/localhost:3000\/ticket-demo",
 							"method": "GET",
@@ -362,7 +386,7 @@
 					"reference": "",
 					"cweid": "-1",
 					"wascid": "-1",
-					"sourceid": "100"
+					"sourceid": "11"
 				},
 				{
 					"pluginid": "10112",
@@ -392,7 +416,7 @@
 					"reference": "<p>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/</p>",
 					"cweid": "-1",
 					"wascid": "-1",
-					"sourceid": "15"
+					"sourceid": "19"
 				},
 				{
 					"pluginid": "10104",
@@ -442,7 +466,7 @@
 					"reference": "<p>https://owasp.org/www-project-web-security-testing-guide/</p>",
 					"cweid": "0",
 					"wascid": "0",
-					"sourceid": "562"
+					"sourceid": "719"
 				},
 				{
 					"pluginid": "10096",
@@ -462,7 +486,7 @@
 					"reference": "<p>https://cwe.mitre.org/data/definitions/200.html</p>",
 					"cweid": "497",
 					"wascid": "13",
-					"sourceid": "225"
+					"sourceid": "239"
 				}
 			]
 		}

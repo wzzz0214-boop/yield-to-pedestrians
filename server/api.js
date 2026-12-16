@@ -94,8 +94,16 @@ router.get('/parking', wrap(async (req, res) => {
   res.json({ origin, updatedAt: new Date().toISOString(), source: Object.keys(live).length ? 'TDX' : 'simulated', rows });
 }));
 
+/* ======================= zones（停車前檢查地圖） ======================= */
+// 禁停區範圍為依現場標線推估的示意範圍；罰單數為示意數據（提案通過後改接交通局舉發資料）
+router.get('/zones', wrap(async (req, res) => {
+  const rows = await db.zones.findAsync({}, { createdAt: 0, updatedAt: 0 }).sort({ code: 1 });
+  res.json({ simulated: true, source: '示意數據（提案通過後由臺中市政府交通局提供舉發統計）', rows });
+}));
+
 /* ======================= events（去識別化流量） ======================= */
-const EVENT_TYPES = ['scan', 'play', 'complete', 'skip', 'parking_view', 'nav_click', 'ticket_popup', 'survey'];
+const EVENT_TYPES = ['scan', 'play', 'complete', 'skip', 'parking_view', 'nav_click', 'ticket_popup', 'survey',
+  'check_warn', 'check_redirect', 'check_film', 'check_insist']; // check_*：停車前檢查地圖
 router.post('/events', wrap(async (req, res) => {
   const { type, src, film, sid } = req.body || {};
   if (!EVENT_TYPES.includes(type) || !/^[a-z0-9]{8,32}$/.test(sid || '')) return res.status(204).end();
@@ -230,6 +238,11 @@ router.get('/kpi', wrap(async (req, res) => {
     conversion: scans.size ? Math.round((parkingViews.size / scans.size) * 100) : 0,
     navClicks: ev.filter((e) => e.type === 'nav_click').length,
     certificates: ev.filter((e) => e.type === 'view_start' && e.code).length,
+    check: (() => {
+      const n = (t) => ev.filter((e) => e.type === t).length;
+      const warn = n('check_warn'); const redirect = n('check_redirect');
+      return { warn, redirect, film: n('check_film'), insist: n('check_insist'), redirectRate: warn ? Math.round((redirect / warn) * 100) : 0 };
+    })(),
     skips: ev.filter((e) => e.type === 'skip').length,
     bySrc, byFilm,
     survey: { total: fb.length, correctRate: fb.length ? Math.round((fb.filter((f) => f.correct).length / fb.length) * 100) : 0 },

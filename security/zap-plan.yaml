@@ -26,6 +26,10 @@ jobs:
       - { url: "TARGET/api/feedback?limit=12", method: GET }
       - { url: "TARGET/api/kpi", method: GET }
       - { url: "TARGET/api/stats", method: GET }
+      - { url: "TARGET/api/zones", method: GET }
+      - { url: "TARGET/check", method: GET }
+      - { url: "TARGET/manifest.webmanifest", method: GET }
+      - { url: "TARGET/sw.js", method: GET }
       - { url: "TARGET/api/geofence?district=%E5%8C%97%E5%8D%80&road=%E4%B8%80%E4%B8%AD%E8%A1%97", method: GET }
       - { url: "TARGET/api/views/V-TEST00", method: GET }
       - { url: "TARGET/api/feedback", method: POST, data: '{"role":"行人","impacts":["sightline"],"willPark":"yes","helpful":5,"message":"zap scan"}', headers: ["Content-Type: application/json"] }
