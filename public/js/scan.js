@@ -1,6 +1,6 @@
 import { createApp, ref, computed, nextTick, onMounted, watch } from 'vue';
 import { api } from './core.js';
-import { track as send } from './track.js';
+import { track as send, sid } from './track.js';
 import { createPlayer } from './vplayer.js';
 import { FILMS } from './films.js';
 
@@ -9,6 +9,9 @@ const qs = new URLSearchParams(location.search);
 const SRC = { tow: '拖吊保管場', hotspot: '熱點告示牌', lot: '停車場入口', ticket: '罰單繳費完成頁', web: '網站' };
 const src = SRC[qs.get('src')] ? qs.get('src') : 'web';
 const DEFAULT_FILM = { tow: 1, hotspot: 3, lot: 2, ticket: 1, web: 1 };
+// 需要繳費的入口：保管場領車、罰單繳費 → 強制完整觀看
+const MANDATORY = ['tow', 'ticket'].includes(src);
+const PAY_WORD = { tow: '繳費領車', ticket: '繳費' }[src] || '繳費';
 const TILES = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
 
 createApp({
@@ -24,6 +27,8 @@ createApp({
     const countdown60 = ref(60);
     const ring = computed(() => 276.5 * (1 - countdown.value / 30));
     const player = ref(null);
+    const cert = ref(null); const certErr = ref(''); const remaining = ref(30);
+    let token = null;
     const films = FILMS.map((f) => ({ id: f.id, short: f.title.slice(0, 6) }));
     const track = (type, extra = {}) => send(type, { src, film: film.value, ...extra });
     let p = null; let map = null; let markers = []; let me = null; let origin = null;
@@ -39,9 +44,18 @@ createApp({
       await nextTick();
       p = createPlayer(player.value, {
         film: film.value,
-        onPlay: (id) => track('play', { film: id }),
-        onComplete: (id) => {
+        locked: MANDATORY,
+        onTime: () => { if (p) remaining.value = p.remaining; },
+        onPlay: async (id) => {
+          track('play', { film: id });
+          if (MANDATORY && !token) { const r = await api('/api/views/start', { method: 'POST', body: { film: id, src, sid } }); token = r.token; }
+        },
+        onComplete: async (id) => {
           track('complete', { film: id });
+          if (MANDATORY && token && !cert.value) {
+            try { cert.value = await api('/api/views/complete', { method: 'POST', body: { token } }); sessionStorage.setItem('ytp-cert', cert.value.code); }
+            catch (e) { certErr.value = e.data?.error || '憑證核發失敗，請重新播放'; }
+          }
           if (!completed.value) { completed.value = true; showBadge.value = true; localStorage.setItem('ytp-badge', new Date().toISOString()); }
         },
       });
@@ -49,7 +63,7 @@ createApp({
       p.play();
     }
     async function switchFilm(id) { film.value = id; await p.load(id); p.play(); }
-    function skip() { skipped.value = true; track('skip'); toParking(); }
+    function skip() { if (MANDATORY) return; skipped.value = true; track('skip'); toParking(); }
 
     async function toParking() {
       p?.pause();
@@ -78,6 +92,6 @@ createApp({
     const nav = (l) => `https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lng}&travelmode=walking`;
 
     watch(step, () => window.scrollTo({ top: 0 }));
-    return { step, film, films, completed, showBadge, skipped, lots, source, countdown, countdown60, ring, player, srcLabel: `來源：${SRC[src]}`, src, watch: watch_, skip, switchFilm, toParking, nav, track };
+    return { mandatory: MANDATORY, payWord: PAY_WORD, cert, certErr, remaining, step, film, films, completed, showBadge, skipped, lots, source, countdown, countdown60, ring, player, srcLabel: `來源：${SRC[src]}`, src, watch: watch_, skip, switchFilm, toParking, nav, track };
   },
 }).mount('#app');

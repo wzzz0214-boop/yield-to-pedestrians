@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>花 30 秒看看行人視角 — 讓路給行人</title>
-  <meta name="description" content="一中商圈 QR Code 掃碼頁：30 秒情境同理短影音，以及周邊合法停車場即時導引。完全自由選擇，不強制觀看。">
+  <meta name="description" content="一中商圈 QR Code 掃碼頁：30 秒情境同理短影音，以及周邊合法停車場即時導引。保管場領車與罰單繳費前須完整觀看。">
   <meta name="theme-color" content="#1F2328">
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,11 +26,11 @@
     <h1 class="display scan__title" data-split="now">Scan.<br>30 sec.<br><span class="t-green">Park.</span></h1>
     <p class="lead">這是駕駛在<strong>拖吊保管場、熱點告示牌、停車場入口</strong>掃描 QR Code 後看到的畫面。三個步驟：友善引導 → 30 秒情境同理短影音 → 周邊合法停車場導引。</p>
     <ol class="scan__steps mono">
-      <li><b>01</b> 友善引導彈窗・可略過</li>
+      <li><b>01</b> 引導彈窗・繳費／領車前須完整觀看</li>
       <li><b>02</b> 9:16 直式短影音・無聲字幕</li>
       <li><b>03</b> 即時合法停車場・一鍵導航</li>
     </ol>
-    <p class="mono t-dim scan__law">依《行政程序法》不當聯結禁止原則：不阻擋繳費或領車；不發放折價券、不放商業廣告。</p>
+    <p class="mono t-dim scan__law">保管場領車與罰單繳費：30 秒短片<b style="color:var(--white)">不可略過、不可快轉</b>，伺服器確認看完才核發觀看憑證，憑證通過才能繳費。熱點告示牌與停車場入口不涉及繳費，可略過。不發放折價券、不放商業廣告。</p>
     <div class="scan__try">
       <span class="mono t-dim">模擬不同入口</span>
       <div class="filters">
@@ -53,21 +53,23 @@
           <div class="iv-road"></div><div class="iv-zebra"></div><div class="iv-car"></div><div class="iv-ped"></div>
           <span class="mono">一中街 × 育才街口</span>
         </div>
-        <h2 class="screen__h">花 30 秒看看行人視角，<br>一起守護一中街步行安全</h2>
-        <p class="screen__p">以「情境同理短影音」換位思考，<b>不會影響您的繳費或領車流程</b>。</p>
+        <h2 class="screen__h" v-if="mandatory">{{ payWord }}前，<br>請先看 30 秒行人視角</h2>
+        <h2 class="screen__h" v-else>花 30 秒看看行人視角，<br>一起守護一中街步行安全</h2>
+        <p class="screen__p" v-if="mandatory">依本試辦規定，<b>完整觀看 30 秒情境同理短影音後才能{{ payWord }}</b>。影片不可略過、不可快轉；看完會取得觀看憑證。</p>
+        <p class="screen__p" v-else>以「情境同理短影音」換位思考，看完再幫你找最近的合法車位。</p>
         <div class="count" aria-hidden="true">
           <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="bg"/><circle cx="50" cy="50" r="44" class="fg" :style="{ strokeDashoffset: ring }"/></svg>
           <b>{{ countdown }}</b><span class="mono">SEC</span>
         </div>
-        <button class="btn btn--red btn--block" @click="watch">立即觀看（30 秒）</button>
-        <button class="btn btn--ghost btn--block" @click="skip">略過此步驟</button>
-        <p class="screen__fine mono">完全自由選擇，不強制觀看</p>
+        <button class="btn btn--red btn--block" @click="watch">{{ mandatory ? '開始觀看（30 秒）' : '立即觀看（30 秒）' }}</button>
+        <button v-if="!mandatory" class="btn btn--ghost btn--block" @click="skip">略過此步驟</button>
+        <p class="screen__fine mono">{{ mandatory ? '必須看完才能' + payWord + '・不可略過、不可快轉' : '此入口不涉及繳費，可略過' }}</p>
       </div>
 
       <!-- 畫面 2：直式短影音 -->
       <div v-else-if="step === 2" class="screen" key="s2">
-        <div class="screen__top mono"><button @click="step = 1">◀ 返回</button><span>情境同理短影音</span></div>
-        <div class="film-tabs" role="tablist" aria-label="選擇短片">
+        <div class="screen__top mono"><button v-if="!mandatory" @click="step = 1">◀ 返回</button><span v-else>{{ srcLabel }}</span><span>情境同理短影音</span></div>
+        <div v-if="!mandatory" class="film-tabs" role="tablist" aria-label="選擇短片">
           <button v-for="f in films" :key="f.id" class="chip" :class="{ 'is-active': film === f.id }" role="tab" :aria-selected="film === f.id" @click="switchFilm(f.id)">{{ f.id }}・{{ f.short }}</button>
         </div>
         <div class="phone-player" ref="player"></div>
@@ -79,7 +81,16 @@
             <span class="t-muted" v-else>看完短片即可獲得・純公益數位宣導徽章（非商業折價券）</span>
           </div>
         </div>
-        <button class="btn btn--green btn--block" @click="toParking">查看周邊合法停車位 <span class="arr">→</span></button>
+        <div v-if="mandatory && !cert" class="gate">
+          <span class="gate__lock" aria-hidden="true">🔒</span>
+          <div><b>還需觀看 {{ remaining }} 秒</b><span class="t-muted">看完才能{{ payWord }}；切換分頁會自動暫停</span></div>
+        </div>
+        <div v-if="cert" class="cert">
+          <span class="mono">觀看憑證</span><b>{{ cert.code }}</b>
+          <span class="t-muted">{{ src === 'ticket' ? '已完成觀看，可返回繳費頁完成繳費' : '請於領車櫃台出示此憑證後繳費領車' }}</span>
+        </div>
+        <a v-if="cert && src === 'ticket'" class="btn btn--red btn--block" :href="'/ticket-demo?cert=' + cert.code">返回繳費 <span class="arr">→</span></a>
+        <button v-if="!mandatory || cert" class="btn btn--green btn--block" @click="toParking">查看周邊合法停車位 <span class="arr">→</span></button>
       </div>
 
       <!-- 畫面 3：即時合法停車場導引 -->
@@ -110,7 +121,11 @@
           <span class="mono">BADGE UNLOCKED</span>
           <b>一中商圈友善用路人</b>
           <p>謝謝你花 30 秒，從行人的角度看這個路口。<br><small class="t-dim">純公益數位宣導徽章・非商業折價券</small></p>
-          <button class="btn btn--green" @click.stop="showBadge = false; toParking()">查看周邊合法停車位 →</button>
+          <p v-if="cert" class="pop-cert">觀看憑證 <b>{{ cert.code }}</b></p>
+          <p v-else-if="certErr" class="pop-cert">{{ certErr }}</p>
+          <a v-if="cert && src === 'ticket'" class="btn btn--red" :href="'/ticket-demo?cert=' + cert.code">返回繳費 →</a>
+          <button v-else-if="mandatory" class="btn btn--green" @click.stop="showBadge = false">完成，查看憑證</button>
+          <button v-else class="btn btn--green" @click.stop="showBadge = false; toParking()">查看周邊合法停車位 →</button>
         </div>
       </div>
     </div>

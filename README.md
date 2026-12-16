@@ -20,7 +20,7 @@
 | 06 | `/feedback` | 不記名認知問卷 | 參、目標（認知 75%） | **Vue 3** 表單 → `feedback` collection |
 | 07 | `/dashboard` | 成效儀表板 | 參、目標＋附錄四 | KPI 對照目標、前後測圖表、現勘紀錄表單、CSV 匯出 |
 | 08 | `/about` | 企劃・AI 紀錄 | — | 企劃對照表、技術說明、AI 使用紀錄 |
-| — | `/ticket-demo` | 罰單繳費完成頁觸發示意 | 伍、一 中長期 | 地理圍欄 `/api/geofence`；標示為情境模擬 |
+| — | `/ticket-demo` | 罰單繳費前強制觀看示意 | 伍、一 中長期 | 地理圍欄 `/api/geofence`＋觀看憑證；標示為情境模擬 |
 | — | `/qr` | QR Code 告示牌 | 伍、一 短期試辦 | 三種告示牌，可列印 A4 |
 
 ## 本機執行
@@ -46,6 +46,8 @@ npm run reset-db   # 清空資料庫，下次啟動重新寫入 seed
 | GET | `/api/feedback` / POST `/api/feedback` | 不記名認知問卷 |
 | GET | `/api/kpi` | 儀表板 KPI |
 | GET | `/api/geofence?district=&road=` | 罰單違規地點是否屬一中商圈 |
+| POST | `/api/views/start` → `/api/views/complete` | 強制觀看：開始取得 token，實際經過 ≥ 29.5 秒才核發觀看憑證 |
+| GET | `/api/views/:code` | 驗證觀看憑證（繳費前） |
 | GET | `/api/stats` | 首頁統計 |
 
 NeDB collections：`hotspots`、`parkingLots`、`feedback`、`events`。
@@ -67,6 +69,12 @@ NeDB collections：`hotspots`、`parkingLots`、`feedback`、`events`。
 3. 部署完成就有網址。
 
 > 注意：Render 免費方案的磁碟不是永久的，重新部署或休眠後 NeDB 檔案會重置（伺服器啟動時會自動重新寫入 seed 資料，所以網站不會空白，但使用者送出的回饋會消失）。要永久保存可掛 Render Disk，並設定環境變數 `DATA_DIR` 指向掛載路徑。
+
+## 強制觀看（繳費情境）
+
+保管場領車（`/scan?src=tow`）與罰單繳費（`/ticket-demo`、`/scan?src=ticket`）必須完整觀看 30 秒短片才能繳費：不可略過、不可快轉、切換分頁自動暫停，由伺服器核發並驗證觀看憑證。熱點告示牌與停車場入口不涉及繳費，可略過。
+
+> ⚠ 企劃書「捌、風險管理」指出：將觀看影片設為繳費條件，可能涉及《行政程序法》第 94 條不當聯結禁止原則。網站已改為強制觀看，**企劃書相關段落（捌、附錄二 PESTEL、附錄三 SWOT、伍、四 畫面一）需同步修改**，正式導入前需主管機關法制評估。
 
 ## 資料聲明
 

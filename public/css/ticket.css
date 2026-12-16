@@ -51,3 +51,16 @@
   .tdemo__device { position: static; }
   .loc-grid { grid-template-columns: repeat(2, 1fr); }
 }
+.sim-watch { padding: 20px; display: grid; gap: 12px; }
+.sim-watch__h { margin: 0; text-align: center; font-size: 15px; color: #3A4049; }
+.sim-watch__h b { font-size: 19px; color: #22262B; }
+.sim-player { max-width: 270px; width: 100%; margin: 0 auto; }
+.sim-player:empty { display: none; }
+.sim-gate { text-align: center; font-size: 14px; padding: 10px; border-radius: 8px; background: #FFF3CD; color: #7A5B00; }
+.sim-gate b { font-variant-numeric: tabular-nums; font-size: 18px; }
+.sim-cert { text-align: center; font-size: 14px; padding: 10px; border-radius: 8px; background: #DCF1E4; color: #1D5E3A; }
+.sim-cert b { font-family: var(--f-mono); letter-spacing: .08em; }
+.sim-pay { height: 50px; border-radius: 10px; background: #3B7A57; color: #fff; font-weight: 700; font-size: 16px; transition: background .3s, opacity .3s; }
+.sim-pay:disabled { background: #B8BEC6; cursor: not-allowed; }
+.sim-again { justify-self: center; font-size: 14px; color: #3A4049; text-decoration: underline; }
+.loc:disabled { opacity: .4; cursor: not-allowed; }

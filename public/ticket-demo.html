@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>罰單繳費完成頁觸發示意 — 讓路給行人</title>
-  <meta name="description" content="中長期提案示意：只有違規地點屬一中商圈的罰單，在線上繳費完成後才彈出可略過的宣導視窗。">
+  <title>罰單繳費前強制觀看示意 — 讓路給行人</title>
+  <meta name="description" content="中長期提案示意：違規地點屬一中商圈的罰單，繳費前須完整觀看 30 秒情境同理短影音，看完才能繳費。">
   <meta name="theme-color" content="#1F2328">
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/main.css">
   <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/film.css">
   <link rel="stylesheet" href="/css/ticket.css">
   <script type="importmap">{ "imports": { "vue": "/vendor/vue/vue.esm-browser.prod.js" } }</script>
 </head>
@@ -23,40 +24,49 @@
       <span class="label label--red">Phase 2 — Policy Proposal</span>
       <span class="mono t-dim">中長期制度化管道・第 12 週結案後向機關提案</span>
     </div>
-    <h1 class="display page-hero__title" data-split="now">Geo<span class="t-red">fence</span>.<span class="zh">罰單繳費完成頁・觸發示意</span></h1>
+    <h1 class="display page-hero__title" data-split="now">Geo<span class="t-red">fence</span>.<span class="zh">罰單繳費前・強制觀看示意</span></h1>
     <div class="page-hero__bottom">
-      <p class="lead" data-reveal="fade">企劃書的中長期目標：建議在罰單線上查詢／繳費系統中，<strong style="color:var(--white)">只有違規地點屬北區一中商圈的罰單</strong>，在繳費完成確認頁才彈出可略過的宣導視窗，避免全市無差別推播，也不阻擋繳費。下方是這個機制的<strong style="color:var(--white)">情境模擬</strong>。</p>
+      <p class="lead" data-reveal="fade">中長期目標：在罰單線上繳費流程中，<strong style="color:var(--white)">違規地點屬北區一中商圈的罰單，必須先完整觀看 30 秒情境同理短影音才能繳費</strong>。影片不可略過、不可快轉，由伺服器確認看完並核發觀看憑證；商圈外的罰單不受影響。下方是這個機制的<strong style="color:var(--white)">情境模擬</strong>。</p>
     </div>
   </section>
 
   <section class="wrap tdemo" id="app" v-cloak>
     <div class="tdemo__flow">
-      <span class="label">觸發流程</span>
+      <span class="label">繳費流程</span>
       <ol class="flow">
         <li :class="{ on: stage >= 1 }"><b>01</b><span>違停舉發</span><small>罰單違規地點屬北區三民路、一中街、育才街、太平路等路段</small></li>
-        <li :class="{ on: stage >= 2 }"><b>02</b><span>地理圍欄判定</span><small>依「違規地點代碼」判定，只推播一中商圈案件</small></li>
-        <li :class="{ on: stage >= 3 }"><b>03</b><span>繳費完成確認頁</span><small>彈出宣導視窗；可略過，不阻擋繳費、領車</small></li>
+        <li :class="{ on: stage >= 2 }"><b>02</b><span>地理圍欄判定</span><small>依「違規地點代碼」判定，只有一中商圈案件需要觀看</small></li>
+        <li :class="{ on: stage >= 3 }"><b>03</b><span>繳費前強制觀看 30 秒</span><small>不可略過、不可快轉；伺服器確認看完才核發觀看憑證</small></li>
+        <li :class="{ on: stage >= 4 }"><b>04</b><span>驗證憑證・完成繳費</span><small>憑證通過後「確認繳費」按鈕才會開啟</small></li>
       </ol>
       <div class="sim-ctrl">
         <span class="mono t-dim">模擬一張罰單的違規地點</span>
         <div class="loc-grid">
-          <button v-for="l in locations" :key="l.label" class="loc" :class="{ 'is-on': loc.road === l.road, out: !l.expect }" @click="pick(l)">
-            <span>{{ l.district }}</span><b>{{ l.road }}</b><small>{{ l.expect ? '一中商圈' : '商圈外' }}</small>
+          <button v-for="l in locations" :key="l.road" class="loc" :class="{ 'is-on': loc.road === l.road, out: !l.expect }" @click="pick(l)" :disabled="stage === 3 && !cert">
+            <span>{{ l.district }}</span><b>{{ l.road }}</b><small>{{ l.expect ? '一中商圈・需觀看' : '商圈外・免觀看' }}</small>
           </button>
         </div>
-        <button class="btn btn--red" @click="pay" :disabled="busy">{{ busy ? '處理中…' : '模擬「繳費完成」' }} <span class="arr">→</span></button>
-        <p v-if="result" class="geo-result" :class="result.inside ? 'in' : 'out'"><b>{{ result.inside ? '✓ 觸發宣導視窗' : '— 不觸發' }}</b>{{ result.reason }}</p>
+        <button class="btn btn--red" @click="start" :disabled="busy || stage === 3">{{ busy ? '判定中…' : '前往繳費' }} <span class="arr">→</span></button>
+        <p v-if="result" class="geo-result" :class="result.inside ? 'in' : 'out'"><b>{{ result.inside ? '⚠ 需先完整觀看 30 秒' : '— 免觀看，直接繳費' }}</b>{{ result.reason }}</p>
       </div>
     </div>
 
     <div class="tdemo__device">
       <div class="sim-banner mono">情境模擬・非任何政府機關官方頁面・不含真實罰單資料</div>
       <div class="sim-page">
-        <div class="sim-head"><span class="sim-logo">罰單線上繳費（示意）</span><span class="mono">STEP 3 / 3</span></div>
-        <div v-if="stage < 3" class="sim-empty">
-          <p>選擇左邊的違規地點，按「模擬繳費完成」。</p>
+        <div class="sim-head"><span class="sim-logo">罰單線上繳費（示意）</span><span class="mono">STEP {{ Math.max(1, Math.min(stage, 4)) }} / 4</span></div>
+        <div v-if="stage < 3" class="sim-empty"><p>選擇左邊的違規地點，按「前往繳費」。</p></div>
+
+        <div v-show="stage === 3" class="sim-watch">
+          <p class="sim-watch__h">繳費前請先完整觀看<br><b>30 秒情境同理短影音</b></p>
+          <div class="sim-player" ref="playerEl"></div>
+          <div v-if="!cert" class="sim-gate">🔒 還需觀看 <b>{{ remaining }}</b> 秒，看完才能繳費</div>
+          <div v-else class="sim-cert">✓ 觀看憑證 <b>{{ cert.code }}</b>（已由伺服器驗證）</div>
+          <p v-if="certErr" class="sim-fine" style="color:#B42335">{{ certErr }}</p>
+          <button class="sim-pay" :disabled="!cert" @click="pay">確認繳費</button>
         </div>
-        <div v-else class="sim-done">
+
+        <div v-if="stage >= 4" class="sim-done">
           <div class="sim-check">✓</div>
           <h3>繳費完成</h3>
           <dl>
@@ -64,18 +74,10 @@
             <div><dt>違規地點</dt><dd>臺中市{{ loc.district }}{{ loc.road }}</dd></div>
             <div><dt>違規事實</dt><dd>違規停車（示意）</dd></div>
             <div><dt>金額</dt><dd>●●● 元（示意）</dd></div>
+            <div><dt>觀看憑證</dt><dd class="mono">{{ cert ? cert.code : '商圈外・免觀看' }}</dd></div>
           </dl>
-          <p class="sim-fine">本頁為宣導機制示意，非實際繳費頁面。</p>
-        </div>
-
-        <div class="sim-modal" v-if="popup" role="dialog" aria-label="宣導視窗">
-          <div class="sim-modal__card">
-            <span class="mono">一中商圈・情境同理短影音</span>
-            <h4>花 30 秒看看行人視角，<br>一起守護一中街步行安全</h4>
-            <p>您的繳費已完成。這個視窗<b>不影響任何繳費或領車流程</b>，隨時可以關閉。</p>
-            <a class="btn btn--red btn--block" href="/scan?src=ticket">立即觀看（30 秒）</a>
-            <button class="btn btn--ghost btn--block" @click="popup = false">略過，關閉視窗</button>
-          </div>
+          <p class="sim-fine">本頁為機制示意，非實際繳費頁面。</p>
+          <button class="sim-again" @click="reset">再模擬一次</button>
         </div>
       </div>
     </div>
@@ -83,10 +85,10 @@
 
   <section class="section--tight wrap" style="padding-bottom:clamp(96px,12vw,160px)">
     <div class="disclaimer" data-stagger>
-      <div><span class="mono t-red">Law</span><h3>不當聯結禁止</h3><p>依《行政程序法》第 94 條精神，宣導視窗只出現在繳費「完成後」，且一律可略過，不以觀看影片作為繳費或領車的條件。</p></div>
-      <div><span class="mono t-red">Precision</span><h3>只推一中商圈</h3><p>以罰單的違規地點代碼做地理圍欄判定，只有指定路段的案件才觸發，不打擾全市其他民眾。API：<code class="mono">GET /api/geofence?district=北區&amp;road=一中街</code></p></div>
-      <div><span class="mono t-red">Status</span><h3>屬提案階段</h3><p>實際系統由主管機關維運，修改需行政審核，無法在 12 週內上線；本頁用於向機關說明機制與使用者體驗。</p></div>
-    </div>
+      <div><span class="mono t-red">Enforcement</span><h3>不可略過、不可繞過</h3><p>播放器不能快轉超過已看過的位置，切換分頁會自動暫停；伺服器記錄開始時間，實際經過 29.5 秒以上才核發觀看憑證，繳費步驟再向伺服器驗證。API：<code class="mono">POST /api/views/start</code>・<code class="mono">/complete</code>・<code class="mono">GET /api/views/:code</code></p></div>
+      <div><span class="mono t-red">Precision</span><h3>只限一中商圈</h3><p>以罰單的違規地點代碼做地理圍欄判定，只有指定路段的案件需要觀看，不影響全市其他民眾。API：<code class="mono">GET /api/geofence?district=北區&amp;road=一中街</code></p></div>
+      <div><span class="mono t-red">Legal check</span><h3>導入前需法制評估</h3><p>把「看完影片」設為繳費條件，可能涉及《行政程序法》第 94 條不當聯結禁止原則（企劃書捌、風險管理已列出）。正式導入前需由主管機關評估法律依據；本頁僅為機制提案示意。</p></div>
+</div>
   </section>
 
 </main>
@@ -95,34 +97,65 @@
 <script src="/vendor/gsap/gsap.min.js"></script>
 <script src="/vendor/gsap/ScrollTrigger.min.js"></script>
 <script type="module">
-import { createApp, ref } from 'vue';
+import { createApp, ref, nextTick, onMounted } from 'vue';
 import { api } from '/js/core.js';
-import { track } from '/js/track.js';
+import { track, sid } from '/js/track.js';
+import { createPlayer } from '/js/vplayer.js';
 const locations = [
-  { district: '北區', road: '一中街', expect: true },
-  { district: '北區', road: '育才街', expect: true },
-  { district: '北區', road: '三民路三段', expect: true },
-  { district: '北區', road: '太平路', expect: true },
+  { district: '北區', road: '一中街', expect: true, film: 1 },
+  { district: '北區', road: '育才街', expect: true, film: 1 },
+  { district: '北區', road: '三民路三段', expect: true, film: 2 },
+  { district: '北區', road: '太平路', expect: true, film: 3 },
   { district: '西屯區', road: '臺灣大道三段', expect: false },
   { district: '南屯區', road: '公益路二段', expect: false },
 ];
 createApp({
   setup() {
-    const loc = ref(locations[0]); const stage = ref(0); const popup = ref(false); const result = ref(null); const busy = ref(false);
-    const no = ref('0000');
-    const pick = (l) => { loc.value = l; stage.value = 1; popup.value = false; result.value = null; };
-    async function pay() {
-      busy.value = true; popup.value = false; result.value = null; stage.value = 1;
+    const loc = ref(locations[0]); const stage = ref(0); const result = ref(null); const busy = ref(false);
+    const no = ref('0000'); const cert = ref(null); const certErr = ref(''); const remaining = ref(30); const playerEl = ref(null);
+    let player = null; let token = null;
+    function reset() { stage.value = 0; result.value = null; cert.value = null; certErr.value = ''; token = null; player?.pause(); }
+    const pick = (l) => { if (stage.value === 3 && !cert.value) return; loc.value = l; reset(); };
+    async function start() {
+      busy.value = true; result.value = null; cert.value = null; certErr.value = ''; token = null;
       no.value = String(Math.floor(Math.random() * 9000) + 1000);
-      await new Promise((r) => setTimeout(r, 500));
+      stage.value = 1; await new Promise((r) => setTimeout(r, 400));
       const g = await api(`/api/geofence?district=${encodeURIComponent(loc.value.district)}&road=${encodeURIComponent(loc.value.road)}`);
-      stage.value = 2; result.value = g;
+      stage.value = 2; result.value = g; busy.value = false;
       await new Promise((r) => setTimeout(r, 500));
-      stage.value = 3;
-      if (g.inside) { setTimeout(() => { popup.value = true; track('ticket_popup', { src: 'ticket' }); }, 700); }
-      busy.value = false;
+      if (!g.inside) { stage.value = 4; return; }
+      stage.value = 3; track('ticket_popup', { src: 'ticket' });
+      await nextTick();
+      if (!player) {
+        player = createPlayer(playerEl.value, {
+          film: loc.value.film, locked: true,
+          onTime: () => { if (player) remaining.value = player.remaining; },
+          onPlay: async (id) => { track('play', { src: 'ticket', film: id }); if (!token) token = (await api('/api/views/start', { method: 'POST', body: { film: id, src: 'ticket', sid } })).token; },
+          onComplete: async (id) => {
+            track('complete', { src: 'ticket', film: id });
+            try { cert.value = await api('/api/views/complete', { method: 'POST', body: { token } }); }
+            catch (e) { certErr.value = e.data?.error || '憑證核發失敗，請重新播放'; }
+          },
+        });
+        await player.ready;
+      } else { await player.load(loc.value.film); }
+      remaining.value = 30;
+      player.play(); // 按下「前往繳費」後直接開始播放
     }
-    return { locations, loc, stage, popup, result, busy, no, pick, pay };
+    async function pay() {
+      if (!cert.value) return;
+      const v = await api(`/api/views/${cert.value.code}`).catch(() => ({ valid: false }));
+      if (!v.valid) { certErr.value = '憑證驗證失敗'; cert.value = null; return; }
+      stage.value = 4;
+    }
+    // 從掃碼頁看完回來：?cert=V-XXXXXX
+    onMounted(async () => {
+      const code = new URLSearchParams(location.search).get('cert');
+      if (!code) return;
+      const v = await api(`/api/views/${encodeURIComponent(code)}`).catch(() => null);
+      if (v?.valid) { cert.value = v; result.value = { inside: true, reason: '已在掃碼頁完整觀看，憑證驗證通過，可以繳費。' }; stage.value = 3; }
+    });
+    return { locations, loc, stage, result, busy, no, cert, certErr, remaining, playerEl, pick, start, pay, reset };
   },
 }).mount('#app');
 </script>
