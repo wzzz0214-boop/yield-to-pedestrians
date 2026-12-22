@@ -79,7 +79,7 @@ export function render(_ctx, _cache) {
         onClick: _cache[0] || (_cache[0] = $event => (_ctx.collapsed = !_ctx.collapsed))
       }, _toDisplayString(_ctx.collapsed ? '展開 ▲' : '收合 ▼'), 1 /* TEXT */),
       _cache[19] || (_cache[19] = _createElementVNode("div", { class: "cpanel__head" }, [
-        _createElementVNode("span", { class: "label label--red" }, "§03 — Park Check"),
+        _createElementVNode("span", { class: "label label--red" }, "§02 — Park Check"),
         _createElementVNode("h1", { class: "cpanel__title" }, [
           _createTextVNode("停車前"),
           _createElementVNode("br"),
