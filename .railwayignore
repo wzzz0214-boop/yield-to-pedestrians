@@ -1,0 +1,6 @@
+node_modules
+data/db
+design
+security/zap-report-before.*
+*.zip
+.git

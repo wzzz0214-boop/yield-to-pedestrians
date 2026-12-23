@@ -85,6 +85,20 @@ NeDB collections：`hotspots`、`parkingLots`、`feedback`、`events`、`zones`�
 
 > ⚠ 企劃書「捌、風險管理」指出：將觀看影片設為繳費條件，可能涉及《行政程序法》第 94 條不當聯結禁止原則。網站已改為強制觀看，**企劃書相關段落（捌、附錄二 PESTEL、附錄三 SWOT、伍、四 畫面一）需同步修改**，正式導入前需主管機關法制評估。
 
+## 部署到 Railway（不經過 GitHub）
+
+```bash
+npm i -g @railway/cli      # 安裝 Railway CLI
+railway login              # 用瀏覽器登入（沒有帳號會引導註冊）
+railway init               # 建立新專案
+railway up                 # 上傳目前資料夾並部署（讀取 railway.json）
+railway domain             # 產生公開網址
+railway variables --set NODE_ENV=production
+```
+
+- 資料庫是 NeDB 檔案；要讓問卷與統計在重新部署後保留，在 Railway 為服務加一個 Volume（例如掛在 `/data`），並設定變數 `DATA_DIR=/data`。
+- Railway 新帳號有 30 天、5 美元額度的試用，之後需依官網方案付費。
+
 ## 資料聲明
 
 - 熱點（3 個）與停車場（A–E）取自企劃書圖 1，**座標為近似值**，請於現勘時校正 `data/seed/*.json`。
