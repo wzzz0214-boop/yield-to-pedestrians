@@ -1,6 +1,6 @@
 import { render } from './tpl/parking.js';
 import { createApp, ref, computed, watch, onMounted, nextTick } from 'vue';
-import { gsap, ScrollTrigger, api, countUp, intro, reduced } from './core.js';
+import { gsap, ScrollTrigger, api, countUp, intro, reduced, sfx } from './core.js';
 
 const L = window.L;
 const SCHOOL = [24.1495, 120.684]; // 一中街 × 育才街口
@@ -71,7 +71,7 @@ createApp({
           icon: L.divIcon({ className: '', iconSize: [28, 28], iconAnchor: [14, 14], html: `<div class="ppin" data-pid="${p._id}">${p.code}</div>` }),
           title: p.name,
         }).bindPopup(`<div class="popup"><span class="mono" style="color:#5FD08E">${esc(p.code)} · ${esc(p.type)}</span><h4>${esc(p.name)}</h4><p>${esc(p.rate)}</p><p class="mono" style="margin-top:6px">步行約 ${p.walkMin} 分</p></div>`, { closeButton: false })
-          .on('click', () => { active.value = p._id; })
+          .on('click', () => { active.value = p._id; sfx('pin'); })
           .addTo(map);
         markers.set(p._id, m);
       });

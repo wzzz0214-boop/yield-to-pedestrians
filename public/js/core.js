@@ -2,6 +2,8 @@
 // core.js — 每一頁共用：導覽列、選單、游標、平滑捲動、轉場、Reveal 動畫
 // =========================================================================
 import Lenis from '/vendor/lenis/lenis.mjs';
+import { initSfx, sfx, setEnabled, isEnabled, onChange } from './audio/sfx.js';
+export { sfx };
 
 const { gsap, ScrollTrigger } = window;
 gsap.registerPlugin(ScrollTrigger);
@@ -56,9 +58,14 @@ function renderChrome() {
         <span>24.1494°N 120.6853°E</span>
         <span data-clock>--:--:--</span>
       </div>
-      <button class="menu-btn" aria-expanded="false" aria-controls="menu" data-cursor="hover">
-        <span class="menu-btn__txt">${cur.n} / MENU</span><span class="menu-btn__icon"><i></i><i></i></span>
-      </button>
+      <div class="header-actions">
+        <button class="sound-btn" aria-pressed="false" aria-label="背景音樂與互動音效" data-cursor="hover">
+          <span class="sound-btn__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sound-btn__txt">SOUND <b>OFF</b></span>
+        </button>
+        <button class="menu-btn" aria-expanded="false" aria-controls="menu" data-cursor="hover">
+          <span class="menu-btn__txt">${cur.n} / MENU</span><span class="menu-btn__icon"><i></i><i></i></span>
+        </button>
+      </div>
     </header>
     <nav class="menu" id="menu" aria-label="主選單">
       <ul class="menu__list">
@@ -128,7 +135,7 @@ function menu() {
     open = v;
     document.body.classList.toggle('menu-open', open);
     btn.setAttribute('aria-expanded', open);
-    if (open) { tl.timeScale(1).play(); lenis?.stop(); } else { tl.timeScale(1.6).reverse(); lenis?.start(); }
+    if (open) { tl.timeScale(1).play(); lenis?.stop(); sfx('menuOpen'); } else { tl.timeScale(1.6).reverse(); lenis?.start(); sfx('menuClose'); }
   };
   btn.addEventListener('click', () => toggle());
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) toggle(false); });
@@ -186,6 +193,7 @@ function transitions() {
     e.preventDefault();
     if (reduced) { location.href = url.href; return; }
     sessionStorage.setItem('ytp-tr', '1');
+    sfx('transition');
     gsap.to(bars, {
       scaleY: 1, transformOrigin: 'top', duration: .7, ease: 'expo.inOut', stagger: { each: .05, from: 'edges' },
       onComplete: () => { location.href = url.href; },
@@ -323,11 +331,26 @@ function registerSW() {
   }
 }
 
+/* ---------- 聲音開關 ---------- */
+function soundToggle() {
+  initSfx();
+  const btn = document.querySelector('.sound-btn');
+  const ui = (on) => {
+    btn.setAttribute('aria-pressed', String(on));
+    btn.querySelector('b').textContent = on ? 'ON' : 'OFF';
+    document.body.classList.toggle('sound-on', on);
+  };
+  ui(isEnabled());
+  onChange(ui);
+  btn.addEventListener('click', () => setEnabled(!isEnabled()));
+}
+
 function boot() {
   registerSW();
   renderChrome();
   clock();
   menu();
+  soundToggle();
   cursor();
   smooth();
   transitions();

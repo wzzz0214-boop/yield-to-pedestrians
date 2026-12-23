@@ -1,6 +1,6 @@
 import { render } from './tpl/scan.js';
 import { createApp, ref, computed, nextTick, onMounted, watch } from 'vue';
-import { api } from './core.js';
+import { api, sfx } from './core.js';
 import { track as send, sid } from './track.js';
 import { createPlayer } from './vplayer.js';
 import { FILMS } from './films.js';
@@ -68,7 +68,7 @@ createApp({
             try { cert.value = await claimCert(api, token); sessionStorage.setItem('ytp-cert', cert.value.code); }
             catch (e) { certErr.value = e.data?.error || '憑證核發失敗，請重新播放'; }
           }
-          if (!completed.value) { completed.value = true; showBadge.value = true; localStorage.setItem('ytp-badge', new Date().toISOString()); }
+          if (!completed.value) { completed.value = true; showBadge.value = true; sfx('cert'); localStorage.setItem('ytp-badge', new Date().toISOString()); }
         },
       });
       await p.ready;

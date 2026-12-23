@@ -1,6 +1,6 @@
 import { render } from './tpl/map.js';
 import { createApp, ref, computed, watch, onMounted, nextTick } from 'vue';
-import { gsap, ScrollTrigger, api, countUp, intro, reduced } from './core.js';
+import { gsap, ScrollTrigger, api, countUp, intro, reduced, sfx } from './core.js';
 import { FILMS } from './films.js';
 
 const L = window.L;
@@ -60,7 +60,7 @@ createApp({
     function select(h, fromList) {
       active.value = active.value === h._id && fromList ? null : h._id;
       draw();
-      if (active.value) {
+      if (active.value) { sfx('pin');
         map.flyTo([h.lat, h.lng], 17, { duration: 1 });
         markers.get(h._id)?.openPopup();
         if (!fromList) nextTick(() => list.value?.querySelector(`[data-id="${h._id}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
@@ -70,7 +70,7 @@ createApp({
       if (reported.value.includes(h._id)) return;
       try {
         const u = await api(`/api/hotspots/${h._id}/report`, { method: 'POST' });
-        h.reports = u.reports; reported.value.push(h._id);
+        h.reports = u.reports; reported.value.push(h._id); sfx('report');
         localStorage.setItem('ytp-reported', JSON.stringify(reported.value));
         markers.get(h._id)?.setPopupContent(popupHtml(h));
         heroStats();

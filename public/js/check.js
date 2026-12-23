@@ -4,7 +4,7 @@
 // =========================================================================
 import { render } from './tpl/check.js';
 import { createApp, ref, reactive, computed, onMounted, nextTick } from 'vue';
-import { api } from './core.js';
+import { api, sfx } from './core.js';
 import { track } from './track.js';
 import { createPlayer } from './vplayer.js';
 
@@ -80,7 +80,7 @@ createApp({
         icon: L.divIcon({ className: '', iconSize: [44, 44], iconAnchor: [22, 22], html: '<div class="carpin"><span>🚗</span></div>' }),
       }).addTo(map);
       car.on('dragstart', () => { cancelDwell(); warn.value = null; car.getElement()?.classList.remove('is-bad', 'is-ok'); setStatus('moving', '行駛中…', '放開滑鼠＝停車'); });
-      car.on('dragend', () => startDwell(DEMO_DWELL));
+      car.on('dragend', () => { sfx('park'); startDwell(DEMO_DWELL); });
     }
     function drawZones() {
       zoneLayers.forEach((l) => l.remove()); zoneLayers = new Map();
@@ -115,7 +115,7 @@ createApp({
       const hits = zones.value.filter((z) => inZone(p, z)).sort((a, b) => b.tickets30d - a.tickets30d);
       const el = car.getElement();
       if (!hits.length) {
-        el?.classList.add('is-ok'); el?.classList.remove('is-bad');
+        el?.classList.add('is-ok'); el?.classList.remove('is-bad'); sfx('ok');
         setStatus('ok', '這裡不在已知的禁停區', '仍請以現場標線、標誌為準');
         return;
       }
@@ -123,7 +123,7 @@ createApp({
       const zone = hits[0];
       const { rows } = await api(`/api/parking?lat=${p[0]}&lng=${p[1]}`);
       warn.value = { zone, lot: rows[0], at: p };
-      warnStep.value = 1;
+      warnStep.value = 1; sfx('warn');
       setStatus('bad', `你停在：${zone.name}`, zone.rule);
       track('check_warn', { src: 'web', film: zone.film });
       zoneLayers.get(zone.code)?.setStyle({ weight: 3, color: '#FFFFFF' });
@@ -147,7 +147,7 @@ createApp({
       const w = warn.value; if (!w || !w.lot) return;
       track('check_redirect', { src: 'web', film: w.zone.film });
       route.value = { lot: w.lot };
-      routeLine?.remove();
+      routeLine?.remove(); sfx('route');
       routeLine = L.polyline([w.at, [w.lot.lat, w.lot.lng]], { color: '#34A466', weight: 4, dashArray: '2 10', lineCap: 'round' }).addTo(map);
       map.fitBounds(routeLine.getBounds(), { padding: [80, 80], maxZoom: 18 });
       warn.value = null;
@@ -156,7 +156,7 @@ createApp({
     function clearRoute() { route.value = null; routeLine?.remove(); routeLine = null; }
     function insist() {
       const w = warn.value; if (!w) return;
-      track('check_insist', { src: 'web', film: w.zone.film });
+      track('check_insist', { src: 'web', film: w.zone.film }); sfx('error');
       warn.value = null;
       setStatus('bad', '你選擇停在禁停區', '若被開單，繳費前須完整觀看 30 秒短片');
     }

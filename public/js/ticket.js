@@ -1,6 +1,6 @@
 // 罰單繳費前強制觀看示意
 import { createApp, ref, nextTick, onMounted } from 'vue';
-import { api } from './core.js';
+import { api, sfx } from './core.js';
 import { track, sid } from './track.js';
 import { createPlayer } from './vplayer.js';
 import { render } from './tpl/ticket-demo.js';
@@ -37,7 +37,7 @@ createApp({
       const g = await api(`/api/geofence?district=${encodeURIComponent(loc.value.district)}&road=${encodeURIComponent(loc.value.road)}`);
       stage.value = 2; result.value = g; busy.value = false;
       await new Promise((r) => setTimeout(r, 500));
-      if (!g.inside) { stage.value = 4; return; }
+      if (!g.inside) { stage.value = 4; sfx('pay'); return; }
       stage.value = 3; track('ticket_popup', { src: 'ticket' });
       await nextTick();
       if (!player) {
@@ -47,7 +47,7 @@ createApp({
           onPlay: async (id) => { track('play', { src: 'ticket', film: id }); if (!token) token = (await api('/api/views/start', { method: 'POST', body: { film: id, src: 'ticket', sid } })).token; },
           onComplete: async (id) => {
             track('complete', { src: 'ticket', film: id });
-            try { cert.value = await claimCert(api, token); }
+            try { cert.value = await claimCert(api, token); sfx('cert'); }
             catch (e) { certErr.value = e.data?.error || '憑證核發失敗，請重新播放'; }
           },
         });
@@ -60,7 +60,7 @@ createApp({
       if (!cert.value) return;
       const v = await api(`/api/views/${cert.value.code}`).catch(() => ({ valid: false }));
       if (!v.valid) { certErr.value = '憑證驗證失敗'; cert.value = null; return; }
-      stage.value = 4;
+      stage.value = 4; sfx('pay');
     }
     // 從掃碼頁看完回來：?cert=V-XXXXXX
     onMounted(async () => {

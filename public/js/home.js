@@ -1,4 +1,4 @@
-import { gsap, ScrollTrigger, intro, api, countUp, setCursor, isTouch, reduced, splitChars } from './core.js';
+import { gsap, ScrollTrigger, intro, api, countUp, setCursor, isTouch, reduced, splitChars, sfx } from './core.js';
 import { createScene } from './scene.js';
 
 gsap.registerPlugin(window.MotionPathPlugin);
@@ -19,15 +19,16 @@ try {
     gsap,
     isTouch,
     labels: $('.hero__labels'),
-    onHover: (u) => setCursor(u ? 'TOW' : 'DRAG'),
+    onHover: (u) => { setCursor(u ? 'TOW' : 'DRAG'); if (u) sfx('grab'); },
     onTow: (n, total) => {
+      sfx('tow');
       $('[data-tow-count]').textContent = n;
       $('[data-tow-bar]').style.width = `${(n / total) * 100}%`;
       if (msgs[n]) $('[data-tow-msg]').innerHTML = msgs[n];
       gsap.fromTo('[data-tow-count]', { scale: 1.8 }, { scale: 1, duration: .6, ease: 'back.out(3)' });
     },
     onCleared: () => {
-      hud.classList.add('is-clear');
+      hud.classList.add('is-clear'); sfx('cleared');
       $('[data-tow-msg]').innerHTML = '<span class="t-green">路口淨空 ✓</span> 這才是一中街該有的樣子。';
       $('[data-tow-reset]').hidden = false;
     },

@@ -1,6 +1,6 @@
 import { render } from './tpl/feedback.js';
 import { createApp, ref, reactive, computed, onMounted, nextTick } from 'vue';
-import { gsap, ScrollTrigger, api, reduced } from './core.js';
+import { gsap, ScrollTrigger, api, reduced, sfx } from './core.js';
 import { track } from './track.js';
 
 const ROLES = ['被拖吊領車', '準備停車的駕駛', '行人', '店家', '其他'];
@@ -54,7 +54,7 @@ createApp({
       try {
         const doc = await api('/api/feedback', { method: 'POST', body: { ...form, src } });
         done.value = doc; newId.value = doc._id;
-        track('survey', { src });
+        track('survey', { src }); sfx('receipt');
         await load(); await nextTick();
         if (!reduced) gsap.from('.ticket', { y: 40, opacity: 0, rotate: -2, duration: 1, ease: 'expo.out' });
         document.querySelector('.fb__form').scrollIntoView({ behavior: 'smooth', block: 'start' });

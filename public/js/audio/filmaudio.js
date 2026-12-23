@@ -18,6 +18,7 @@ export function createFilmAudio() {
     clearTimeout(timer);
     if (!ctx) return;
     stopAll(bag, ctx.currentTime + 0.02); anchor = null;
+    window.dispatchEvent(new CustomEvent('ytp:film-audio', { detail: false })); // 背景音樂恢復
   }
   // 拖曳／連續快轉時先靜音，停下來 0.15 秒後再從新位置排程
   function seek(film, getT) {
@@ -31,6 +32,7 @@ export function createFilmAudio() {
     const at = ctx.currentTime + 0.04;
     bag = schedule(ctx, bus.input, film, t, at);
     anchor = { film, filmT: t, ctxT: at };
+    window.dispatchEvent(new CustomEvent('ytp:film-audio', { detail: true })); // 背景音樂壓低
   }
   // 播放中每次更新呼叫：畫面與聲音差太多就重新對齊（例如分頁卡頓）
   function check(film, t) {
