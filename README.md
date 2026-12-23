@@ -99,6 +99,13 @@ railway variables --set NODE_ENV=production
 - 資料庫是 NeDB 檔案；要讓問卷與統計在重新部署後保留，在 Railway 為服務加一個 Volume（例如掛在 `/data`），並設定變數 `DATA_DIR=/data`。
 - Railway 新帳號有 30 天、5 美元額度的試用，之後需依官網方案付費。
 
+## claude.ai artifact 預覽版
+
+`npm run artifact` 產生 `dist-artifact/`：靜態檔案版本，可上傳成 claude.ai artifact。
+- 沒有後端：API 由 `artifact/mockapi.js` 在瀏覽器模擬；問卷、事件、熱點回報、現勘紀錄存在 artifact 共享資料庫（需「可互動」權限，否則只存在自己的瀏覽器）
+- 函式庫改由 jsDelivr 載入（版本固定）；地圖不載入街道底圖；定位、PWA 安裝、列印在 artifact 裡不可用
+- 強制觀看的計時在瀏覽器進行（正式版由伺服器計時與驗證）
+
 ## 資料聲明
 
 - 熱點（3 個）與停車場（A–E）取自企劃書圖 1，**座標為近似值**，請於現勘時校正 `data/seed/*.json`。

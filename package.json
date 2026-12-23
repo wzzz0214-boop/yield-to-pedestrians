@@ -9,7 +9,8 @@
     "reset-db": "rm -rf data/db",
     "tdx:check": "node scripts/tdx-check.js",
     "build": "node scripts/build-templates.js",
-    "zap": "bash scripts/zap-scan.sh"
+    "zap": "bash scripts/zap-scan.sh",
+    "artifact": "node scripts/build-templates.js && node scripts/build-artifact.js"
   },
   "license": "MIT",
   "dependencies": {
