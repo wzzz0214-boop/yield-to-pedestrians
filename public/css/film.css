@@ -87,7 +87,7 @@
 .vplayer__big span { width: 84px; height: 84px; border-radius: 50%; background: var(--red); display: grid; place-items: center; animation: pulse 2s infinite; }
 .vplayer__big svg { width: 26px; margin-left: 5px; color: #fff; }
 .vplayer__big.is-hidden { opacity: 0; pointer-events: none; }
-.vplayer__bar { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 12px 14px; border-top: 1px solid var(--line); }
+.vplayer__bar { display: grid; grid-template-columns: auto 1fr auto auto; gap: 12px; align-items: center; padding: 12px 14px; border-top: 1px solid var(--line); }
 .vplayer__btn { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 1px var(--line-2); }
 .vplayer__btn:hover { background: var(--white); color: var(--asphalt); }
 .vplayer__btn svg { width: 12px; height: 12px; }
@@ -130,3 +130,6 @@
 }
 .vplayer__lock { padding: 8px 14px 12px; font-size: 10px; color: var(--yellow); text-transform: none; letter-spacing: .06em; }
 .vplayer.is-locked .vplayer__tl { cursor: default; }
+
+.vplayer__snd svg { width: 15px; height: 13px; }
+.vplayer__snd[aria-pressed="false"] { color: var(--muted); }

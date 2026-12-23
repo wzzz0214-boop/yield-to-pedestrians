@@ -1,8 +1,11 @@
 // 直式播放器：包住 films.js 的動態分鏡；若有實拍 mp4 則改播影片
 import { mountFilm, realVideo, DURATION, FILMS } from './films.js';
+import { createFilmAudio } from './audio/filmaudio.js';
 
 const ICON_PLAY = '<svg viewBox="0 0 14 14"><path d="M2 0l11 7-11 7z" fill="currentColor"/></svg>';
 const ICON_PAUSE = '<svg viewBox="0 0 14 14"><rect x="1" width="4" height="14" fill="currentColor"/><rect x="9" width="4" height="14" fill="currentColor"/></svg>';
+const ICON_SND = '<svg viewBox="0 0 16 14"><path d="M0 4h3l4-4v14l-4-4H0z" fill="currentColor"/><path d="M10 3.5a5 5 0 010 7M12.5 1a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>';
+const ICON_MUTE = '<svg viewBox="0 0 16 14"><path d="M0 4h3l4-4v14l-4-4H0z" fill="currentColor"/><path d="M10 4.5l5 5M15 4.5l-5 5" stroke="currentColor" stroke-width="1.4"/></svg>';
 const fmt = (t) => `00:${String(Math.min(30, Math.floor(t))).padStart(2, '0')}`;
 
 export function createPlayer(root, { film = 1, onPlay, onComplete, onTime, locked = false } = {}) {
@@ -18,6 +21,7 @@ export function createPlayer(root, { film = 1, onPlay, onComplete, onTime, locke
         <i class="tr"></i><i class="fi"></i><i class="hd"></i>
       </div>
       <span class="vplayer__tc mono"><b>00:00</b> / 00:30</span>
+      <button class="vplayer__btn vplayer__snd" data-snd></button>
     </div>
     ${locked ? '<div class="vplayer__lock mono">🔒 強制觀看・不可略過、不可快轉</div>' : ''}`;
   if (locked) root.classList.add('is-locked');
@@ -27,6 +31,11 @@ export function createPlayer(root, { film = 1, onPlay, onComplete, onTime, locke
   const bar = root.querySelector('.vplayer__tl');
   const fill = bar.querySelector('.fi'); const head = bar.querySelector('.hd');
   const tc = root.querySelector('.vplayer__tc b');
+  const snd = root.querySelector('[data-snd]');
+  const sound = createFilmAudio();
+  const sndIcon = () => { snd.innerHTML = sound.muted ? ICON_MUTE : ICON_SND; snd.setAttribute('aria-label', sound.muted ? '開啟音效' : '靜音'); snd.setAttribute('aria-pressed', String(!sound.muted)); };
+  sndIcon();
+  snd.addEventListener('click', (e) => { e.stopPropagation(); sound.setMuted(!sound.muted); sndIcon(); if (!sound.muted && playing() && !video) sound.start(current, time()); });
 
   let api = null; let video = null; let started = false; let done = false; let current = film; let maxT = 0;
 
@@ -40,7 +49,8 @@ export function createPlayer(root, { film = 1, onPlay, onComplete, onTime, locke
     tc.textContent = fmt(t);
     bar.setAttribute('aria-valuenow', Math.floor(t));
     onTime?.(t, current);
-    if (p >= 0.999 && !done) { done = true; setIcon(false); onComplete?.(current); }
+    if (!video && playing()) sound.check(current, t);
+    if (p >= 0.999 && !done) { done = true; setIcon(false); setTimeout(() => sound.stop(), 2500); onComplete?.(current); }
   }
   function setIcon(on) {
     btn.innerHTML = on ? ICON_PAUSE : ICON_PLAY;
@@ -50,6 +60,7 @@ export function createPlayer(root, { film = 1, onPlay, onComplete, onTime, locke
 
   async function load(id) {
     current = id; started = false; done = false; maxT = 0;
+    sound.stop();
     if (video) { video.pause(); video = null; }
     api?.tl.kill();
     api = mountFilm(stage, id, { onUpdate: (t) => ui(t) });
@@ -72,14 +83,14 @@ export function createPlayer(root, { film = 1, onPlay, onComplete, onTime, locke
   function play() {
     if (done || time() >= dur() - 0.05) { done = false; seek(0); }
     if (!started) { started = true; onPlay?.(current); }
-    video ? video.play() : api.tl.play();
+    if (video) video.play(); else { api.tl.play(); sound.start(current, time()); }
     setIcon(true);
   }
-  function pause() { video ? video.pause() : api.tl.pause(); setIcon(false); }
+  function pause() { if (video) video.pause(); else api.tl.pause(); sound.stop(); setIcon(false); }
   function seek(t) {
     t = Math.max(0, Math.min(dur() - 0.01, t));
     if (locked) t = Math.min(t, maxT);
-    if (video) video.currentTime = t; else { api.tl.time(t); api.sync(); }
+    if (video) video.currentTime = t; else { api.tl.time(t); api.sync(); if (playing()) sound.seek(current, time); }
     if (t < dur() - 0.05) done = false;
     ui(t);
   }
@@ -101,7 +112,8 @@ export function createPlayer(root, { film = 1, onPlay, onComplete, onTime, locke
   // 分鏡刻度
   const marks = () => { bar.querySelectorAll('.mk').forEach((m) => m.remove()); FILMS.find((f) => f.id === current).shots.slice(1).forEach((s) => { const m = document.createElement('i'); m.className = 'mk'; m.style.left = `${(s.t / DURATION) * 100}%`; bar.appendChild(m); }); };
 
-  if (locked) document.addEventListener('visibilitychange', () => { if (document.hidden && playing()) pause(); });
+  // 切到別的分頁就暫停（動畫會停，聲音也要停）；強制觀看模式本來就要求這樣
+  document.addEventListener('visibilitychange', () => { if (document.hidden && playing()) pause(); });
   const ready = load(film).then(marks);
   return {
     ready, play, pause, seek, toggle,
