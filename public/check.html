@@ -89,8 +89,8 @@
         <div v-else>
           <div class="warn__top"><span class="warn__icon" aria-hidden="true">!</span><span class="mono">提醒你</span></div>
           <h2>若在這裡被開單…</h2>
-          <p class="warn__text">線上繳費前，必須<b>完整觀看 30 秒情境同理短影音</b>（不可略過、不可快轉），看完才能繳費；被拖吊則需在保管場看完才能領車。</p>
-          <p class="warn__text t-muted">多走 {{ warn.lot ? warn.lot.walkMin : 3 }} 分鐘到 {{ warn.lot ? warn.lot.name : '合法停車場' }}，就不必經歷這些。</p>
+          <p class="warn__text">違規停車可能被<b>開單或拖吊</b>；被拖吊就要到保管場繳費領車，光等候就要 10–15 分鐘。</p>
+          <p class="warn__text t-muted">多走 {{ warn.lot ? warn.lot.walkMin : 2 }} 分鐘到 {{ warn.lot ? warn.lot.name : '合法停車場' }}，就不必經歷這些。</p>
           <div class="warn__actions">
             <button class="btn btn--green btn--block" @click="redirect">好，我改停合法停車場 <span class="arr">→</span></button>
             <a class="btn btn--ghost btn--block" href="/ticket-demo">看罰單繳費流程示意</a>

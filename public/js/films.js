@@ -42,14 +42,14 @@ export const FILMS = [
     shots: [
       { t: 0, end: 8.5, cam: '縮時攝影', name: '違停情境建立', desc: '尖峰時段三輛汽車在飲料店前打雙黃燈並排臨停，「以為只停三分鐘」。' },
       { t: 8.5, end: 20.5, cam: '廣角鏡頭', name: '行人第一視角衝擊', desc: '原本雙向車道瞬間縮減為單線，後方車流回堵至路口，行人穿梭於違停車縫中險象環生。' },
-      { t: 20.5, end: 30, cam: '地圖導航動畫', name: '換位思考與合法停車指引', desc: '動態標示周邊 3 處步行 3 分鐘內合法停放區。' },
+      { t: 20.5, end: 30, cam: '地圖導航動畫', name: '換位思考與合法停車指引', desc: '動態標示周邊步行 2–8 分鐘內的合法停車場。' },
     ],
     subs: [
       [0.6, 4.4, '太平路，尖峰時段的飲料店門口。'],
       [4.4, 8.3, '打雙黃燈並排，「以為只停三分鐘」。'],
       [9, 14, '雙向車道瞬間縮成單線，車流回堵到路口。'],
       [14, 20.3, '行人只能在車縫之間穿梭。'],
-      [21, 30, '不差這三分鐘，\n停進合法車格更從容。'],
+      [21, 30, '多走幾步路，\n停進合法車格更從容。'],
     ],
   },
 ];
@@ -202,7 +202,7 @@ function film3(el, tl) {
   </div>
   <div class="vp mapv" data-p="3">
     <div class="mgrid"></div>
-    <div class="walkring" data-e="wr"><span class="mono">步行 3 分鐘</span></div>
+    <div class="walkring" data-e="wr"><span class="mono">步行 2–8 分鐘</span></div>
     <div class="me"></div>
     ${[[24, 30], [70, 36], [58, 70]].map(([x, y], i) => `<div class="pmark" data-e="p${i}" style="left:${x}%;top:${y}%">P</div><svg class="nav" data-e="n${i}" viewBox="0 0 100 177.8" preserveAspectRatio="none"><path d="M50 88.9 L${x + 3} ${y * 1.778 + 3}" stroke="#34A466" stroke-width=".8" stroke-dasharray="2 2" fill="none"/></svg>`).join('')}
   </div>` + frame(3));

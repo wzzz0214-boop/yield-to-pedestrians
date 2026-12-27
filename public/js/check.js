@@ -158,7 +158,7 @@ createApp({
       const w = warn.value; if (!w) return;
       track('check_insist', { src: 'web', film: w.zone.film }); sfx('error');
       warn.value = null;
-      setStatus('bad', '你選擇停在禁停區', '若被開單，繳費前須完整觀看 30 秒短片');
+      setStatus('bad', '你選擇停在禁停區', '請盡量縮短停留時間，留意行人與轉角視線');
     }
     async function openFilm() {
       const w = warn.value; if (!w) return;

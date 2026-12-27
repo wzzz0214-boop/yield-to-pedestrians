@@ -4,7 +4,6 @@
 // - 熱點、停車場、禁停區：讀 data/seed/*.json
 // - 問卷、事件、回報、現勘紀錄：存到 artifact 共享資料庫（db capability），
 //   沒登入或沒有寫入權限時，退回只存在這個瀏覽器（localStorage）
-// - 強制觀看憑證：在瀏覽器計時（正式版由伺服器計時與驗證）
 // =========================================================================
 const CENTER = { lat: 24.1495, lng: 120.684 };
 const SOURCES = ['tow', 'hotspot', 'lot', 'ticket', 'web'];
@@ -12,7 +11,6 @@ const ROLES = ['被拖吊領車', '準備停車的駕駛', '行人', '店家', '
 const IMPACTS = ['sightline', 'forcedRoad', 'cityscape', 'none'];
 const EVENT_TYPES = ['scan', 'play', 'complete', 'skip', 'parking_view', 'nav_click', 'ticket_popup', 'survey', 'check_warn', 'check_redirect', 'check_film', 'check_insist'];
 const GEOFENCE = { district: '北區', roads: ['三民路', '三民路三段', '一中街', '育才街', '育才北路', '育才南路', '太平路'] };
-const FILM_SECONDS = 30;
 
 /* ---------- 小工具 ---------- */
 const toRad = (d) => (d * Math.PI) / 180;
@@ -141,28 +139,6 @@ const routes = [
     await addRow('events', { type: b.type, src: SOURCES.includes(b.src) ? b.src : 'web', film: int(b.film, 1, 3), sid: b.sid, at: new Date().toISOString() });
     return null;
   }],
-  // 強制觀看：瀏覽器計時（正式版由伺服器計時）
-  ['POST', /^\/api\/views\/start$/, async (m, b) => {
-    const token = rid(24); const views = local.get('views', {});
-    views[token] = { film: int(b.film, 1, 3), src: SOURCES.includes(b.src) ? b.src : 'web', at: Date.now() };
-    local.set('views', views);
-    return { token, seconds: FILM_SECONDS };
-  }],
-  ['POST', /^\/api\/views\/complete$/, async (m, b) => {
-    const views = local.get('views', {}); const v = views[String(b.token || '')];
-    if (!v) throw new ApiError(404, { error: '找不到這次觀看紀錄，請重新播放' });
-    if (v.code) return { code: v.code, film: v.film, completedAt: v.completedAt };
-    const elapsed = Date.now() - v.at; const min = (FILM_SECONDS - 0.5) * 1000;
-    if (elapsed < min) throw new ApiError(409, { error: '影片尚未看完', remaining: Math.ceil((min - elapsed) / 1000) });
-    v.code = `V-${code6()}`; v.completedAt = new Date().toISOString(); local.set('views', views);
-    return { code: v.code, film: v.film, completedAt: v.completedAt };
-  }],
-  ['GET', /^\/api\/views\/([^/]+)$/, async (m) => {
-    const code = decodeURIComponent(m[1]).toUpperCase();
-    const v = Object.values(local.get('views', {})).find((x) => x.code === code);
-    if (!v) throw new ApiError(404, { valid: false, error: '查無此觀看憑證' });
-    return { valid: true, code: v.code, film: v.film, src: v.src, completedAt: v.completedAt };
-  }],
   ['GET', /^\/api\/feedback$/, async (m, b, q) => {
     const limit = Math.min(50, Number(q.get('limit')) || 12);
     const all = (await allRows('feedback')).sort((a, c) => c.createdAt.localeCompare(a.createdAt));
@@ -203,7 +179,7 @@ const routes = [
       targets: { scans: 1200, completionRate: 65, conversion: 40, parkingUsers: 480, correctRate: 75, reduction: 20 },
       scans: scans.size, plays, completes, completionRate: plays ? Math.round((completes / plays) * 100) : 0,
       parkingUsers: pv.size, conversion: scans.size ? Math.round((pv.size / scans.size) * 100) : 0,
-      navClicks: n('nav_click'), skips: n('skip'), certificates: Object.values(local.get('views', {})).filter((v) => v.code).length,
+      navClicks: n('nav_click'), skips: n('skip'),
       check: { warn, redirect, film: n('check_film'), insist: n('check_insist'), redirectRate: warn ? Math.round((redirect / warn) * 100) : 0 },
       bySrc: Object.fromEntries(SOURCES.map((s) => [s, sids('scan', (e) => e.src === s).size])),
       byFilm: [1, 2, 3].map((f) => { const p = ev.filter((e) => e.type === 'play' && e.film === f).length; const c = ev.filter((e) => e.type === 'complete' && e.film === f).length; return { film: f, plays: p, completes: c, rate: p ? Math.round((c / p) * 100) : 0 }; }),
@@ -219,7 +195,7 @@ const routes = [
   ['GET', /^\/api\/geofence$/, async (m, b, q) => {
     const district = String(q.get('district') || ''); const road = String(q.get('road') || '');
     const inside = district === GEOFENCE.district && GEOFENCE.roads.some((r) => road.startsWith(r));
-    return { inside, rule: GEOFENCE, reason: inside ? '違規地點屬一中商圈指定路段：繳費前須完整觀看 30 秒情境同理短影音，取得觀看憑證後才能繳費。' : '不在一中商圈指定路段，免觀看，直接繳費。' };
+    return { inside, rule: GEOFENCE, reason: inside ? '違規地點屬一中商圈指定路段：繳費完成後跳出 30 秒情境同理短影音的宣導視窗，可以立即觀看，也可以略過。' : '不在一中商圈指定路段：繳費完成後不跳出宣導視窗。' };
   }],
   ['GET', /^\/api\/stats$/, async () => {
     const [{ hotspots, parkingLots }, fb, ev] = await Promise.all([loadSeed(), allRows('feedback'), allRows('events')]);

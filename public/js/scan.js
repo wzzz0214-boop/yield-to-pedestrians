@@ -1,7 +1,7 @@
 import { render } from './tpl/scan.js';
 import { createApp, ref, computed, nextTick, onMounted, watch } from 'vue';
 import { api, sfx } from './core.js';
-import { track as send, sid } from './track.js';
+import { track as send } from './track.js';
 import { createPlayer } from './vplayer.js';
 import { FILMS } from './films.js';
 
@@ -10,20 +10,12 @@ const qs = new URLSearchParams(location.search);
 const SRC = { tow: '拖吊保管場', hotspot: '熱點告示牌', lot: '停車場入口', ticket: '罰單繳費完成頁', web: '網站' };
 const src = SRC[qs.get('src')] ? qs.get('src') : 'web';
 const DEFAULT_FILM = { tow: 1, hotspot: 3, lot: 2, ticket: 1, web: 1 };
-// 需要繳費的入口：保管場領車、罰單繳費 → 強制完整觀看
-const MANDATORY = ['tow', 'ticket'].includes(src);
-const PAY_WORD = { tow: '繳費領車', ticket: '繳費' }[src] || '繳費';
+// 每個入口的引導文字（一律可略過：觀看與否都不影響繳費、領車）
+const INTRO = {
+  tow: { h: '等候領車的空檔，<br>花 30 秒看看行人視角', p: '保管場領車平均要等 10–15 分鐘，剛好看完一支短片。看不看都不影響繳費領車。' },
+  ticket: { h: '繳費已完成。<br>花 30 秒看看行人視角？', p: '你的違規地點在一中商圈。這支短片讓你從行人的眼睛看一次那個路口，看不看都可以。' },
+}[src] || { h: '花 30 秒看看行人視角，<br>一起守護一中街步行安全', p: '以「情境同理短影音」換位思考，看完再幫你找最近的合法車位。' };
 const TILES = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
-
-// 觀看憑證：遇到暫時性錯誤（429 太頻繁、409 時間差）自動重試
-async function claimCert(api, token, tries = 4) {
-  for (let i = 0; i < tries; i++) {
-    try { return await api('/api/views/complete', { method: 'POST', body: { token } }); } catch (e) {
-      if (![409, 429].includes(e.status) || i === tries - 1) throw e;
-      await new Promise((r) => setTimeout(r, (e.data?.remaining ? e.data.remaining * 1000 : 0) + 2500));
-    }
-  }
-}
 
 createApp({
   render,
@@ -39,8 +31,6 @@ createApp({
     const countdown60 = ref(60);
     const ring = computed(() => 276.5 * (1 - countdown.value / 30));
     const player = ref(null);
-    const cert = ref(null); const certErr = ref(''); const remaining = ref(30);
-    let token = null;
     const films = FILMS.map((f) => ({ id: f.id, short: f.title.slice(0, 6) }));
     const track = (type, extra = {}) => send(type, { src, film: film.value, ...extra });
     let p = null; let map = null; let markers = []; let me = null; let origin = null;
@@ -56,18 +46,9 @@ createApp({
       await nextTick();
       p = createPlayer(player.value, {
         film: film.value,
-        locked: MANDATORY,
-        onTime: () => { if (p) remaining.value = p.remaining; },
-        onPlay: async (id) => {
-          track('play', { film: id });
-          if (MANDATORY && !token) { const r = await api('/api/views/start', { method: 'POST', body: { film: id, src, sid } }); token = r.token; }
-        },
-        onComplete: async (id) => {
+        onPlay: (id) => track('play', { film: id }),
+        onComplete: (id) => {
           track('complete', { film: id });
-          if (MANDATORY && token && !cert.value) {
-            try { cert.value = await claimCert(api, token); sessionStorage.setItem('ytp-cert', cert.value.code); }
-            catch (e) { certErr.value = e.data?.error || '憑證核發失敗，請重新播放'; }
-          }
           if (!completed.value) { completed.value = true; showBadge.value = true; sfx('cert'); localStorage.setItem('ytp-badge', new Date().toISOString()); }
         },
       });
@@ -75,7 +56,7 @@ createApp({
       p.play();
     }
     async function switchFilm(id) { film.value = id; await p.load(id); p.play(); }
-    function skip() { if (MANDATORY) return; skipped.value = true; track('skip'); toParking(); }
+    function skip() { skipped.value = true; track('skip'); toParking(); }
 
     async function toParking() {
       p?.pause();
@@ -104,6 +85,6 @@ createApp({
     const nav = (l) => `https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lng}&travelmode=walking`;
 
     watch(step, () => window.scrollTo({ top: 0 }));
-    return { mandatory: MANDATORY, payWord: PAY_WORD, cert, certErr, remaining, step, film, films, completed, showBadge, skipped, lots, source, countdown, countdown60, ring, player, srcLabel: `來源：${SRC[src]}`, src, watch: watch_, skip, switchFilm, toParking, nav, track };
+    return { intro: INTRO, step, film, films, completed, showBadge, skipped, lots, source, countdown, countdown60, ring, player, srcLabel: `來源：${SRC[src]}`, src, watch: watch_, skip, switchFilm, toParking, nav, track };
   },
 }).mount('#app');

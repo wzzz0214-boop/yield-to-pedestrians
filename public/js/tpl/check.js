@@ -241,11 +241,11 @@ export function render(_ctx, _cache) {
                   ], -1 /* CACHED */)),
                   _cache[30] || (_cache[30] = _createElementVNode("h2", null, "若在這裡被開單…", -1 /* CACHED */)),
                   _cache[31] || (_cache[31] = _createElementVNode("p", { class: "warn__text" }, [
-                    _createTextVNode("線上繳費前，必須"),
-                    _createElementVNode("b", null, "完整觀看 30 秒情境同理短影音"),
-                    _createTextVNode("（不可略過、不可快轉），看完才能繳費；被拖吊則需在保管場看完才能領車。")
+                    _createTextVNode("違規停車可能被"),
+                    _createElementVNode("b", null, "開單或拖吊"),
+                    _createTextVNode("；被拖吊就要到保管場繳費領車，光等候就要 10–15 分鐘。")
                   ], -1 /* CACHED */)),
-                  _createElementVNode("p", _hoisted_24, "多走 " + _toDisplayString(_ctx.warn.lot ? _ctx.warn.lot.walkMin : 3) + " 分鐘到 " + _toDisplayString(_ctx.warn.lot ? _ctx.warn.lot.name : '合法停車場') + "，就不必經歷這些。", 1 /* TEXT */),
+                  _createElementVNode("p", _hoisted_24, "多走 " + _toDisplayString(_ctx.warn.lot ? _ctx.warn.lot.walkMin : 2) + " 分鐘到 " + _toDisplayString(_ctx.warn.lot ? _ctx.warn.lot.name : '合法停車場') + "，就不必經歷這些。", 1 /* TEXT */),
                   _createElementVNode("div", _hoisted_25, [
                     _createElementVNode("button", {
                       class: "btn btn--green btn--block",

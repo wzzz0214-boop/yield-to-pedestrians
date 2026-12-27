@@ -8,8 +8,7 @@ const ICON_SND = '<svg viewBox="0 0 16 14"><path d="M0 4h3l4-4v14l-4-4H0z" fill=
 const ICON_MUTE = '<svg viewBox="0 0 16 14"><path d="M0 4h3l4-4v14l-4-4H0z" fill="currentColor"/><path d="M10 4.5l5 5M15 4.5l-5 5" stroke="currentColor" stroke-width="1.4"/></svg>';
 const fmt = (t) => `00:${String(Math.min(30, Math.floor(t))).padStart(2, '0')}`;
 
-export function createPlayer(root, { film = 1, onPlay, onComplete, onTime, locked = false } = {}) {
-  // locked：強制觀看模式（不可快轉超過已看過的位置；切到別的分頁會自動暫停）
+export function createPlayer(root, { film = 1, onPlay, onComplete, onTime } = {}) {
   root.classList.add('vplayer');
   root.innerHTML = `
     <div class="vplayer__stage"><div class="vstage"></div>
@@ -23,8 +22,7 @@ export function createPlayer(root, { film = 1, onPlay, onComplete, onTime, locke
       <span class="vplayer__tc mono"><b>00:00</b> / 00:30</span>
       <button class="vplayer__btn vplayer__snd" data-snd></button>
     </div>
-    ${locked ? '<div class="vplayer__lock mono">🔒 強制觀看・不可略過、不可快轉</div>' : ''}`;
-  if (locked) root.classList.add('is-locked');
+`;
   const stage = root.querySelector('.vstage');
   const big = root.querySelector('.vplayer__big');
   const btn = root.querySelector('[data-play]');
@@ -37,13 +35,12 @@ export function createPlayer(root, { film = 1, onPlay, onComplete, onTime, locke
   sndIcon();
   snd.addEventListener('click', (e) => { e.stopPropagation(); sound.setMuted(!sound.muted); sndIcon(); if (!sound.muted && playing() && !video) sound.start(current, time()); });
 
-  let api = null; let video = null; let started = false; let done = false; let current = film; let maxT = 0;
+  let api = null; let video = null; let started = false; let done = false; let current = film;
 
   const time = () => (video ? video.currentTime : api.tl.time());
   const dur = () => (video ? video.duration || DURATION : DURATION);
   const playing = () => (video ? !video.paused : Boolean(api?.tl.isActive()));
   function ui(t = time()) {
-    if (playing() || t <= maxT + 0.5) maxT = Math.max(maxT, t);
     const p = Math.min(1, t / dur());
     fill.style.width = `${p * 100}%`; head.style.left = `${p * 100}%`;
     tc.textContent = fmt(t);
@@ -59,7 +56,7 @@ export function createPlayer(root, { film = 1, onPlay, onComplete, onTime, locke
   }
 
   async function load(id) {
-    current = id; started = false; done = false; maxT = 0;
+    current = id; started = false; done = false;
     sound.stop();
     if (video) { video.pause(); video = null; }
     api?.tl.kill();
@@ -73,7 +70,6 @@ export function createPlayer(root, { film = 1, onPlay, onComplete, onTime, locke
       video = stage.querySelector('video');
       video.addEventListener('timeupdate', () => ui());
       video.addEventListener('ended', () => { setIcon(false); ui(dur()); });
-      video.addEventListener('seeking', () => { if (locked && video.currentTime > maxT + 0.3) video.currentTime = maxT; });
     }
     root.dataset.film = id;
     big.classList.remove('is-hidden');
@@ -89,7 +85,6 @@ export function createPlayer(root, { film = 1, onPlay, onComplete, onTime, locke
   function pause() { if (video) video.pause(); else api.tl.pause(); sound.stop(); setIcon(false); }
   function seek(t) {
     t = Math.max(0, Math.min(dur() - 0.01, t));
-    if (locked) t = Math.min(t, maxT);
     if (video) video.currentTime = t; else { api.tl.time(t); api.sync(); if (playing()) sound.seek(current, time); }
     if (t < dur() - 0.05) done = false;
     ui(t);
@@ -112,7 +107,7 @@ export function createPlayer(root, { film = 1, onPlay, onComplete, onTime, locke
   // 分鏡刻度
   const marks = () => { bar.querySelectorAll('.mk').forEach((m) => m.remove()); FILMS.find((f) => f.id === current).shots.slice(1).forEach((s) => { const m = document.createElement('i'); m.className = 'mk'; m.style.left = `${(s.t / DURATION) * 100}%`; bar.appendChild(m); }); };
 
-  // 切到別的分頁就暫停（動畫會停，聲音也要停）；強制觀看模式本來就要求這樣
+  // 切到別的分頁就暫停（動畫會停，聲音也要停）
   document.addEventListener('visibilitychange', () => { if (document.hidden && playing()) pause(); });
   const ready = load(film).then(marks);
   return {
@@ -120,7 +115,6 @@ export function createPlayer(root, { film = 1, onPlay, onComplete, onTime, locke
     async load(id) { await load(id); marks(); },
     get film() { return current; },
     get time() { return time(); },
-    get remaining() { return Math.max(0, Math.ceil(dur() - maxT)); },
     get done() { return done; },
   };
 }

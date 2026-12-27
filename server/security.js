@@ -64,7 +64,7 @@ function permissionsPolicy(req, res, next) {
   next();
 }
 
-// API 回應不快取（含問卷、觀看憑證等）
+// API 回應不快取（含問卷、統計等）
 function noStore(req, res, next) {
   res.setHeader('Cache-Control', 'no-store');
   next();

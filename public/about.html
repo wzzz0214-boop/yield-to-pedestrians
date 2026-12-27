@@ -48,7 +48,7 @@
       <thead><tr><th>企劃書內容</th><th>網站實作</th><th>頁面</th></tr></thead>
       <tbody>
         <tr><td>伍、一　雙階段精準分眾觸及（保管場、熱點告示牌、停車場入口）</td><td>三個入口各自的 QR Code 網址，來源分開統計；可列印的告示牌版面</td><td><a href="/scan">/scan</a>・<a href="/qr">/qr</a></td></tr>
-        <tr><td>伍、一　中長期：罰單繳費地理圍欄觸發</td><td>情境模擬頁＋<code class="mono">/api/geofence</code> 判定；一中商圈的罰單須完整觀看 30 秒才能繳費（伺服器核發觀看憑證）</td><td><a href="/ticket-demo">/ticket-demo</a></td></tr>
+        <tr><td>伍、一　中長期：罰單繳費地理圍欄觸發</td><td>情境模擬頁＋<code class="mono">/api/geofence</code> 判定；只有一中商圈的罰單，繳費完成後才跳出宣導視窗，可以略過</td><td><a href="/ticket-demo">/ticket-demo</a></td></tr>
         <tr><td>伍、二　違停熱點與周邊合法停車場空間配置圖（圖 1）</td><td>Leaflet 地圖：3 個熱點、A–E 停車場、250／500 m 步行圈、步行導引動線</td><td><a href="/map">/map</a></td></tr>
         <tr><td>伍、三　三支 30 秒情境同理短影音分鏡</td><td>依分鏡製作的 9:16 動態分鏡（無聲字幕）；實拍 mp4 放入後自動替換</td><td><a href="/video">/video</a></td></tr>
         <tr><td>伍、四　互動網頁 UI 線框圖（畫面 1–3）</td><td>友善引導彈窗 → 直式短影音＋公益徽章 → 即時合法停車場導引</td><td><a href="/scan">/scan</a></td></tr>
@@ -56,7 +56,7 @@
         <tr><td>附錄四　現地觀察與照片紀錄表</td><td>現勘紀錄表單（前測／後測、汽機車違停數、行人被迫走入車道次數），可匯出 CSV</td><td><a href="/dashboard">/dashboard</a></td></tr>
         <tr><td>老師建議：更積極的事前預防（參考學生自製的遮陰路線地圖）</td><td>停車前檢查地圖：停在禁停區時跳出「確定要在這裡停車嗎？」、顯示罰單數（示意）、導航到最近合法停車場；可安裝為 PWA</td><td><a href="/check">/check</a></td></tr>
         <tr><td>網路安全（課程加分項）</td><td>ZAP by Checkmarx 被動＋主動掃描：High／Medium／Low 皆為 0；嚴格 CSP、安全標頭、速率限制</td><td><a href="#security">#security</a></td></tr>
-        <tr><td>捌、風險管理（行政程序法、公私協力、個資法）</td><td>繳費情境改為強制觀看（已註記需法制評估）；無折價券與廣告；不收集姓名、IP、車牌</td><td>全站</td></tr>
+        <tr><td>捌、風險管理（行政程序法、公私協力、個資法）</td><td>只做友善引導：所有入口都有略過按鈕，不會因為沒看短片就不能繳費或領車（行政程序法）；無折價券與廣告，合法停車場一視同仁（避免圖利）；不收集姓名、IP、車牌（個資法）</td><td>全站</td></tr>
       </tbody>
     </table>
   </section>
@@ -123,7 +123,7 @@
       <div><span class="mono t-green">No 3rd party</span><h3>不依賴外部資源</h3><p>字型改為自架（@fontsource），函式庫全部由本站提供；唯一的外部資源是地圖底圖圖片，且只允許 CARTO 四個網域。</p></div>
       <div><span class="mono t-green">API</span><h3>輸入驗證與速率限制</h3><p>所有寫入 API 由伺服器驗證欄位與長度、JSON 上限 20 KB、honeypot 防機器人；寫入每分鐘 60 次、讀取 600 次上限；API 回應不快取。</p></div>
       <div><span class="mono t-green">Privacy</span><h3>不收集個資</h3><p>問卷不記名；流量統計只用瀏覽器端隨機產生的工作階段代碼，不記錄 IP、User-Agent、姓名或車牌。</p></div>
-      <div><span class="mono t-green">Integrity</span><h3>觀看憑證由伺服器把關</h3><p>強制觀看的時間由伺服器計算，前端改程式碼也無法提早取得憑證；憑證在繳費前再次向伺服器驗證。</p></div>
+      <div><span class="mono t-green">Integrity</span><h3>事件白名單</h3><p>流量 API 只接受固定的事件類型與格式，其他一律丟棄，避免假資料灌進成效儀表板；寫入另有速率限制。</p></div>
     </div>
   </section>
 

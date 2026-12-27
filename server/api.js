@@ -112,39 +112,6 @@ router.post('/events', wrap(async (req, res) => {
   res.status(204).end();
 }));
 
-/* ======================= views（繳費前強制觀看） ======================= */
-// 需要繳費的情境（保管場領車、罰單繳費）必須完整看完 30 秒才能繼續：
-// 開始播放取得 token → 伺服器確認實際經過 ≥ 29.5 秒才核發觀看憑證 → 繳費步驟向伺服器驗證憑證
-const FILM_SECONDS = 30;
-const MIN_WATCH_MS = (FILM_SECONDS - 0.5) * 1000;
-const rand = (n) => Array.from({ length: n }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 32)]).join('');
-
-router.post('/views/start', wrap(async (req, res) => {
-  const { film, src, sid } = req.body || {};
-  const token = rand(24);
-  await db.events.insertAsync({ type: 'view_start', token, film: int(film, 1, 3), src: SOURCES.includes(src) ? src : 'web', sid: /^[a-z0-9]{8,32}$/.test(sid || '') ? sid : null, at: new Date() });
-  res.status(201).json({ token, seconds: FILM_SECONDS });
-}));
-
-router.post('/views/complete', wrap(async (req, res) => {
-  const token = String((req.body || {}).token || '');
-  const start = await db.events.findOneAsync({ type: 'view_start', token });
-  if (!start) return res.status(404).json({ error: '找不到這次觀看紀錄，請重新播放' });
-  if (start.code) return res.json({ code: start.code, film: start.film, completedAt: start.completedAt });
-  const elapsed = Date.now() - new Date(start.at).getTime();
-  if (elapsed < MIN_WATCH_MS) return res.status(409).json({ error: '影片尚未看完', remaining: Math.ceil((MIN_WATCH_MS - elapsed) / 1000) });
-  const code = `V-${rand(6)}`;
-  const completedAt = new Date();
-  await db.events.updateAsync({ _id: start._id }, { $set: { code, completedAt } });
-  res.json({ code, film: start.film, completedAt });
-}));
-
-router.get('/views/:code', wrap(async (req, res) => {
-  const v = await db.events.findOneAsync({ type: 'view_start', code: String(req.params.code).toUpperCase() });
-  if (!v) return res.status(404).json({ valid: false, error: '查無此觀看憑證' });
-  res.json({ valid: true, code: v.code, film: v.film, src: v.src, completedAt: v.completedAt });
-}));
-
 /* ======================= feedback（不記名認知問卷） ======================= */
 const ROLES = ['被拖吊領車', '準備停車的駕駛', '行人', '店家', '其他'];
 const IMPACTS = ['sightline', 'forcedRoad', 'cityscape', 'none'];
@@ -237,7 +204,6 @@ router.get('/kpi', wrap(async (req, res) => {
     parkingUsers: parkingViews.size,
     conversion: scans.size ? Math.round((parkingViews.size / scans.size) * 100) : 0,
     navClicks: ev.filter((e) => e.type === 'nav_click').length,
-    certificates: ev.filter((e) => e.type === 'view_start' && e.code).length,
     check: (() => {
       const n = (t) => ev.filter((e) => e.type === t).length;
       const warn = n('check_warn'); const redirect = n('check_redirect');
@@ -251,13 +217,13 @@ router.get('/kpi', wrap(async (req, res) => {
 }));
 
 /* ======================= geofence（中長期：罰單地點判定） ======================= */
-// 僅「違規地點代碼」屬北區一中商圈指定路段（三民路、一中街、育才街、太平路）的罰單，繳費前須強制觀看
+// 僅「違規地點代碼」屬北區一中商圈指定路段（三民路、一中街、育才街、太平路）的罰單，繳費完成後才跳出可略過的宣導視窗
 const GEOFENCE = { district: '北區', roads: ['三民路', '三民路三段', '一中街', '育才街', '育才北路', '育才南路', '太平路'] };
 router.get('/geofence', (req, res) => {
   const district = String(req.query.district || '');
   const road = String(req.query.road || '');
   const inside = district === GEOFENCE.district && GEOFENCE.roads.some((r) => road.startsWith(r));
-  res.json({ inside, rule: GEOFENCE, reason: inside ? '違規地點屬一中商圈指定路段：繳費前須完整觀看 30 秒情境同理短影音，取得觀看憑證後才能繳費。' : '不在一中商圈指定路段，免觀看，直接繳費。' });
+  res.json({ inside, rule: GEOFENCE, reason: inside ? '違規地點屬一中商圈指定路段：繳費完成後跳出 30 秒情境同理短影音的宣導視窗，可以立即觀看，也可以略過。' : '不在一中商圈指定路段：繳費完成後不跳出宣導視窗。' });
 });
 
 /* ======================= stats（首頁） ======================= */
