@@ -1,180 +1,206 @@
 [
   {
-    "phase": "企劃 / 架構",
-    "title": "把老師的所有規定塞進一個能部署的專案",
+    "phase": "企劃／架構",
+    "title": "技術選型：一個不需要打包工具、能直接部署的全端架構",
     "tags": [
-      "Express",
+      "Express 5",
       "NeDB",
-      "架構"
+      "Import Map"
     ],
-    "prompt": "網站設計期末「讓路給行人」（一中商圈違停宣導網站，個人作業）。一定要有：Express + NeDB 後端、Three.js 和 Leaflet、RWD、Vue 3 接資料庫、GSAP ScrollTrigger、AI 使用紀錄，最後放 GitHub 並部署到 Render。6 個頁面，collections：hotspots、parkingLots、feedback。",
-    "problem": "需求很多（Vue、Three.js、Leaflet、GSAP），如果用 CDN，Render 上線後依賴外部服務；如果用 Vite 打包，又多一層建置步驟，Render 部署容易出錯。",
-    "solving": "所有函式庫用 npm 安裝，Express 直接把 <code>node_modules</code> 裡的檔案掛在 <code>/vendor/*</code>，前端用 <code>importmap</code> 載入 ES Module。不用打包、不用 CDN，<code>npm start</code> 就能跑，Render 只要 build: <code>npm install</code>。"
+    "prompt": "我要做網站設計期末個人作業「讓路給行人」，主題是臺中一中商圈的違規停車。課程規定必須使用 Express＋NeDB 後端、Vue 3 串接資料庫、Three.js、Leaflet、GSAP ScrollTrigger、RWD，並放上 GitHub、部署到 Render，另外要附 AI 使用紀錄。請先規劃專案架構，資料庫需要 hotspots、parkingLots、feedback 三個 collection。",
+    "problem": "需要的前端函式庫很多（Vue、Three.js、Leaflet、GSAP）。如果用 CDN 載入，上線後會依賴外部服務；如果改用 Vite 等打包工具，又多一層建置流程，部署到 Render 時多一個出錯的地方。",
+    "solving": "所有函式庫都用 npm 安裝並鎖定版本，由 Express 把 <code>node_modules</code> 裡需要的檔案以靜態路由掛在 <code>/vendor/*</code>，頁面用瀏覽器原生的 <code>&lt;script type=\"importmap\"&gt;</code> 載入 ES Module，不需要打包。後端用 Express 5 搭配 <code>@seald-io/nedb</code>（NeDB 的維護版本）存資料，<code>compression</code> 壓縮回應，<code>npm start</code> 一行指令就能啟動。"
   },
   {
     "phase": "視覺設計",
-    "title": "上一版太醜：重新定義「道路標線」視覺語言",
+    "title": "建立「道路標線」視覺系統",
     "tags": [
-      "Design",
+      "Design System",
       "Typography",
-      "CSSDA"
+      "CSS"
     ],
-    "prompt": "上一版設計太醜，這次請把視覺品質放第一，參考 CSS Design Awards 等級的網站（例如 Agrumea Farm、Infia City、Map of Myth、Explore Washington Park）。色彩：深色柏油 #1F2328、紅線 #D7263D、綠 #24794A、白；字體 Noto Sans TC、Bebas Neue、JetBrains Mono。",
-    "problem": "紅綠白配色很容易變成「交通警示牌」的廉價感；三種字體混用如果沒有規則會很亂。",
-    "solving": "訂出用色規則：紅色只代表「危險／違規」，綠色只代表「解法／停車場」，其他都是柏油與白。字體分工：Bebas Neue 做超大英文標題、Noto Sans TC 900 做中文標題、JetBrains Mono 做座標、編號這類「資料標籤」。再加上柏油顆粒材質、斑馬線頁面轉場、跟著游標的預覽卡片和 12 欄格線，讓畫面有雜誌感。"
+    "prompt": "上一版的設計不夠好看，這次請以 CSS Design Awards 得獎網站的水準為目標。配色固定為深色柏油 #1F2328、紅線 #D7263D、綠 #24794A 和白色；字體使用 Noto Sans TC、Bebas Neue 和 JetBrains Mono。",
+    "problem": "紅、綠、白的組合很容易做成廉價的「交通警示牌」風格；三種字體混用如果沒有規則，畫面會很亂。",
+    "solving": "先定義使用規則：紅色只代表「危險／違規」，綠色只代表「解法／合法停車」，其餘都用柏油色與白色。字體分工：Bebas Neue 做超大英文標題、Noto Sans TC 900 做中文標題、JetBrains Mono 做座標與編號這類資料標籤。版面使用 12 欄格線，再加上 CSS 柏油顆粒材質、斑馬線造型的頁面轉場、自訂游標與滑過列表時出現的預覽卡片；捲動使用 Lenis 平滑捲動並與 GSAP ScrollTrigger 同步。"
   },
   {
-    "phase": "Three.js",
-    "title": "可以旋轉、也可以「玩」的 3D 路口（加分項）",
+    "phase": "Three.js（加分項）",
+    "title": "可以旋轉、也可以互動的 3D 路口",
     "tags": [
       "Three.js",
-      "互動",
-      "加分"
+      "OrbitControls",
+      "Raycaster"
     ],
-    "prompt": "加分項可以做能旋轉的互動 3D。",
-    "problem": "只是會轉的模型太無聊；而且 OrbitControls 在手機上會吃掉手指往下滑的手勢，使用者會被困在首頁滑不下去。另外拖曳旋轉和點擊選取會互相干擾。",
-    "solving": "做成小遊戲：路口有 3 台違停車輛，點擊就會被「拖吊」飛走，斑馬線上的行人會從「繞進車道（紅）」變成「安全直行（綠）」。用 pointerdown/pointerup 移動距離小於 6px 判斷是點擊不是拖曳。手機版預設 <code>touch-action: pan-y</code> 不攔截捲動，按「啟用旋轉」才交給 3D。"
+    "prompt": "加分項是可以旋轉的互動 3D，請在首頁做一個和主題相關的 3D 場景。",
+    "problem": "只會旋轉的模型缺乏互動意義。OrbitControls 在手機上會攔截往下滑的手勢，使用者會卡在首頁無法捲動；而且「拖曳旋轉」和「點擊選取」會互相干擾。",
+    "solving": "用 Three.js 建立一中商圈路口的低多邊形場景，加入 OrbitControls 旋轉與 UnrealBloomPass 光暈後製。路口上有 3 台違停車，用 Raycaster 判斷點到哪台車，點擊後車子被「拖吊」，行人路線從「繞進車道」變成「安全通過斑馬線」。以 pointerdown 到 pointerup 的移動距離是否超過 6px 區分點擊與拖曳；手機版預設 <code>touch-action: pan-y</code> 保留頁面捲動，按「啟用旋轉」後才交給 3D 控制；畫面離開視窗時用 IntersectionObserver 暫停渲染，節省效能。"
   },
   {
-    "phase": "Three.js",
-    "title": "新版 Three.js 的棄用警告",
+    "phase": "Three.js（除錯）",
+    "title": "處理 Three.js r187 的棄用警告",
     "tags": [
       "Three.js",
+      "Playwright",
       "Debug"
     ],
-    "prompt": "用 Playwright 開首頁截圖檢查，並列出 console 錯誤。",
-    "problem": "Three.js r187 在 console 出現警告：<code>THREE.Clock</code> 已棄用、<code>PCFSoftShadowMap</code> 已被移除。",
-    "solving": "陰影改用 <code>PCFShadowMap</code>；時間計算改用 <code>performance.now()</code> 自己算 delta，順便讓「畫面離開視窗就暫停渲染」的邏輯更單純（IntersectionObserver 控制 pause / resume）。"
+    "prompt": "請用 Playwright 開啟首頁截圖，並列出瀏覽器 console 的錯誤和警告。",
+    "problem": "Three.js r187 在 console 出現警告：<code>THREE.Clock</code> 已棄用，<code>PCFSoftShadowMap</code> 已被移除。",
+    "solving": "陰影改用 <code>PCFShadowMap</code>；動畫時間改用 <code>performance.now()</code> 自行計算每格的時間差，取代 <code>THREE.Clock</code>。之後每次修改都用 Playwright（Chromium 無頭瀏覽器）自動開啟所有頁面，檢查 console 錯誤與 CSP 違規，作為回歸測試。"
   },
   {
-    "phase": "GSAP",
-    "title": "中文逐字動畫：標點跑到行首、多出空白",
+    "phase": "GSAP 動畫",
+    "title": "中文逐字動畫的排版問題",
     "tags": [
       "GSAP",
       "ScrollTrigger",
       "中文排版"
     ],
-    "prompt": "截圖檢查首頁宣言段落（捲動時一個字一個字亮起）。",
-    "problem": "把每個中文字包成 <code>inline-block</code> 後，瀏覽器的避頭尾規則失效，「、」跑到行首；HTML 原始碼裡的換行也被當成空白，句子中間出現奇怪的空格。GSAP SplitText 依空白斷詞，對中文也不適用。",
-    "solving": "逐字亮起的段落改用 <code>inline</code> 的 span（opacity 對 inline 元素一樣有效），加上 <code>line-break: strict</code>，並把段落原始碼的換行移除。標題的逐行動畫則自己寫：用 <code>&lt;br&gt;</code> 切行，每行包一個 overflow:hidden 的遮罩。"
+    "prompt": "請用截圖檢查首頁的宣言段落，這段文字在捲動時會一個字一個字亮起。",
+    "problem": "把每個中文字包成 <code>inline-block</code> 之後，瀏覽器的避頭尾規則失效，「、」跑到行首；HTML 原始碼裡的換行也被當成空白，句子中間出現多餘的空格。",
+    "solving": "逐字亮起的段落改用 <code>inline</code> 的 span（opacity 對 inline 元素同樣有效），加上 CSS <code>line-break: strict</code>，並移除段落原始碼中的換行，再由 GSAP ScrollTrigger 的 <code>scrub</code> 依捲動進度控制每個字的透明度。標題的逐行進場動畫則自行實作：以 <code>&lt;br&gt;</code> 切行，每行包一層 <code>overflow: hidden</code> 的遮罩。"
   },
   {
-    "phase": "資料",
-    "title": "TDX 停車場資料要另外申請帳號",
+    "phase": "資料／API",
+    "title": "還沒有 TDX 帳號時的停車場資料設計",
     "tags": [
       "NeDB",
-      "API",
+      "REST API",
       "TDX"
     ],
-    "prompt": "停車場資料先用 seed JSON（TDX 要另外申請帳號）。",
-    "problem": "沒有即時資料，停車場頁面會很死；但之後換成 TDX 時又不想重寫前端。",
-    "solving": "seed JSON 在伺服器啟動時寫入 NeDB；<code>/api/parking</code> 依台灣時間的尖峰時段（午餐、夜市）模擬剩餘車位，並在伺服器端計算距離、步行分鐘、排序。API 格式固定，之後只要換掉資料來源，Vue 前端不用改。頁面上清楚標示「模擬即時」。"
+    "prompt": "停車場資料先用 seed JSON 建立，因為交通部 TDX 的即時資料需要另外申請帳號。",
+    "problem": "沒有即時資料，停車場頁面缺乏「即時」的感覺；但之後接上 TDX 時，又不希望重寫前端。",
+    "solving": "伺服器啟動時，若 collection 是空的，就把 <code>data/seed/*.json</code> 寫入 NeDB。<code>GET /api/parking</code> 在伺服器端用球面距離公式計算距離與步行分鐘並排序，剩餘車位則依台灣時間模擬（平日 17–19 時、假日 14–20 時為尖峰），頁面標示「模擬」。API 回傳格式固定，並預留 <code>server/tdx.js</code>（設定 TDX 金鑰環境變數後才啟用；目前尚未取得金鑰，沒有實際串接）。"
   },
   {
-    "phase": "短片",
-    "title": "沒有實拍素材，30 秒短片怎麼做？",
+    "phase": "短片製作",
+    "title": "沒有實拍素材的 30 秒短片",
     "tags": [
       "GSAP Timeline",
-      "Motion"
+      "動態分鏡",
+      "播放器"
     ],
-    "prompt": "6 個頁面之一是 30 秒宣導短片。",
-    "problem": "個人作業沒有拍攝團隊；而且如果短片只是一般 mp4，就沒辦法跟網站的視覺系統一致。用 GSAP 做動畫時，<code>.call()</code> 切換字幕在「往回拖曳進度條」時不會反向執行，字幕會錯亂。",
-    "solving": "整支片是一條 30 秒的 GSAP timeline（俯視角的路口動態圖像），自己做播放器：播放／暫停、拖曳進度條、分鏡跳轉、全螢幕、鍵盤空白鍵。字幕和行人顏色不用 <code>.call()</code>，而是在 <code>onUpdate</code> 裡依「目前時間」計算，所以任意拖曳都正確。"
-  },
-  {
-    "phase": "部署",
-    "title": "Render 免費方案的磁碟不是永久的",
-    "tags": [
-      "Render",
-      "GitHub",
-      "NeDB"
-    ],
-    "prompt": "最後放 GitHub 並部署到 Render。",
-    "problem": "Render 免費 Web Service 重新部署或休眠重啟後，本機檔案會被清掉，NeDB 的 <code>.db</code> 檔（包含使用者送出的回饋）會消失。",
-    "solving": "伺服器啟動時偵測 collection 是空的就自動 seed，網站永遠有資料可展示；資料夾位置可用 <code>DATA_DIR</code> 環境變數指定，若之後要永久保存回饋，可以掛 Render Disk 或改用 MongoDB Atlas。附上 <code>render.yaml</code>，連 GitHub repo 就能一鍵部署。"
+    "prompt": "網站需要一支 30 秒的宣導短片。",
+    "problem": "個人作業沒有拍攝資源；用一般 mp4 也很難和網站的視覺系統一致。另外，用 GSAP 的 <code>.call()</code> 切換字幕時，往回拖曳進度條不會反向執行，字幕會錯亂。",
+    "solving": "整支短片做成一條 30 秒的 GSAP timeline（俯視角的路口動態分鏡），並自製播放器：播放／暫停、拖曳進度條、分鏡刻度、鍵盤操作。字幕與畫面狀態不用 <code>.call()</code>，而是在 timeline 的 <code>onUpdate</code> 中依「目前時間」計算，因此任意拖曳都正確。播放器也會先檢查是否有實拍 mp4，有的話自動替換。"
   },
   {
     "phase": "企劃對齊",
-    "title": "網站漏了企劃書的主線：重新對照企劃書調整",
+    "title": "對照小組企劃書，重做網站的核心流程",
     "tags": [
       "企劃書",
-      "QR Code",
-      "KPI"
+      "Vue 3",
+      "QR Code"
     ],
-    "prompt": "我說的電子罰單畫面是來自這份企劃書（應用文與習作《減少汽機車違規停車行為》），原先的企劃書可能沒有給你，請閱讀企劃書後再看著做調整。",
-    "problem": "第一版只根據簡短的頁面清單製作，做成一般的宣導網站；企劃書真正的核心是「QR Code 掃碼 → 30 秒情境同理短影音 → 合法停車場導引」這條手機流程、三支短片、中長期罰單繳費頁地理圍欄觸發，以及可量測的 KPI。熱點與停車場資料也和企劃書圖 1 不同，回報數字是虛構的。",
-    "solving": "逐章對照企劃書重做：新增 <code>/scan</code> 三畫面流程（依圖 3 線框圖）、三支 9:16 動態分鏡短片（依伍、三分鏡表）、<code>/ticket-demo</code> 罰單觸發示意（明確標示為模擬，不仿冒任何機關頁面）、<code>/qr</code> 告示牌、<code>/dashboard</code> KPI 儀表板與附錄四現勘表單；資料改用企劃書的 3 個熱點與 A–E 停車場，回報數從 0 開始；問卷改為不記名認知問卷；新增 <code>events</code> collection 做去識別化流量統計，並預留 TDX 即時車位串接。"
+    "prompt": "附上小組企劃書《減少汽機車違規停車行為》。之前給你的資料不完整，請閱讀企劃書後，依內容調整網站。",
+    "problem": "第一版只根據簡短的頁面清單製作，變成一般的宣導網站。企劃書真正的核心是「QR Code 掃碼 → 30 秒情境同理短影音 → 合法停車場導引」的手機流程、三支短片、中長期的罰單地理圍欄，以及可量測的 KPI。熱點與停車場也和企劃書圖 1 不同。製作罰單示意頁時又遇到兩個錯誤：Vue 的 reactive proxy 與原始物件比較永遠不相等，選取狀態不會亮；新頁面的 <code>.ticket</code> class 和問卷收據的樣式衝突。",
+    "solving": "逐章對照企劃書重做：新增 <code>/scan</code> 三步驟流程（依企劃書線框圖）、三支 9:16 動態分鏡短片（依分鏡表）、<code>/ticket-demo</code> 罰單地理圍欄情境模擬（標示為模擬，不仿冒任何機關頁面）、用 <code>qrcode-generator</code> 產生的 <code>/qr</code> 可列印告示牌、<code>/dashboard</code> KPI 儀表板與現勘前後測表單。資料改用企劃書的 3 個熱點與 A–E 停車場；新增 <code>events</code> collection，只記錄瀏覽器端隨機產生的工作階段代碼，做去識別化的流量統計。兩個錯誤分別改為以欄位值比較，以及把 class 改名為 <code>.tdemo</code>。"
+  },
+  {
+    "phase": "企劃（Figcraft）",
+    "title": "把網站畫面整理成 Figcraft 設計稿",
+    "tags": [
+      "Figcraft",
+      "Playwright",
+      "設計稿"
+    ],
+    "prompt": "老師要先看 Figcraft 的設計稿，請把網站各頁的桌機與手機畫面整理成設計稿。",
+    "problem": "設計稿要和網站實際畫面一致，每次網站修改後都要重拍。擷取時遇到兩個問題：網站的嚴格 CSP 擋住了擷取腳本插入的樣式；長頁面截圖超過 Chromium 單張 16384px 的上限。",
+    "solving": "用 Playwright 腳本自動擷取每頁的桌機（1440px）與手機（390px）畫面，再拼成一張總覽設計稿與多頁 PDF，可匯入 Figcraft。被 CSP 擋住的樣式插入，改用 <code>page.evaluate()</code> 直接設定元素的 style；特別長的頁面降低 deviceScaleFactor，讓高度在上限內。隨著網站修改共重拍了四版。"
   },
   {
     "phase": "需求變更",
-    "title": "短片改為繳費前強制觀看、不可略過",
+    "title": "繳費前強制觀看短片（後來依簡報改回，見第 16 筆）",
     "tags": [
-      "強制觀看",
       "伺服器驗證",
-      "法規"
+      "播放器",
+      "Rate Limit"
     ],
-    "prompt": "那個 30 秒的影片是不能略過的，他需要強制播放，只要他需要繳費，他就需要看完才能繳費。",
-    "problem": "原設計依企劃書「捌、風險管理」做成可略過，避免《行政程序法》不當聯結爭議；改為強制後，除了拿掉略過按鈕，還要防止快轉、切分頁偷跑，以及直接改網頁跳過——只在前端擋是不夠的。",
-    "solving": "需要繳費的入口（保管場 <code>src=tow</code>、罰單 <code>src=ticket</code>）改為強制觀看：播放器鎖定模式不能快轉超過已看過的位置、切換分頁自動暫停；開始播放向伺服器取得 token，伺服器確認實際經過 ≥ 29.5 秒才核發觀看憑證 <code>V-XXXXXX</code>，繳費步驟再用 <code>GET /api/views/:code</code> 驗證，通過後才開啟「確認繳費」。熱點與停車場入口不涉及繳費，維持可略過。另在罰單示意頁註記：強制觀看可能涉及不當聯結禁止原則，正式導入前需法制評估。"
+    "prompt": "30 秒短片不能略過，要強制播放：只要使用者需要繳費，就必須看完才能繳費。",
+    "problem": "原本依企劃書做成可略過。改成強制後，除了拿掉略過按鈕，還要防止快轉、切換分頁偷跑，以及直接修改網頁跳過，只在前端擋是不夠的。實作時又遇到兩個錯誤：播放器在初始化完成前就讀取 timeline，導致所有播放器失效；測試時速率限制擋下了核發憑證的請求（HTTP 429）。",
+    "solving": "播放器加上鎖定模式（不能拖曳超過已看過的位置、切換分頁自動暫停）；伺服器在開始播放時發 token，實際經過 29.5 秒以上才核發觀看憑證，繳費前再向伺服器驗證。播放器改用可選串連 <code>api?.tl</code> 避免初始化前存取；遇到 409／429 時自動等待後重試。這個功能後來因為與簡報和《行政程序法》的立場矛盾而移除，改回友善引導。"
   },
   {
-    "phase": "網路安全",
+    "phase": "網路安全（加分項）",
     "title": "ZAP by Checkmarx 掃描：從 3 個中風險到全部通過",
     "tags": [
       "ZAP",
       "CSP",
-      "資安"
+      "helmet"
     ],
-    "prompt": "老師有說過可以加 ZAP by Checkmarx 掃描做足網路安全，能加分。",
-    "problem": "第一次掃描（強化前）有 3 個 Medium、1 個 Low：沒有 CSP、缺少防點擊劫持標頭、Google Fonts 沒有 SRI、缺少 nosniff。要上嚴格 CSP 又遇到三個障礙：頁面裡有 inline script（import map、preloader、QR 頁）、Vue 瀏覽器版在執行時編譯範本需要 <code>unsafe-eval</code>、Google Fonts 是外部且無法加 SRI。 第一次「通過」的掃描其實漏掉了 DOM XSS 測試——ZAP 找不到瀏覽器而自動跳過，報告上看不出來，是讀 zap.log 才發現的。",
-    "solving": "inline script 全部移到檔案；import map 改用伺服器啟動時自動計算的 SHA-256 雜湊放進 CSP；寫 <code>scripts/build-templates.js</code> 把 Vue 範本預先編譯成 render 函式、改用 Vue runtime；字型改用 @fontsource 自架；加上 helmet 安全標頭、Permissions-Policy、速率限制與 API 不快取。過程中速率限制擋到測試的憑證請求，因此加上自動重試。重新掃描（含主動攻擊測試）結果 High／Medium／Low 皆為 0，報告放在 <code>security/</code>，網站「關於」頁顯示 ZAP 通過標記。 接著讓 ZAP 使用 Chromium（加 <code>--no-sandbox</code>）執行 AJAX 爬蟲與 DOM XSS 測試，爬到的網址從 75 個增加到 311 個；多出的 1 個 Low（Timestamp Disclosure）經查是 Three.js 註解裡的 GitHub 留言編號，以 <code>alertFilter</code> 只針對該檔案標記為 False Positive 並寫明理由。最終：High 0／Medium 0／Low 0。"
+    "prompt": "老師說可以用 ZAP by Checkmarx 掃描網站的安全性，能加分，請幫我加上。",
+    "problem": "第一次掃描有 3 個 Medium、1 個 Low：沒有 CSP、缺少防點擊劫持標頭、外部字型沒有 SRI、缺少 nosniff。要套用嚴格 CSP 又有三個障礙：頁面有 inline script、Vue 瀏覽器版執行時編譯範本需要 <code>unsafe-eval</code>、Google Fonts 無法加 SRI。後來還發現第一次「通過」的掃描其實沒跑 DOM XSS 測試，因為 ZAP 找不到瀏覽器就自動跳過，報告上看不出來，是讀 zap.log 才發現的。",
+    "solving": "inline script 全部移到檔案；import map 由伺服器啟動時計算 SHA-256 雜湊放進 CSP；寫 <code>scripts/build-templates.js</code> 用 <code>@vue/compiler-dom</code> 把 Vue 範本預先編譯成 render 函式，改用 Vue runtime 版本；字型改用 <code>@fontsource</code> 自架。再加上 <code>helmet</code> 安全標頭、Permissions-Policy、<code>express-rate-limit</code> 速率限制與 API 不快取。讓 ZAP 透過 Chromium（加 <code>--no-sandbox</code>）執行 AJAX 爬蟲與 DOM XSS 測試，用 Automation Framework 的 YAML 計畫跑被動＋主動掃描。Three.js 註解裡的 GitHub 留言編號被誤判為時間戳記，以 <code>alertFilter</code> 只針對該檔案標記為誤判並寫明理由。結果 High／Medium／Low 皆為 0，報告放在 <code>security/</code>。"
   },
   {
     "phase": "企劃延伸",
     "title": "停車前檢查地圖：事前預防＋事後勸導",
     "tags": [
-      "PWA",
       "Leaflet",
-      "地理圍欄"
+      "PWA",
+      "Geolocation"
     ],
-    "prompt": "老師說可以更激進：做停車地圖，車停在不對的地方時跳出「確定要在這裡停車嗎？這裡已經產生了好一些的罰單」。能不能接 Google Maps 之類的主流地圖？不行的話也可以做 App。罰單數據先模擬，並保留罰單影片的後續勸導，兩者結合。",
-    "problem": "查證後發現 Google Maps App 沒有第三方外掛機制，無法在它裡面跳提醒；Google Maps Platform 只能用來做自己的地圖；真正能接主流地圖的是 Waze for Cities，但必須由政府機關申請。網頁也無法在背景偵測停車，只有原生 App 能做背景地理圍欄與「行駛→停止」判斷。課堂展示時也不可能真的開車。",
-    "solving": "在網站內做成可安裝的 PWA（manifest＋Service Worker）：禁停區以「線段加寬／圓形」表示並在前端判斷是否落在範圍內；即時定位模式停留約 20 秒判定為停車，示範模式可拖曳車子；跳出提醒時顯示罰單數（明確標示示意數據）、最近合法停車場與導航，並可看 30 秒短片；若仍堅持停車，再提醒「被開單時繳費前須完整觀看短片」，與既有的事後勸導串成兩階段。原生 App、Android Auto 停車類 App 與 Waze for Cities 寫入提案作為下一階段。"
+    "prompt": "老師建議可以更積極：做一個停車地圖，車停在不該停的地方時，跳出「確定要在這裡停車嗎？這裡已經開出不少罰單」。能不能接 Google Maps 這類主流地圖？不行的話也可以提案做 App。罰單數據可以先模擬，並保留短片的事後勸導，兩者結合。",
+    "problem": "查證後發現 Google Maps App 沒有第三方外掛機制，無法在裡面跳出提醒；能與主流導航整合的 Waze for Cities 必須由政府機關申請。網頁無法在背景偵測停車，課堂展示時也不可能真的開車。手機版測試時，地圖的縮放按鈕蓋住了警示視窗。",
+    "solving": "在網站內做 <code>/check</code>：用 Leaflet 畫出禁停區（以「線段加寬／圓形」表示），在前端換算成公尺座標判斷車子是否落在範圍內。即時定位模式用 Geolocation API，停留約 20 秒判定為停車；示範模式可拖曳車子，放開 3 秒後判定。跳出提醒時顯示罰單數（標示為示意數據）、最近的合法停車場與導航，也可以直接看 30 秒短片。加上 Web App Manifest 與 Service Worker，可安裝到手機桌面。重新整理圖層的 z-index 順序，讓警示視窗永遠在地圖控制項之上。原生 App 與 Waze for Cities 寫進提案作為下一階段。"
+  },
+  {
+    "phase": "預覽版",
+    "title": "還沒有伺服器時，先做成 claude.ai artifact 預覽版",
+    "tags": [
+      "Mock API",
+      "jsDelivr",
+      "建置腳本"
+    ],
+    "prompt": "先不要放上 GitHub。可以直接做成 claude.ai 的 artifact，讓我先在線上看到網站嗎？",
+    "problem": "artifact 只能放靜態檔案，沒有 Express 後端；網站裡全部是絕對路徑（<code>/js/…</code>、<code>/scan</code>）；外部圖片會被擋，地圖底圖無法載入。第一次測試時 import map 寫成 <code>vendor/…</code>，瀏覽器不接受這種相對路徑，所有 Vue 頁面都沒有畫面。",
+    "solving": "寫 <code>scripts/build-artifact.js</code> 產生 <code>dist-artifact/</code>：把絕對路徑改寫成相對路徑、頁面路由改成 <code>.html</code>，函式庫改由 jsDelivr 載入並固定版本；import map 改用 <code>./vendor/…</code>。另寫 <code>artifact/mockapi.js</code> 在瀏覽器中模擬所有 API，問卷與回報存進 artifact 的共享資料庫。用模擬 artifact CSP 的本機伺服器加 Playwright 測試全部頁面與流程。正式網站的程式碼不受影響。"
   },
   {
     "phase": "體驗強化",
-    "title": "30 秒短片音效：瀏覽器即時合成",
+    "title": "30 秒短片的音效：瀏覽器即時合成",
     "tags": [
       "Web Audio API",
-      "GSAP",
-      "音效設計"
+      "OfflineAudioContext",
+      "ffmpeg"
     ],
-    "prompt": "網站還可以再極致一點，先從音效做起：短片需要音效，之後再加網站互動音效與背景音樂。",
-    "problem": "短片是 GSAP 動態分鏡而不是影片檔，沒有音軌；直接找音效檔有版權與檔案大小問題，在 artifact 版本也無法載入外部音檔。聲音還必須跟著畫面走：暫停、拖曳進度條、換片、切到別的分頁時都要同步，強制觀看模式也不能因此出錯。",
-    "solving": "用 Web Audio API 在瀏覽器即時合成所有聲音（街道環境音、汽機車引擎、喇叭、腳步、定格衝擊、心跳、和弦、提示音），依每支片的時間軸寫成音效表，可從任一秒開始排程；播放器暫停／換片時停止，連續快轉時延遲 0.15 秒再重新排程，畫面與聲音誤差超過 0.35 秒就自動對齊；新增靜音按鈕並記住偏好。用 OfflineAudioContext 離線渲染成 WAV，以每 0.5 秒 RMS 與波形圖檢查：發現結尾和弦比定格高潮還大聲、環境音過大，調整後三支片高潮都在 16–17 秒、整體約 −17 LUFS、峰值 −2 dBFS、無破音。"
+    "prompt": "網站還可以做得更極致。先從音效開始：短片需要音效，之後再加網站的互動音效和背景音樂。",
+    "problem": "短片是 GSAP 動態分鏡，不是影片檔，沒有音軌；使用現成音效檔有版權與檔案大小的問題。聲音必須跟著畫面：暫停、拖曳、換片、切換分頁時都要同步。連續快轉時，每次都重新排程會產生大量音源（7 次快轉建立了 702 個音源）。",
+    "solving": "用 Web Audio API 的振盪器、雜訊與濾波器即時合成所有聲音（街道環境音、引擎、喇叭、腳步、心跳、和弦），依三支片的時間軸寫成音效表，可從任一秒開始排程。畫面與聲音誤差超過 0.35 秒自動重新對齊；快轉改為停止 0.15 秒後才重新排程（音源數降到約 145 個）。用 <code>OfflineAudioContext</code> 離線渲染成 WAV，以每 0.5 秒的 RMS、波形圖與 ffmpeg 的 EBU R128 量測檢查，發現結尾和弦比高潮還大聲，調整後整體約 −17 LUFS、峰值 −2 dBFS、無破音。"
   },
   {
     "phase": "體驗強化",
     "title": "網站互動音效與背景音樂",
     "tags": [
       "Web Audio API",
-      "音效設計",
-      "無障礙"
+      "sessionStorage",
+      "事件委派"
     ],
-    "prompt": "接著做網站互動音效和背景音樂。",
-    "problem": "網站是多頁式，每次換頁整頁重新載入，背景音樂會被切斷；瀏覽器也規定每一頁都要使用者先點擊才能出聲。網站突然發出聲音會嚇到人、在教室或公共場合也不合適；背景音樂也不能蓋過短片的聲音。",
-    "solving": "頁首加 SOUND 開關，預設關閉、記住選擇；背景音樂用 Web Audio 即時合成（72 BPM、8 小節和弦循環：和弦墊底、低音、輕鼓、帶延遲的撥弦、遠處車流），換頁前把小節位置存在 sessionStorage，新頁面第一次點擊時接著播並淡入；短片播放時用事件通知音樂自動壓低並加低通。互動音效以事件委派掛在全站（hover、點擊、選單、轉場、表單錯誤），各頁另有專屬音效：停車警示、合法停車、規劃路線、取得觀看憑證、問卷收據列印、繳費、地圖標記、3D 路口拖吊與清空。離線渲染量測：背景音樂約 −23 LUFS，比短片低約 6 dB；調整了音量偏小的選單關閉與轉場音效。手機版開關只顯示等化器圖示，減少動態偏好時等化器不跳動。"
+    "prompt": "接著加上網站的互動音效和背景音樂。",
+    "problem": "網站是多頁式架構，每次換頁都會整頁重新載入，背景音樂會被切斷；瀏覽器也規定每一頁都要使用者先點擊才能發出聲音。網站突然出聲會嚇到人，背景音樂也不能蓋過短片。",
+    "solving": "頁首加上 SOUND 開關，預設關閉並用 localStorage 記住。背景音樂同樣用 Web Audio 合成（72 BPM、8 小節和弦循環），以 lookahead 排程器播放；換頁前把小節位置存進 sessionStorage，新頁面第一次點擊時從同一小節淡入。短片播放時透過自訂事件通知音樂自動壓低並加上低通濾波。互動音效用事件委派掛在全站，各頁另有專屬音效。離線量測背景音樂約 −23 LUFS，比短片低約 6 dB；並把太小聲的選單關閉與轉場音效調大。"
   },
   {
     "phase": "上台前修正",
-    "title": "依八分鐘講稿統一網站與簡報的說法",
+    "title": "依八分鐘講稿，統一網站與簡報的說法",
     "tags": [
       "內容一致性",
       "行政程序法",
-      "上台準備"
+      "Playwright"
     ],
-    "prompt": "（附上組員整理的八分鐘講稿）幫我按照上面的建議修改網頁以及我們的內容。",
-    "problem": "講稿指出四個問題：一、簡報第 3、7、11 頁與企劃書寫「不強制觀看、可以略過」，網站卻寫繳費或領車前必須看完、不可略過，連首頁一打開的文字也有；二、步行時間有 2–8 分鐘、3–6 分鐘、「多走 3 分鐘」三種說法；三、示意數據與 KPI 目標不能被講成成果；四、第三位要現場操作網頁，需要確認流程順暢並準備沒有網路時的截圖。",
-    "solving": "以簡報為準，把強制觀看全部改回友善引導：掃碼頁所有入口都有「立即觀看／略過」，拖吊保管場改成「等候領車的 10–15 分鐘剛好看完一支」；罰單示意頁改成照常繳費，繳費完成後只有一中商圈的案件才跳出可略過的宣導視窗；移除播放器的鎖定模式與伺服器的觀看憑證 API，並更新首頁、停車前檢查、QR 告示牌、關於頁、README、SECURITY.md。步行時間統一為 2–8 分鐘（育才街約 2 分、中友約 5 分、臺中公園約 8 分），短片三的字幕與動畫一起改。儀表板加註「1,200 人次、65%、40%、減少 20% 是目標，不是成果」。依講稿第三位的操作步驟跑一次自動測試，並輸出六張附說明的備用截圖 PDF；API 變動後重跑 ZAP 掃描。"
+    "prompt": "附上組員整理的八分鐘上台講稿，請依講稿的建議修改網站和相關內容。",
+    "problem": "講稿指出四個問題：一、簡報和企劃書寫「不強制觀看、可以略過」，網站卻寫繳費前必須看完，連首頁開場文字也有；二、步行時間有 2–8 分鐘、3–6 分鐘、「多走 3 分鐘」三種說法；三、示意數據與 KPI 目標不能被講成成果；四、上台要現場操作網站，需要確認流程順暢，並準備沒有網路時的截圖。",
+    "solving": "以簡報為準，把強制觀看改回友善引導：所有入口都有「立即觀看／略過」；罰單示意頁改成照常繳費，繳費完成後只有一中商圈的案件才跳出可略過的宣導視窗；移除播放器鎖定模式與伺服器的觀看憑證 API。步行時間統一為 2–8 分鐘，儀表板加註 KPI 是「目標，不是成果」。用 Playwright 依講稿的操作步驟自動跑一次，輸出六張附說明的備用截圖 PDF。API 變動後重跑 ZAP，結果仍是 High／Medium／Low 皆為 0。"
+  },
+  {
+    "phase": "部署",
+    "title": "依期末須知部署到 GitHub 與 Render",
+    "tags": [
+      "GitHub",
+      "Render",
+      "Blueprint"
+    ],
+    "prompt": "期末須知要求繳交 GitHub 專案連結和 Render 伺服器連結。請把專案準備好推上 GitHub，並部署到 Render。",
+    "problem": "原本希望程式碼不要公開，所以曾經準備用 Railway 的 CLI 直接上傳本機資料夾（已寫好 <code>railway.json</code>），但這需要帳號權杖，最後沒有部署。期末須知確認要繳交 GitHub 與 Render 連結後改回原計畫。另外 Render 免費方案的磁碟不是永久的，重新部署或休眠後 NeDB 的資料檔會被清掉。",
+    "solving": "公開前檢查 repo：沒有金鑰或密碼，commit 作者使用 noreply 信箱，<code>.gitignore</code> 排除 <code>node_modules</code>、資料庫檔與設計稿原檔。用 <code>render.yaml</code>（Render Blueprint）定義服務：Node 22、build 指令 <code>npm install &amp;&amp; npm run build</code>（預先編譯 Vue 範本）、啟動指令 <code>npm start</code>、健康檢查 <code>/api/stats</code>。部署前先從乾淨的 git clone 模擬一次安裝、建置與啟動。伺服器啟動時偵測 collection 為空就自動寫入種子資料，所以即使磁碟被清空，網站也一定有資料可以展示；若要永久保存問卷，可以掛 Render Disk。"
   }
 ]
