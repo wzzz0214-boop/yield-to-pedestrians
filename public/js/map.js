@@ -2,11 +2,10 @@ import { render } from './tpl/map.js';
 import { createApp, ref, computed, watch, onMounted, nextTick } from 'vue';
 import { gsap, ScrollTrigger, api, countUp, intro, reduced, sfx } from './core.js';
 import { FILMS } from './films.js';
+import { addBasemap } from './basemap.js';
 
 const L = window.L;
 const CENTER = [24.1495, 120.684]; // 一中街 × 育才街口（近似）
-const TILES = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
-const ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const dist = (a, b) => { const R = 6371000; const t = (d) => (d * Math.PI) / 180; const h = Math.sin(t(b[0] - a[0]) / 2) ** 2 + Math.cos(t(a[0])) * Math.cos(t(b[0])) * Math.sin(t(b[1] - a[1]) / 2) ** 2; return Math.round(2 * R * Math.asin(Math.sqrt(h))); };
 
@@ -31,7 +30,7 @@ createApp({
     function initMap() {
       map = L.map('map', { center: CENTER, zoom: 16, zoomControl: false, scrollWheelZoom: false });
       L.control.zoom({ position: 'bottomright' }).addTo(map);
-      L.tileLayer(TILES, { attribution: ATTR, subdomains: 'abcd', maxZoom: 20 }).addTo(map);
+      addBasemap(map);
       // 步行圈
       [[250, '步行約 3 分鐘（250 m）'], [500, '步行約 6 分鐘（500 m）']].forEach(([r, t]) => {
         L.circle(CENTER, { radius: r, color: '#F4F2EC', weight: 1, opacity: .45, dashArray: '6 8', fill: false, interactive: false }).addTo(map);

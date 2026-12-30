@@ -61,17 +61,12 @@
 .tape--white { background: var(--white); color: var(--asphalt); transform: translateY(-25%) rotate(3deg); }
 
 /* =========================== MANIFESTO =========================== */
-.manifesto__text {
-  line-break: strict;
-  font-weight: 700;
-  font-size: clamp(28px, 3.9vw, 68px);
-  line-height: 1.38;
-  letter-spacing: -.01em;
-  margin: 0;
-  max-width: 22em;
-}
-.manifesto__text .char { opacity: .14; }
-.manifesto__text .hl .char { color: var(--red); }
+.manifesto__stage { position: relative; min-height: 100vh; min-height: 100svh; display: grid; align-content: center; gap: .5em; padding-block: calc(var(--header-h) + 24px) 48px; }
+.mline { margin: 0; max-width: 26em; line-break: strict; text-wrap: balance; font-weight: 800; font-size: clamp(24px, 2.9vw, 50px); line-height: 1.3; letter-spacing: -.01em; will-change: transform, opacity, filter; }
+.mline .hl { color: var(--red); }
+.mline .hl--green { color: var(--green-l, #34A466); }
+.manifesto__count { position: absolute; right: 0; bottom: 48px; font-size: 12px; color: var(--dim); letter-spacing: .14em; }
+.manifesto__count b { color: var(--white); font-weight: 400; }
 .manifesto__foot { display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: clamp(56px, 7vw, 112px); padding-top: 24px; border-top: 1px solid var(--line); }
 .manifesto__list { display: flex; flex-wrap: wrap; gap: 12px 40px; list-style: none; margin: 0; padding: 0; font-size: 13px; }
 .manifesto__list b { color: var(--red); margin-right: 8px; }

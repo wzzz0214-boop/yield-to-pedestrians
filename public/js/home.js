@@ -1,4 +1,4 @@
-import { gsap, ScrollTrigger, intro, api, countUp, setCursor, isTouch, reduced, splitChars, sfx } from './core.js';
+import { gsap, ScrollTrigger, intro, api, countUp, setCursor, isTouch, reduced, sfx } from './core.js';
 import { createScene } from './scene.js';
 
 gsap.registerPlugin(window.MotionPathPlugin);
@@ -85,11 +85,28 @@ intro.then(() => {
     gsap.from('.tapes .tape--white', { xPercent: 12, ease: 'none', scrollTrigger: { trigger: '.tapes', start: 'top bottom', end: 'bottom top', scrub: true } });
   }
 
-  // 宣言：逐字亮起
-  const text = $('[data-scrub-text]');
-  const chars = splitChars(text, { inline: true });
-  if (reduced) gsap.set(chars, { opacity: 1 });
-  else gsap.to(chars, { opacity: 1, stagger: .02, ease: 'none', scrollTrigger: { trigger: text, start: 'top 78%', end: 'bottom 50%', scrub: .6 } });
+  // 宣言：畫面固定，往下捲一次蹦出一句；前面的句子變暗但保留，最後整段一起亮起
+  const stage = $('[data-manifesto]');
+  const lines = gsap.utils.toArray('.mline', stage);
+  const count = $('[data-mcount]');
+  if (reduced) gsap.set(lines, { opacity: 1 });
+  else {
+    gsap.set(lines, { opacity: 0, y: 56, scale: .96, filter: 'blur(10px)' });
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: stage, start: 'top top', end: `+=${lines.length * 70}%`, pin: true, scrub: .3,
+      },
+    });
+    lines.forEach((l, i) => {
+      tl.addLabel(`s${i}`);
+      if (i) tl.to(lines.slice(0, i), { opacity: .26, duration: .25 }, `s${i}`);
+      // 蹦出：短促的進場＋較長的停留，捲動多半停在一句完整出現的狀態
+      tl.to(l, { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: .35, ease: 'back.out(2.4)' }, `s${i}`).to({}, { duration: .9 });
+    });
+    tl.addLabel('all').to(lines, { opacity: 1, duration: .35 }).to({}, { duration: .6 });
+    // 計數跟著時間軸實際進度（scrub 追上捲動時才更新），顯示已經蹦出的句子數
+    tl.eventCallback('onUpdate', () => { const t = tl.time(); const n = lines.filter((_, i) => tl.labels[`s${i}`] <= t + .05).length; count.textContent = String(Math.max(1, n)).padStart(2, '0'); });
+  }
 
   // 資料庫統計
   api('/api/stats').then((s) => {

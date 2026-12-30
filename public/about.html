@@ -120,7 +120,7 @@
     <div class="disclaimer" data-stagger style="margin-top:clamp(48px,6vw,88px)">
       <div><span class="mono t-green">CSP</span><h3>嚴格內容安全政策</h3><p>JavaScript 只允許本站檔案與各頁 import map 的 SHA-256 雜湊；不允許 inline script、<code class="mono">eval</code>、外部網域。Vue 範本改為預先編譯，瀏覽器不需要 <code class="mono">unsafe-eval</code>。</p></div>
       <div><span class="mono t-green">Headers</span><h3>安全標頭</h3><p>X-Frame-Options／frame-ancestors 防點擊劫持、nosniff、HSTS、Referrer-Policy、跨來源隔離（COOP／COEP／CORP），Permissions-Policy 只開放本站定位。</p></div>
-      <div><span class="mono t-green">No 3rd party</span><h3>不依賴外部資源</h3><p>字型改為自架（@fontsource），函式庫全部由本站提供；唯一的外部資源是地圖底圖圖片，且只允許 CARTO 四個網域。</p></div>
+      <div><span class="mono t-green">No 3rd party</span><h3>不依賴外部資源</h3><p>字型改為自架（@fontsource），函式庫全部由本站提供；唯一的外部資源是地圖底圖圖片，且只允許 OpenStreetMap 圖磚網域。</p></div>
       <div><span class="mono t-green">API</span><h3>輸入驗證與速率限制</h3><p>所有寫入 API 由伺服器驗證欄位與長度、JSON 上限 20 KB、honeypot 防機器人；寫入每分鐘 60 次、讀取 600 次上限；API 回應不快取。</p></div>
       <div><span class="mono t-green">Privacy</span><h3>不收集個資</h3><p>問卷不記名；流量統計只用瀏覽器端隨機產生的工作階段代碼，不記錄 IP、User-Agent、姓名或車牌。</p></div>
       <div><span class="mono t-green">Integrity</span><h3>事件白名單</h3><p>流量 API 只接受固定的事件類型與格式，其他一律丟棄，避免假資料灌進成效儀表板；寫入另有速率限制。</p></div>
@@ -137,7 +137,7 @@
     <div class="disclaimer" data-stagger>
       <div><span class="mono t-red">Data</span><h3>示意資料</h3><p>熱點與 A–E 停車場取自企劃書圖 1，座標為近似值，待現勘校正。剩餘車位在串接交通部 TDX 前為依時段模擬的數值，頁面皆有標示。</p></div>
       <div><span class="mono t-red">Rules</span><h3>法規依據</h3><p>標線與禁停規定參考《道路交通標誌標線號誌設置規則》與《道路交通安全規則》第 111、112 條。實際罰鍰請以最新《道路交通管理處罰條例》為準。</p></div>
-      <div><span class="mono t-red">Credits</span><h3>開源與字型</h3><p>底圖 © OpenStreetMap contributors © CARTO。字型 Noto Sans TC、Bebas Neue、JetBrains Mono（Google Fonts）。Three.js、Leaflet、Vue、GSAP、Lenis 皆為開源專案。</p></div>
+      <div><span class="mono t-red">Credits</span><h3>開源與字型</h3><p>底圖 © OpenStreetMap 貢獻者（OSM 標準圖磚）。字型 Noto Sans TC、Bebas Neue、JetBrains Mono（Google Fonts）。Three.js、Leaflet、Vue、GSAP、Lenis 皆為開源專案。</p></div>
     </div>
   </section>
 

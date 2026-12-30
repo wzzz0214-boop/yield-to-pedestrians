@@ -275,3 +275,19 @@ artifact 只能放靜態檔案，沒有 Express 後端；網站裡全部是絕�
 **Solving**
 
 公開前檢查 repo：沒有金鑰或密碼，commit 作者使用 noreply 信箱，<code>.gitignore</code> 排除 <code>node_modules</code>、資料庫檔與設計稿原檔。用 <code>render.yaml</code>（Render Blueprint）定義服務：Node 22、build 指令 <code>npm install &amp;&amp; npm run build</code>（預先編譯 Vue 範本）、啟動指令 <code>npm start</code>、健康檢查 <code>/api/stats</code>。部署前先從乾淨的 git clone 模擬一次安裝、建置與啟動。伺服器啟動時偵測 collection 為空就自動寫入種子資料，所以即使磁碟被清空，網站也一定有資料可以展示；若要永久保存問卷，可以掛 Render Disk。
+
+## 18. 依老師回饋修正：文字分段出現、地圖底圖失效、側欄資訊過多
+
+**階段：** 老師回饋　**標籤：** GSAP ScrollTrigger、Leaflet、OpenStreetMap
+
+**Prompt**
+
+> 老師覺得首頁宣言字太多，希望捲動時一句一句出現；地圖沒有顯示出來，請修正，其他頁面的地圖也一起處理；停車前檢查地圖的側欄字太多，希望滑鼠移到某個點才顯示內容。
+
+**Problem**
+
+宣言原本是一整段逐字亮起，五句話擠在一起不好讀。所有地圖頁都只顯示「API KEY REQUIRED」浮水印：查證後發現 CARTO 從 2026 年 9 月起，免費底圖也必須帶 API 金鑰。改寫宣言時又遇到兩個問題：GSAP 的 snap 會依捲動速度推算目標，快速捲動會一次跳過好幾句，而且搭配 Lenis 平滑捲動時 snap 沒有作用；計數器掛在 ScrollTrigger 的 onUpdate 上，比 scrub 的動畫早更新，畫面已出現三句時還顯示 01。側欄的說明改成浮動提示後，提示框會被側欄的捲動區域裁掉。
+
+**Solving**
+
+宣言拆成五句，用 GSAP ScrollTrigger 的 <code>pin</code> 把畫面固定，時間軸上每句是「短促蹦出（back.out）＋較長停留」，往下捲一次就出現一句，前面的句子變暗保留，最後整段一起亮起；移除 snap，計數器改用時間軸本身的 <code>onUpdate</code>，並以 Playwright 模擬滑鼠滾輪逐步驗證。底圖改用不需要金鑰的 OpenStreetMap 標準圖磚，抽成共用模組 <code>public/js/basemap.js</code> 給四個地圖頁使用，用 CSS <code>filter</code> 轉成深色以配合網站色調；依 OSM 圖磚使用規範標示出處並送出 Referer，CSP 的 img-src 改為只允許 OSM 圖磚網域。側欄只保留標題、模式切換、情境按鈕、狀態與罰單前三名，其餘說明收進「i」提示，滑鼠移上或手機點一下才顯示；滑到前三名時，地圖同步標亮該禁停區並打開說明。提示框改以側欄為定位容器並撐滿側欄寬度，解決被裁切的問題。

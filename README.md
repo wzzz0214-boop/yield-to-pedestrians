@@ -134,4 +134,4 @@ public/data/ai-log.json  AI 使用紀錄資料
 
 ## Credits
 
-底圖 © OpenStreetMap contributors © CARTO。Three.js、Leaflet、Vue、GSAP、Lenis、NeDB（@seald-io/nedb）、Express 皆為開源專案。
+底圖 © OpenStreetMap 貢獻者（OSM 標準圖磚）。Three.js、Leaflet、Vue、GSAP、Lenis、NeDB（@seald-io/nedb）、Express 皆為開源專案。

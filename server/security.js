@@ -13,7 +13,7 @@ const { rateLimit } = require('express-rate-limit');
 
 const PUBLIC = path.join(__dirname, '..', 'public');
 const PROD = process.env.NODE_ENV === 'production';
-const TILE_HOSTS = ['a', 'b', 'c', 'd'].map((s) => `https://${s}.basemaps.cartocdn.com`);
+const TILE_HOSTS = ['https://tile.openstreetmap.org']; // 地圖底圖（OpenStreetMap，不需金鑰）
 
 // 掃描所有頁面的 <script type="importmap">，計算 CSP 雜湊
 function importmapHashes() {

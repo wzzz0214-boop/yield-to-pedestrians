@@ -1,11 +1,10 @@
 import { render } from './tpl/parking.js';
 import { createApp, ref, computed, watch, onMounted, nextTick } from 'vue';
 import { gsap, ScrollTrigger, api, countUp, intro, reduced, sfx } from './core.js';
+import { addBasemap } from './basemap.js';
 
 const L = window.L;
 const SCHOOL = [24.1495, 120.684]; // 一中街 × 育才街口
-const TILES = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
-const ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>';
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 createApp({
@@ -56,7 +55,7 @@ createApp({
     function initMap() {
       map = L.map('pmap', { center: SCHOOL, zoom: 17, zoomControl: false, scrollWheelZoom: false });
       L.control.zoom({ position: 'bottomright' }).addTo(map);
-      L.tileLayer(TILES, { attribution: ATTR, subdomains: 'abcd', maxZoom: 20 }).addTo(map);
+      addBasemap(map);
       originMarker = L.marker(SCHOOL, {
         icon: L.divIcon({ className: '', iconSize: [18, 18], iconAnchor: [9, 9], html: '<div style="width:18px;height:18px;border-radius:50%;background:#F4F2EC;box-shadow:0 0 0 6px rgba(244,242,236,.2)"></div>' }),
         title: '起點',

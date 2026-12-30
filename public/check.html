@@ -27,25 +27,23 @@
       <button class="cpanel__toggle mono" @click="collapsed = !collapsed">{{ collapsed ? '展開 ▲' : '收合 ▼' }}</button>
       <div class="cpanel__head">
         <span class="label label--red">§02 — Park Check</span>
-        <h1 class="cpanel__title">停車前<br>檢查地圖</h1>
-        <p class="cpanel__lead">停在禁停區時，系統會問你：<b>確定要在這裡停車嗎？</b>並告訴你這裡已經開了多少張罰單、最近的合法停車場在哪。</p>
+        <h1 class="cpanel__title">停車前<br>檢查地圖 <span class="tip" tabindex="0" aria-label="這是什麼？"><i aria-hidden="true">i</i><span class="tip__pop" role="tooltip">車停進禁停區時，系統會問你：<b>確定要在這裡停車嗎？</b>並告訴你這裡開過多少張罰單、最近的合法停車場在哪。</span></span></h1>
       </div>
 
       <div class="modes" role="tablist" aria-label="定位方式">
-        <button class="mode" :class="{ 'is-on': mode === 'demo' }" role="tab" :aria-selected="mode === 'demo'" @click="setMode('demo')"><b>示範模式</b><span>拖曳車子模擬停車</span></button>
-        <button class="mode" :class="{ 'is-on': mode === 'live' }" role="tab" :aria-selected="mode === 'live'" @click="setMode('live')"><b>即時定位</b><span>開車到一中商圈時使用</span></button>
+        <button class="mode" :class="{ 'is-on': mode === 'demo' }" role="tab" :aria-selected="mode === 'demo'" @click="setMode('demo')"><b>示範模式</b><span>拖曳車子</span></button>
+        <button class="mode" :class="{ 'is-on': mode === 'live' }" role="tab" :aria-selected="mode === 'live'" @click="setMode('live')"><b>即時定位</b><span>到現場使用</span></button>
       </div>
 
       <div v-if="mode === 'demo'" class="scenarios">
-        <span class="mono t-dim">快速情境</span>
+        <span class="mono t-dim sub">快速情境 <span class="tip" tabindex="0" aria-label="操作說明"><i aria-hidden="true">i</i><span class="tip__pop" role="tooltip">點一個情境，車子會自動開過去停好。<br>也可以直接拖曳地圖上的 🚗，放開後停留 3 秒即視為停車。</span></span></span>
         <div class="filters">
           <button v-for="s in scenarios" :key="s.code" class="chip" @click="jump(s)">{{ s.label }}</button>
         </div>
-        <p class="hint">也可以直接拖曳地圖上的 <b>🚗</b>，放開後停留 3 秒即視為停車。</p>
       </div>
       <div v-else class="scenarios">
         <p class="hint" v-if="geoErr">{{ geoErr }}</p>
-        <p class="hint" v-else>定位中的車輛若在禁停區內停留約 20 秒（幾乎沒有移動），就會跳出提醒。網頁需保持開啟。</p>
+        <span v-else class="mono t-dim sub">即時定位中 <span class="tip" tabindex="0" aria-label="運作方式"><i aria-hidden="true">i</i><span class="tip__pop" role="tooltip">車輛在禁停區內停留約 20 秒（幾乎沒有移動），就會跳出提醒。網頁需保持開啟。</span></span></span>
       </div>
 
       <div class="status" :class="'is-' + status.level" aria-live="polite">
@@ -54,14 +52,14 @@
       </div>
 
       <div class="ztop">
-        <div class="ztop__head"><span class="mono t-dim">罰單最多的禁停區</span><span class="tag tag--yellow">示意數據</span></div>
-        <button v-for="z in topZones" :key="z.code" class="zrow" @click="focusZone(z)">
-          <span class="zrow__type" :class="'t-' + z.type">{{ typeName[z.type] }}</span>
+        <div class="ztop__head"><span class="mono t-dim sub">罰單最多 <span class="tip" tabindex="0" aria-label="資料說明"><i aria-hidden="true">i</i><span class="tip__pop" role="tooltip">禁停範圍是依現場標線推估的示意範圍；罰單數為<b>示意數據</b>，提案通過後改接臺中市政府交通局的舉發統計。實際規定以現場標線、標誌為準。</span></span></span><span class="tag tag--yellow">示意數據</span></div>
+        <button v-for="z in topZones" :key="z.code" class="zrow" @click="focusZone(z)" @mouseenter="peekZone(z)" @mouseleave="unpeekZone(z)" @focus="peekZone(z)" @blur="unpeekZone(z)">
           <span class="zrow__name">{{ z.name }}</span>
           <span class="zrow__n"><b>{{ z.tickets30d }}</b><small>張／30 天</small></span>
+          <span class="zrow__more">{{ z.rule }}・近一年 {{ z.ticketsYear }} 張</span>
         </button>
+        <p class="hint hint--map">滑鼠移到地圖上的紅色區域，看每一處的規定與罰單數。</p>
       </div>
-      <p class="cpanel__fine mono">禁停範圍為依現場標線推估的示意範圍；罰單數為示意數據，提案通過後改接臺中市政府交通局舉發統計。實際規定以現場標線、標誌為準。</p>
     </aside>
 
     <!-- 停車警示 -->

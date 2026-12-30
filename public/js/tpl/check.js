@@ -24,46 +24,47 @@ const _hoisted_8 = {
 }
 const _hoisted_9 = {
   key: 1,
-  class: "hint"
+  class: "mono t-dim sub"
 }
 const _hoisted_10 = { class: "ztop" }
-const _hoisted_11 = ["onClick"]
+const _hoisted_11 = ["onClick", "onMouseenter", "onMouseleave", "onFocus", "onBlur"]
 const _hoisted_12 = { class: "zrow__name" }
 const _hoisted_13 = { class: "zrow__n" }
-const _hoisted_14 = {
+const _hoisted_14 = { class: "zrow__more" }
+const _hoisted_15 = {
   key: 0,
   class: "warn",
   role: "alertdialog",
   "aria-labelledby": "warnTitle"
 }
-const _hoisted_15 = { class: "warn__card" }
-const _hoisted_16 = { key: 0 }
-const _hoisted_17 = { class: "warn__zone" }
-const _hoisted_18 = { class: "tag tag--red" }
-const _hoisted_19 = { class: "warn__stats" }
-const _hoisted_20 = {
+const _hoisted_16 = { class: "warn__card" }
+const _hoisted_17 = { key: 0 }
+const _hoisted_18 = { class: "warn__zone" }
+const _hoisted_19 = { class: "tag tag--red" }
+const _hoisted_20 = { class: "warn__stats" }
+const _hoisted_21 = {
   key: 0,
   class: "warn__lot"
 }
-const _hoisted_21 = { class: "pk__code" }
-const _hoisted_22 = { class: "warn__actions" }
-const _hoisted_23 = { key: 1 }
-const _hoisted_24 = { class: "warn__text t-muted" }
-const _hoisted_25 = { class: "warn__actions" }
-const _hoisted_26 = {
+const _hoisted_22 = { class: "pk__code" }
+const _hoisted_23 = { class: "warn__actions" }
+const _hoisted_24 = { key: 1 }
+const _hoisted_25 = { class: "warn__text t-muted" }
+const _hoisted_26 = { class: "warn__actions" }
+const _hoisted_27 = {
   key: 1,
   class: "navcard"
 }
-const _hoisted_27 = { class: "t-muted" }
-const _hoisted_28 = ["href"]
-const _hoisted_29 = {
+const _hoisted_28 = { class: "t-muted" }
+const _hoisted_29 = ["href"]
+const _hoisted_30 = {
   key: 2,
   class: "filmpop",
   role: "dialog",
   "aria-label": "情境同理短影音"
 }
-const _hoisted_30 = { class: "filmpop__card" }
-const _hoisted_31 = {
+const _hoisted_31 = { class: "filmpop__card" }
+const _hoisted_32 = {
   class: "filmpop__player",
   ref: "filmEl"
 }
@@ -78,17 +79,27 @@ export function render(_ctx, _cache) {
         class: "cpanel__toggle mono",
         onClick: _cache[0] || (_cache[0] = $event => (_ctx.collapsed = !_ctx.collapsed))
       }, _toDisplayString(_ctx.collapsed ? '展開 ▲' : '收合 ▼'), 1 /* TEXT */),
-      _cache[19] || (_cache[19] = _createElementVNode("div", { class: "cpanel__head" }, [
+      _cache[20] || (_cache[20] = _createElementVNode("div", { class: "cpanel__head" }, [
         _createElementVNode("span", { class: "label label--red" }, "§02 — Park Check"),
         _createElementVNode("h1", { class: "cpanel__title" }, [
           _createTextVNode("停車前"),
           _createElementVNode("br"),
-          _createTextVNode("檢查地圖")
-        ]),
-        _createElementVNode("p", { class: "cpanel__lead" }, [
-          _createTextVNode("停在禁停區時，系統會問你："),
-          _createElementVNode("b", null, "確定要在這裡停車嗎？"),
-          _createTextVNode("並告訴你這裡已經開了多少張罰單、最近的合法停車場在哪。")
+          _createTextVNode("檢查地圖 "),
+          _createElementVNode("span", {
+            class: "tip",
+            tabindex: "0",
+            "aria-label": "這是什麼？"
+          }, [
+            _createElementVNode("i", { "aria-hidden": "true" }, "i"),
+            _createElementVNode("span", {
+              class: "tip__pop",
+              role: "tooltip"
+            }, [
+              _createTextVNode("車停進禁停區時，系統會問你："),
+              _createElementVNode("b", null, "確定要在這裡停車嗎？"),
+              _createTextVNode("並告訴你這裡開過多少張罰單、最近的合法停車場在哪。")
+            ])
+          ])
         ])
       ], -1 /* CACHED */)),
       _createElementVNode("div", _hoisted_1, [
@@ -99,7 +110,7 @@ export function render(_ctx, _cache) {
           onClick: _cache[1] || (_cache[1] = $event => (_ctx.setMode('demo')))
         }, [...(_cache[12] || (_cache[12] = [
           _createElementVNode("b", null, "示範模式", -1 /* CACHED */),
-          _createElementVNode("span", null, "拖曳車子模擬停車", -1 /* CACHED */)
+          _createElementVNode("span", null, "拖曳車子", -1 /* CACHED */)
         ]))], 10 /* CLASS, PROPS */, _hoisted_2),
         _createElementVNode("button", {
           class: _normalizeClass(["mode", { 'is-on': _ctx.mode === 'live' }]),
@@ -108,12 +119,29 @@ export function render(_ctx, _cache) {
           onClick: _cache[2] || (_cache[2] = $event => (_ctx.setMode('live')))
         }, [...(_cache[13] || (_cache[13] = [
           _createElementVNode("b", null, "即時定位", -1 /* CACHED */),
-          _createElementVNode("span", null, "開車到一中商圈時使用", -1 /* CACHED */)
+          _createElementVNode("span", null, "到現場使用", -1 /* CACHED */)
         ]))], 10 /* CLASS, PROPS */, _hoisted_3)
       ]),
       (_ctx.mode === 'demo')
         ? (_openBlock(), _createElementBlock("div", _hoisted_4, [
-            _cache[14] || (_cache[14] = _createElementVNode("span", { class: "mono t-dim" }, "快速情境", -1 /* CACHED */)),
+            _cache[14] || (_cache[14] = _createElementVNode("span", { class: "mono t-dim sub" }, [
+              _createTextVNode("快速情境 "),
+              _createElementVNode("span", {
+                class: "tip",
+                tabindex: "0",
+                "aria-label": "操作說明"
+              }, [
+                _createElementVNode("i", { "aria-hidden": "true" }, "i"),
+                _createElementVNode("span", {
+                  class: "tip__pop",
+                  role: "tooltip"
+                }, [
+                  _createTextVNode("點一個情境，車子會自動開過去停好。"),
+                  _createElementVNode("br"),
+                  _createTextVNode("也可以直接拖曳地圖上的 🚗，放開後停留 3 秒即視為停車。")
+                ])
+              ])
+            ], -1 /* CACHED */)),
             _createElementVNode("div", _hoisted_5, [
               (_openBlock(true), _createElementBlock(_Fragment, null, _renderList(_ctx.scenarios, (s) => {
                 return (_openBlock(), _createElementBlock("button", {
@@ -122,17 +150,25 @@ export function render(_ctx, _cache) {
                   onClick: $event => (_ctx.jump(s))
                 }, _toDisplayString(s.label), 9 /* TEXT, PROPS */, _hoisted_6))
               }), 128 /* KEYED_FRAGMENT */))
-            ]),
-            _cache[15] || (_cache[15] = _createElementVNode("p", { class: "hint" }, [
-              _createTextVNode("也可以直接拖曳地圖上的 "),
-              _createElementVNode("b", null, "🚗"),
-              _createTextVNode("，放開後停留 3 秒即視為停車。")
-            ], -1 /* CACHED */))
+            ])
           ]))
         : (_openBlock(), _createElementBlock("div", _hoisted_7, [
             (_ctx.geoErr)
               ? (_openBlock(), _createElementBlock("p", _hoisted_8, _toDisplayString(_ctx.geoErr), 1 /* TEXT */))
-              : (_openBlock(), _createElementBlock("p", _hoisted_9, "定位中的車輛若在禁停區內停留約 20 秒（幾乎沒有移動），就會跳出提醒。網頁需保持開啟。"))
+              : (_openBlock(), _createElementBlock("span", _hoisted_9, [...(_cache[15] || (_cache[15] = [
+                  _createTextVNode("即時定位中 ", -1 /* CACHED */),
+                  _createElementVNode("span", {
+                    class: "tip",
+                    tabindex: "0",
+                    "aria-label": "運作方式"
+                  }, [
+                    _createElementVNode("i", { "aria-hidden": "true" }, "i"),
+                    _createElementVNode("span", {
+                      class: "tip__pop",
+                      role: "tooltip"
+                    }, "車輛在禁停區內停留約 20 秒（幾乎沒有移動），就會跳出提醒。網頁需保持開啟。")
+                  ], -1 /* CACHED */)
+                ]))]))
           ])),
       _createElementVNode("div", {
         class: _normalizeClass(["status", 'is-' + _ctx.status.level]),
@@ -146,33 +182,52 @@ export function render(_ctx, _cache) {
       ], 2 /* CLASS */),
       _createElementVNode("div", _hoisted_10, [
         _cache[18] || (_cache[18] = _createElementVNode("div", { class: "ztop__head" }, [
-          _createElementVNode("span", { class: "mono t-dim" }, "罰單最多的禁停區"),
+          _createElementVNode("span", { class: "mono t-dim sub" }, [
+            _createTextVNode("罰單最多 "),
+            _createElementVNode("span", {
+              class: "tip",
+              tabindex: "0",
+              "aria-label": "資料說明"
+            }, [
+              _createElementVNode("i", { "aria-hidden": "true" }, "i"),
+              _createElementVNode("span", {
+                class: "tip__pop",
+                role: "tooltip"
+              }, [
+                _createTextVNode("禁停範圍是依現場標線推估的示意範圍；罰單數為"),
+                _createElementVNode("b", null, "示意數據"),
+                _createTextVNode("，提案通過後改接臺中市政府交通局的舉發統計。實際規定以現場標線、標誌為準。")
+              ])
+            ])
+          ]),
           _createElementVNode("span", { class: "tag tag--yellow" }, "示意數據")
         ], -1 /* CACHED */)),
         (_openBlock(true), _createElementBlock(_Fragment, null, _renderList(_ctx.topZones, (z) => {
           return (_openBlock(), _createElementBlock("button", {
             key: z.code,
             class: "zrow",
-            onClick: $event => (_ctx.focusZone(z))
+            onClick: $event => (_ctx.focusZone(z)),
+            onMouseenter: $event => (_ctx.peekZone(z)),
+            onMouseleave: $event => (_ctx.unpeekZone(z)),
+            onFocus: $event => (_ctx.peekZone(z)),
+            onBlur: $event => (_ctx.unpeekZone(z))
           }, [
-            _createElementVNode("span", {
-              class: _normalizeClass(["zrow__type", 't-' + z.type])
-            }, _toDisplayString(_ctx.typeName[z.type]), 3 /* TEXT, CLASS */),
             _createElementVNode("span", _hoisted_12, _toDisplayString(z.name), 1 /* TEXT */),
             _createElementVNode("span", _hoisted_13, [
               _createElementVNode("b", null, _toDisplayString(z.tickets30d), 1 /* TEXT */),
               _cache[17] || (_cache[17] = _createElementVNode("small", null, "張／30 天", -1 /* CACHED */))
-            ])
-          ], 8 /* PROPS */, _hoisted_11))
-        }), 128 /* KEYED_FRAGMENT */))
-      ]),
-      _cache[20] || (_cache[20] = _createElementVNode("p", { class: "cpanel__fine mono" }, "禁停範圍為依現場標線推估的示意範圍；罰單數為示意數據，提案通過後改接臺中市政府交通局舉發統計。實際規定以現場標線、標誌為準。", -1 /* CACHED */))
+            ]),
+            _createElementVNode("span", _hoisted_14, _toDisplayString(z.rule) + "・近一年 " + _toDisplayString(z.ticketsYear) + " 張", 1 /* TEXT */)
+          ], 40 /* PROPS, NEED_HYDRATION */, _hoisted_11))
+        }), 128 /* KEYED_FRAGMENT */)),
+        _cache[19] || (_cache[19] = _createElementVNode("p", { class: "hint hint--map" }, "滑鼠移到地圖上的紅色區域，看每一處的規定與罰單數。", -1 /* CACHED */))
+      ])
     ], 2 /* CLASS */),
     (_ctx.warn)
-      ? (_openBlock(), _createElementBlock("div", _hoisted_14, [
-          _createElementVNode("div", _hoisted_15, [
+      ? (_openBlock(), _createElementBlock("div", _hoisted_15, [
+          _createElementVNode("div", _hoisted_16, [
             (_ctx.warnStep === 1)
-              ? (_openBlock(), _createElementBlock("div", _hoisted_16, [
+              ? (_openBlock(), _createElementBlock("div", _hoisted_17, [
                   _cache[24] || (_cache[24] = _createElementVNode("div", { class: "warn__top" }, [
                     _createElementVNode("span", {
                       class: "warn__icon",
@@ -181,11 +236,11 @@ export function render(_ctx, _cache) {
                     _createElementVNode("span", { class: "mono" }, "偵測到你停在禁停區")
                   ], -1 /* CACHED */)),
                   _cache[25] || (_cache[25] = _createElementVNode("h2", { id: "warnTitle" }, "確定要在這裡停車嗎？", -1 /* CACHED */)),
-                  _createElementVNode("p", _hoisted_17, [
+                  _createElementVNode("p", _hoisted_18, [
                     _createElementVNode("b", null, _toDisplayString(_ctx.warn.zone.name), 1 /* TEXT */),
-                    _createElementVNode("span", _hoisted_18, _toDisplayString(_ctx.warn.zone.rule), 1 /* TEXT */)
+                    _createElementVNode("span", _hoisted_19, _toDisplayString(_ctx.warn.zone.rule), 1 /* TEXT */)
                   ]),
-                  _createElementVNode("div", _hoisted_19, [
+                  _createElementVNode("div", _hoisted_20, [
                     _createElementVNode("div", null, [
                       _createElementVNode("b", null, _toDisplayString(_ctx.warn.zone.tickets30d), 1 /* TEXT */),
                       _cache[21] || (_cache[21] = _createElementVNode("span", null, [
@@ -205,15 +260,15 @@ export function render(_ctx, _cache) {
                   ]),
                   _cache[26] || (_cache[26] = _createElementVNode("p", { class: "warn__sim mono" }, "示意數據・提案通過後由交通局提供", -1 /* CACHED */)),
                   (_ctx.warn.lot)
-                    ? (_openBlock(), _createElementBlock("div", _hoisted_20, [
-                        _createElementVNode("span", _hoisted_21, _toDisplayString(_ctx.warn.lot.code), 1 /* TEXT */),
+                    ? (_openBlock(), _createElementBlock("div", _hoisted_21, [
+                        _createElementVNode("span", _hoisted_22, _toDisplayString(_ctx.warn.lot.code), 1 /* TEXT */),
                         _createElementVNode("div", null, [
                           _createElementVNode("b", null, _toDisplayString(_ctx.warn.lot.name), 1 /* TEXT */),
                           _createElementVNode("span", null, "最近的合法停車場・約 " + _toDisplayString(_ctx.warn.lot.distance) + " m・步行約 " + _toDisplayString(_ctx.warn.lot.walkMin) + " 分", 1 /* TEXT */)
                         ])
                       ]))
                     : _createCommentVNode("v-if", true),
-                  _createElementVNode("div", _hoisted_22, [
+                  _createElementVNode("div", _hoisted_23, [
                     _createElementVNode("button", {
                       class: "btn btn--green btn--block",
                       onClick: _cache[3] || (_cache[3] = (...args) => (_ctx.redirect && _ctx.redirect(...args)))
@@ -231,7 +286,7 @@ export function render(_ctx, _cache) {
                     }, "仍要停在這裡")
                   ])
                 ]))
-              : (_openBlock(), _createElementBlock("div", _hoisted_23, [
+              : (_openBlock(), _createElementBlock("div", _hoisted_24, [
                   _cache[29] || (_cache[29] = _createElementVNode("div", { class: "warn__top" }, [
                     _createElementVNode("span", {
                       class: "warn__icon",
@@ -245,8 +300,8 @@ export function render(_ctx, _cache) {
                     _createElementVNode("b", null, "開單或拖吊"),
                     _createTextVNode("；被拖吊就要到保管場繳費領車，光等候就要 10–15 分鐘。")
                   ], -1 /* CACHED */)),
-                  _createElementVNode("p", _hoisted_24, "多走 " + _toDisplayString(_ctx.warn.lot ? _ctx.warn.lot.walkMin : 2) + " 分鐘到 " + _toDisplayString(_ctx.warn.lot ? _ctx.warn.lot.name : '合法停車場') + "，就不必經歷這些。", 1 /* TEXT */),
-                  _createElementVNode("div", _hoisted_25, [
+                  _createElementVNode("p", _hoisted_25, "多走 " + _toDisplayString(_ctx.warn.lot ? _ctx.warn.lot.walkMin : 2) + " 分鐘到 " + _toDisplayString(_ctx.warn.lot ? _ctx.warn.lot.name : '合法停車場') + "，就不必經歷這些。", 1 /* TEXT */),
+                  _createElementVNode("div", _hoisted_26, [
                     _createElementVNode("button", {
                       class: "btn btn--green btn--block",
                       onClick: _cache[6] || (_cache[6] = (...args) => (_ctx.redirect && _ctx.redirect(...args)))
@@ -268,11 +323,11 @@ export function render(_ctx, _cache) {
         ]))
       : _createCommentVNode("v-if", true),
     (_ctx.route)
-      ? (_openBlock(), _createElementBlock("div", _hoisted_26, [
+      ? (_openBlock(), _createElementBlock("div", _hoisted_27, [
           _createElementVNode("div", null, [
             _cache[32] || (_cache[32] = _createElementVNode("span", { class: "mono t-green" }, "前往合法停車場", -1 /* CACHED */)),
             _createElementVNode("b", null, _toDisplayString(_ctx.route.lot.code) + "・" + _toDisplayString(_ctx.route.lot.name), 1 /* TEXT */),
-            _createElementVNode("span", _hoisted_27, "約 " + _toDisplayString(_ctx.route.lot.distance) + " m・步行約 " + _toDisplayString(_ctx.route.lot.walkMin) + " 分（虛線為直線示意）", 1 /* TEXT */)
+            _createElementVNode("span", _hoisted_28, "約 " + _toDisplayString(_ctx.route.lot.distance) + " m・步行約 " + _toDisplayString(_ctx.route.lot.walkMin) + " 分（虛線為直線示意）", 1 /* TEXT */)
           ]),
           _createElementVNode("a", {
             class: "btn btn--green",
@@ -283,7 +338,7 @@ export function render(_ctx, _cache) {
           }, [...(_cache[33] || (_cache[33] = [
             _createTextVNode("Google Maps 導航 ", -1 /* CACHED */),
             _createElementVNode("span", { class: "arr" }, "↗", -1 /* CACHED */)
-          ]))], 8 /* PROPS */, _hoisted_28),
+          ]))], 8 /* PROPS */, _hoisted_29),
           _createElementVNode("button", {
             class: "navcard__x",
             "aria-label": "關閉",
@@ -292,15 +347,15 @@ export function render(_ctx, _cache) {
         ]))
       : _createCommentVNode("v-if", true),
     (_ctx.filmOpen)
-      ? (_openBlock(), _createElementBlock("div", _hoisted_29, [
-          _createElementVNode("div", _hoisted_30, [
+      ? (_openBlock(), _createElementBlock("div", _hoisted_30, [
+          _createElementVNode("div", _hoisted_31, [
             _createElementVNode("button", {
               class: "filmpop__x",
               "aria-label": "關閉",
               onClick: _cache[10] || (_cache[10] = (...args) => (_ctx.closeFilm && _ctx.closeFilm(...args)))
             }, "✕"),
             _cache[35] || (_cache[35] = _createElementVNode("span", { class: "mono t-red" }, "為什麼不能停這裡", -1 /* CACHED */)),
-            _createElementVNode("div", _hoisted_31, null, 512 /* NEED_PATCH */),
+            _createElementVNode("div", _hoisted_32, null, 512 /* NEED_PATCH */),
             _createElementVNode("button", {
               class: "btn btn--green btn--block",
               onClick: _cache[11] || (_cache[11] = $event => {_ctx.closeFilm(); _ctx.redirect()})

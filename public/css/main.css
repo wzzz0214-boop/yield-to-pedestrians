@@ -447,3 +447,7 @@ input, select, textarea { font: inherit; color: inherit; }
   *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
   .grain { animation: none; }
 }
+
+/* 地圖底圖：OSM 標準圖磚轉深色（只套在圖磚層，紅綠標記不受影響） */
+.map-dark .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) grayscale(.85) brightness(.68) contrast(.95); }
+.map-dark.leaflet-container { background: #1b1e22; }

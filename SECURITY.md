@@ -34,7 +34,7 @@
 | Vue 預先編譯 | 範本編譯成 render 函式，瀏覽器只載入 Vue runtime，不需 `unsafe-eval` | `scripts/build-templates.js` |
 | 安全標頭 | helmet：X-Frame-Options DENY、frame-ancestors 'none'、nosniff、HSTS、Referrer-Policy、COOP／COEP／CORP | `server/security.js` |
 | Permissions-Policy | 只允許本站使用定位，關閉相機、麥克風、付款等 | `server/security.js` |
-| 不依賴外部資源 | 字型自架（@fontsource）、函式庫由本站提供；外部只允許 CARTO 底圖圖片 | `public/css/fonts.css` |
+| 不依賴外部資源 | 字型自架（@fontsource）、函式庫由本站提供；外部只允許 OpenStreetMap 底圖圖片 | `public/css/fonts.css` |
 | 速率限制 | 寫入 API 每分鐘 60 次、事件 300 次、讀取 600 次 | `server/security.js` |
 | 輸入驗證 | 伺服器端白名單驗證、長度限制、JSON 上限 20 KB、honeypot | `server/api.js` |
 | 事件白名單 | 流量 API 只接受固定事件類型與格式，避免假資料灌進儀表板 | `server/api.js` |

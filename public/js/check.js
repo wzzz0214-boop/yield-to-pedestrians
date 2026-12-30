@@ -7,11 +7,10 @@ import { createApp, ref, reactive, computed, onMounted, nextTick } from 'vue';
 import { api, sfx } from './core.js';
 import { track } from './track.js';
 import { createPlayer } from './vplayer.js';
+import { addBasemap } from './basemap.js';
 
 const L = window.L;
 const CENTER = [24.1495, 120.684];
-const TILES = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
-const ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>';
 const DEMO_DWELL = 3;   // 示範模式：放開後停留秒數
 const LIVE_DWELL = 20;  // 即時定位：停留秒數
 const LIVE_MOVE = 12;   // 即時定位：移動超過幾公尺視為還在開
@@ -61,7 +60,7 @@ createApp({
     const geoErr = ref('');
     let map; let car; let routeLine; let zoneLayers = new Map(); let dwellTimer = null; let watchId = null; let liveAnchor = null; let player = null;
 
-    const topZones = computed(() => [...zones.value].sort((a, b) => b.tickets30d - a.tickets30d).slice(0, 5));
+    const topZones = computed(() => [...zones.value].sort((a, b) => b.tickets30d - a.tickets30d).slice(0, 3));
     const scenarios = computed(() => [
       { code: 'Z-01', label: '停在路口紅線轉角' },
       { code: 'Z-06', label: '停在標線型人行道' },
@@ -74,7 +73,7 @@ createApp({
     function initMap() {
       map = L.map('checkmap', { center: CENTER, zoom: 18, zoomControl: false });
       L.control.zoom({ position: 'bottomright' }).addTo(map);
-      L.tileLayer(TILES, { attribution: ATTR, subdomains: 'abcd', maxZoom: 21, maxNativeZoom: 20 }).addTo(map);
+      addBasemap(map, { maxZoom: 21 });
       car = L.marker([24.14925, 120.68445], {
         draggable: true, autoPan: true, title: '你的車', zIndexOffset: 1000,
         icon: L.divIcon({ className: '', iconSize: [44, 44], iconAnchor: [22, 22], html: '<div class="carpin"><span>🚗</span></div>' }),
@@ -140,6 +139,9 @@ createApp({
       setStatus('moving', '停車中…', '');
       startDwell(DEMO_DWELL);
     }
+    // 滑過側欄的禁停區：地圖上同步標亮並顯示說明
+    function peekZone(z) { const l = zoneLayers.get(z.code); if (!l) return; l.setStyle({ weight: 3, color: '#FFFFFF' }); l.openTooltip(anchorOf(z)); }
+    function unpeekZone(z) { const l = zoneLayers.get(z.code); if (!l) return; l.setStyle({ weight: 1.5, color: '#D7263D' }); l.closeTooltip(); }
     function focusZone(z) { map.flyTo(anchorOf(z), 19, { duration: 0.8 }); zoneLayers.get(z.code)?.openTooltip(anchorOf(z)); }
 
     /* ---------- 警示後的選擇 ---------- */
@@ -207,6 +209,6 @@ createApp({
       if (window.innerWidth < 760) collapsed.value = true;
     });
 
-    return { zones, topZones, typeName: TYPE, mode, collapsed, status, warn, warnStep, route, filmOpen, filmEl, geoErr, scenarios, setMode, jump, focusZone, redirect, clearRoute, insist, openFilm, closeFilm, navUrl, trackNav };
+    return { zones, topZones, typeName: TYPE, mode, collapsed, status, warn, warnStep, route, filmOpen, filmEl, geoErr, scenarios, setMode, jump, focusZone, peekZone, unpeekZone, redirect, clearRoute, insist, openFilm, closeFilm, navUrl, trackNav };
   },
 }).mount('#app');

@@ -4,6 +4,7 @@ import { api, sfx } from './core.js';
 import { track as send } from './track.js';
 import { createPlayer } from './vplayer.js';
 import { FILMS } from './films.js';
+import { addBasemap } from './basemap.js';
 
 const L = window.L;
 const qs = new URLSearchParams(location.search);
@@ -15,7 +16,6 @@ const INTRO = {
   tow: { h: '等候領車的空檔，<br>花 30 秒看看行人視角', p: '保管場領車平均要等 10–15 分鐘，剛好看完一支短片。看不看都不影響繳費領車。' },
   ticket: { h: '繳費已完成。<br>花 30 秒看看行人視角？', p: '你的違規地點在一中商圈。這支短片讓你從行人的眼睛看一次那個路口，看不看都可以。' },
 }[src] || { h: '花 30 秒看看行人視角，<br>一起守護一中街步行安全', p: '以「情境同理短影音」換位思考，看完再幫你找最近的合法車位。' };
-const TILES = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
 
 createApp({
   render,
@@ -64,7 +64,7 @@ createApp({
       track('parking_view');
       await nextTick();
       map = L.map('scanmap', { zoomControl: false, attributionControl: true, scrollWheelZoom: false }).setView([24.1495, 120.684], 16);
-      L.tileLayer(TILES, { subdomains: 'abcd', maxZoom: 20, attribution: '&copy; OpenStreetMap &copy; CARTO' }).addTo(map);
+      addBasemap(map);
       me = L.marker([24.1495, 120.684], { icon: L.divIcon({ className: '', iconSize: [16, 16], iconAnchor: [8, 8], html: '<div class="me-dot"></div>' }) }).addTo(map);
       // 允許時用目前位置排序
       navigator.geolocation?.getCurrentPosition((pos) => {

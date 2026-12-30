@@ -57,7 +57,6 @@ walkFiles(OUT, (file) => {
   let s = fs.readFileSync(file, 'utf8');
   if (ext === '.js' || ext === '.html') s = toCdn(s);
   if (ext === '.js') {
-    s = s.replace(/L\.tileLayer\(TILES/g, 'L.layerGroup([]) || L.tileLayer(TILES'); // artifact 不能載入外部圖片：不載底圖
     s = s.replace(/(from\s*|import\s*)(['"])\/vendor\//g, '$1$2../vendor/').replace(/(from\s*|import\s*)(['"])\/js\//g, '$1$2./');
     s = fixStrings(s);
   } else if (ext === '.html') {
@@ -99,6 +98,9 @@ let about = fs.readFileSync(aboutPath, 'utf8');
 about = about.replace(/<div class="zap__links">[\s\S]*?<\/div>/, '<p class="zap__links mono t-dim" style="text-transform:none;letter-spacing:.02em">完整 ZAP 掃描報告（HTML，強化前／後）放在專案的 security/ 資料夾；這個預覽版只顯示摘要。</p>');
 if (!about.includes('這個預覽版只顯示摘要')) throw new Error('about.html 報告連結改寫失敗');
 fs.writeFileSync(aboutPath, about);
+
+/* 6b. artifact 不能載入外部圖片：底圖改成不載入（只保留格線背景） */
+fs.writeFileSync(path.join(OUT, 'js/basemap.js'), "// artifact 版：不能載入外部圖片，不載入底圖\nexport const ATTR = '';\nexport function addBasemap(map) { map.getContainer().classList.add('map-dark'); return null; }\n");
 
 /* 6. 地圖沒有底圖時的格線背景 */
 fs.appendFileSync(path.join(OUT, 'css/main.css'), '\n/* artifact：街道底圖無法載入，改用格線背景 */\n.leaflet-container{background:#15181c linear-gradient(rgba(244,242,236,.05) 1px,transparent 1px) 0 0/40px 40px,#15181c linear-gradient(90deg,rgba(244,242,236,.05) 1px,transparent 1px) 0 0/40px 40px!important}\n');
