@@ -63,12 +63,12 @@ createApp({
       step.value = 3;
       track('parking_view');
       await nextTick();
-      map = L.map('scanmap', { zoomControl: false, attributionControl: true, scrollWheelZoom: false }).setView([24.1495, 120.684], 16);
+      map = L.map('scanmap', { zoomControl: false, attributionControl: true, scrollWheelZoom: false }).setView([24.14954, 120.685141], 16);
       addBasemap(map);
-      me = L.marker([24.1495, 120.684], { icon: L.divIcon({ className: '', iconSize: [16, 16], iconAnchor: [8, 8], html: '<div class="me-dot"></div>' }) }).addTo(map);
+      me = L.marker([24.14954, 120.685141], { icon: L.divIcon({ className: '', iconSize: [16, 16], iconAnchor: [8, 8], html: '<div class="me-dot"></div>' }) }).addTo(map);
       // 允許時用目前位置排序
       navigator.geolocation?.getCurrentPosition((pos) => {
-        const d = Math.hypot(pos.coords.latitude - 24.1495, pos.coords.longitude - 120.684);
+        const d = Math.hypot(pos.coords.latitude - 24.14954, pos.coords.longitude - 120.685141);
         if (d < 0.02) { origin = [pos.coords.latitude, pos.coords.longitude]; me.setLatLng(origin); load(); }
       }, () => {}, { timeout: 6000 });
       load();

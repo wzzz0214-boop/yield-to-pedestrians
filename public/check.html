@@ -38,7 +38,7 @@
       <div v-if="mode === 'demo'" class="scenarios">
         <span class="mono t-dim sub">快速情境 <span class="tip" tabindex="0" aria-label="操作說明"><i aria-hidden="true">i</i><span class="tip__pop" role="tooltip">點一個情境，車子會自動開過去停好。<br>也可以直接拖曳地圖上的 🚗，放開後停留 3 秒即視為停車。</span></span></span>
         <div class="filters">
-          <button v-for="s in scenarios" :key="s.code" class="chip" @click="jump(s)">{{ s.label }}</button>
+          <button v-for="s in scenarios" :key="s.label" class="chip" @click="jump(s)">{{ s.label }}</button>
         </div>
       </div>
       <div v-else class="scenarios">
@@ -61,6 +61,15 @@
         <p class="hint hint--map">滑鼠移到地圖上的紅色區域，看每一處的規定與罰單數。</p>
       </div>
     </aside>
+
+    <!-- 圖例 -->
+    <div class="zlegend mono" aria-label="禁停區圖例">
+      <span><i style="background:#D7263D"></i>紅線・路口・人行道</span>
+      <span><i style="background:#E8B30B"></i>雙黃線・公車站</span>
+      <span><i style="background:#F4F2EC"></i>斑馬線</span>
+      <span><i style="background:#FF7A45"></i>消防栓</span>
+      <small>位置：OpenStreetMap｜罰單數：示意</small>
+    </div>
 
     <!-- 停車警示 -->
     <div class="warn" v-if="warn" role="alertdialog" aria-labelledby="warnTitle">

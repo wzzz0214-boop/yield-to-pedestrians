@@ -5,7 +5,7 @@
 // - 問卷、事件、回報、現勘紀錄：存到 artifact 共享資料庫（db capability），
 //   沒登入或沒有寫入權限時，退回只存在這個瀏覽器（localStorage）
 // =========================================================================
-const CENTER = { lat: 24.1495, lng: 120.684 };
+const CENTER = { lat: 24.14954, lng: 120.685141 };
 const SOURCES = ['tow', 'hotspot', 'lot', 'ticket', 'web'];
 const ROLES = ['被拖吊領車', '準備停車的駕駛', '行人', '店家', '其他'];
 const IMPACTS = ['sightline', 'forcedRoad', 'cityscape', 'none'];
@@ -129,7 +129,7 @@ const routes = [
     const lat = Number(q.get('lat')); const lng = Number(q.get('lng'));
     const origin = Number.isFinite(lat) && Number.isFinite(lng) && lat && lng ? { lat, lng } : CENTER;
     const { parkingLots } = await loadSeed();
-    const rows = parkingLots.map((r) => { const d = distanceM(origin, r); return { ...r, ...simulate(r), distance: d, walkMin: Math.max(1, Math.round(d / 70)) }; });
+    const rows = parkingLots.map((r) => { const d = distanceM(origin, r); return { ...r, ...simulate(r), distance: d, walkMin: Math.max(2, Math.round(d / 70)) }; });
     rows.sort(q.get('sort') === 'free' ? (a, c) => (c.carFree + c.scooterFree) - (a.carFree + a.scooterFree) : (a, c) => a.distance - c.distance);
     return { origin, updatedAt: new Date().toISOString(), source: 'simulated', rows };
   }],

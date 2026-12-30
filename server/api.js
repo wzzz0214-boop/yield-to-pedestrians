@@ -6,7 +6,7 @@ const router = express.Router();
 const wrap = (fn) => (req, res, next) => fn(req, res, next).catch(next);
 
 // 企劃書研究範圍圓心：一中街 × 育才街口（近似座標，請依現勘校正）
-const CENTER = { lat: 24.1495, lng: 120.6840 };
+const CENTER = { lat: 24.14954, lng: 120.685141 }; // 一中街 × 育才街口（OpenStreetMap 路口節點）
 const SOURCES = ['tow', 'hotspot', 'lot', 'ticket', 'web']; // 保管場、熱點告示牌、停車場入口、罰單頁、網站
 const toRad = (d) => (d * Math.PI) / 180;
 function distanceM(a, b) {
@@ -84,7 +84,7 @@ router.get('/parking', wrap(async (req, res) => {
   const rows = lots.map((r) => {
     const d = distanceM(origin, r);
     const avail = live[r.tdxId] || simulate(r);
-    return { ...r, ...avail, distance: d, walkMin: Math.max(1, Math.round(d / 70)) };
+    return { ...r, ...avail, distance: d, walkMin: Math.max(2, Math.round(d / 70)) }; // 步行 70 m／分；最少 2 分鐘（過馬路、找入口）
   });
   const sorters = {
     distance: (a, b) => a.distance - b.distance,

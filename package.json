@@ -10,7 +10,8 @@
     "tdx:check": "node scripts/tdx-check.js",
     "build": "node scripts/build-templates.js",
     "zap": "bash scripts/zap-scan.sh",
-    "artifact": "node scripts/build-templates.js && node scripts/build-artifact.js"
+    "artifact": "node scripts/build-templates.js && node scripts/build-artifact.js",
+    "zones": "node scripts/build-zones.js"
   },
   "license": "MIT",
   "dependencies": {

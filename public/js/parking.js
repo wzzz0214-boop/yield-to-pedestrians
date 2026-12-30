@@ -4,7 +4,7 @@ import { gsap, ScrollTrigger, api, countUp, intro, reduced, sfx } from './core.j
 import { addBasemap } from './basemap.js';
 
 const L = window.L;
-const SCHOOL = [24.1495, 120.684]; // 一中街 × 育才街口
+const SCHOOL = [24.14954, 120.685141]; // 一中街 × 育才街口（OpenStreetMap 路口節點）
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 createApp({

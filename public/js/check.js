@@ -10,7 +10,7 @@ import { createPlayer } from './vplayer.js';
 import { addBasemap } from './basemap.js';
 
 const L = window.L;
-const CENTER = [24.1495, 120.684];
+const CENTER = [24.14954, 120.685141]; // 一中街 × 育才街口（OpenStreetMap 路口節點）
 const DEMO_DWELL = 3;   // 示範模式：放開後停留秒數
 const LIVE_DWELL = 20;  // 即時定位：停留秒數
 const LIVE_MOVE = 12;   // 即時定位：移動超過幾公尺視為還在開
@@ -45,7 +45,11 @@ function bufferPolygon(z) {
   }
   return out;
 }
-const anchorOf = (z) => (z.geom.kind === 'circle' ? z.geom.center : (() => { const c = z.geom.coords; const a = c[0]; const b = c[c.length - 1]; return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; })());
+// 線段取中間的節點（沿著道路，不會落在路外）
+const anchorOf = (z) => (z.geom.kind === 'circle' ? z.geom.center : z.geom.coords[Math.floor(z.geom.coords.length / 2)]);
+// 依種類上色：紅線／路口／人行道＝紅、雙黃線／公車站＝黃、斑馬線＝白、消防栓＝橘
+const COLOR = { junction: '#D7263D', redline: '#D7263D', walkway: '#D7263D', yellow2: '#E8B30B', busstop: '#E8B30B', crosswalk: '#F4F2EC', hydrant: '#FF7A45' };
+const ZSTYLE = (z, max) => ({ color: COLOR[z.type] || '#D7263D', weight: 1.5, fillColor: COLOR[z.type] || '#D7263D', fillOpacity: 0.22 + (z.tickets30d / max) * 0.4, opacity: 0.9 });
 
 createApp({
   render,
@@ -62,9 +66,9 @@ createApp({
 
     const topZones = computed(() => [...zones.value].sort((a, b) => b.tickets30d - a.tickets30d).slice(0, 3));
     const scenarios = computed(() => [
-      { code: 'Z-01', label: '停在路口紅線轉角' },
-      { code: 'Z-06', label: '停在標線型人行道' },
-      { code: 'Z-08', label: '太平路並排買飲料' },
+      { find: (z) => z.name.startsWith('一中街 × 育才街'), label: '停在路口紅線轉角' },
+      { find: (z) => z.type === 'walkway', label: '停在標線型人行道' },
+      { find: (z) => z.name.includes('飲料店段'), label: '太平路並排買飲料' },
       { code: 'OK', label: '停在育才街停車場' },
     ]);
     const setStatus = (level, title, text) => Object.assign(status, { level, title, text });
@@ -72,9 +76,10 @@ createApp({
     /* ---------- 地圖 ---------- */
     function initMap() {
       map = L.map('checkmap', { center: CENTER, zoom: 18, zoomControl: false });
+      if (window.innerWidth > 960) map.panBy([-190, 0], { animate: false }); // 桌機左側有側欄：把商圈移到看得見的地方
       L.control.zoom({ position: 'bottomright' }).addTo(map);
       addBasemap(map, { maxZoom: 21 });
-      car = L.marker([24.14925, 120.68445], {
+      car = L.marker([24.14918, 120.68565], { // 一中街 × 育才街口東南側，不在任何禁停區內
         draggable: true, autoPan: true, title: '你的車', zIndexOffset: 1000,
         icon: L.divIcon({ className: '', iconSize: [44, 44], iconAnchor: [22, 22], html: '<div class="carpin"><span>🚗</span></div>' }),
       }).addTo(map);
@@ -85,8 +90,7 @@ createApp({
       zoneLayers.forEach((l) => l.remove()); zoneLayers = new Map();
       const max = Math.max(...zones.value.map((z) => z.tickets30d));
       zones.value.forEach((z) => {
-        const o = 0.25 + (z.tickets30d / max) * 0.45;
-        const style = { color: '#D7263D', weight: 1.5, fillColor: '#D7263D', fillOpacity: o, opacity: 0.9 };
+        const style = ZSTYLE(z, max);
         const layer = z.geom.kind === 'circle' ? L.circle(z.geom.center, { radius: z.geom.radius, ...style }) : L.polygon(bufferPolygon(z), style);
         layer.bindTooltip(`<b>${esc(z.name)}</b><br>${esc(z.rule)}<br>近 30 天 <b>${z.tickets30d}</b> 張罰單（示意）`, { sticky: true, className: 'ztip' });
         layer.addTo(map); zoneLayers.set(z.code, layer);
@@ -126,7 +130,7 @@ createApp({
       setStatus('bad', `你停在：${zone.name}`, zone.rule);
       track('check_warn', { src: 'web', film: zone.film });
       zoneLayers.get(zone.code)?.setStyle({ weight: 3, color: '#FFFFFF' });
-      setTimeout(() => zoneLayers.get(zone.code)?.setStyle({ weight: 1.5, color: '#D7263D' }), 2500);
+      setTimeout(() => zoneLayers.get(zone.code)?.setStyle({ weight: 1.5, color: COLOR[zone.type] || '#D7263D' }), 2500);
     }
 
     function jump(s) {
@@ -134,14 +138,14 @@ createApp({
       if (mode.value !== 'demo') setMode('demo');
       let target;
       if (s.code === 'OK') target = [24.14888, 120.68502];
-      else target = anchorOf(zones.value.find((z) => z.code === s.code));
+      else target = anchorOf(zones.value.find(s.find));
       car.setLatLng(target); map.flyTo(target, 19, { duration: 0.8 });
       setStatus('moving', '停車中…', '');
       startDwell(DEMO_DWELL);
     }
     // 滑過側欄的禁停區：地圖上同步標亮並顯示說明
     function peekZone(z) { const l = zoneLayers.get(z.code); if (!l) return; l.setStyle({ weight: 3, color: '#FFFFFF' }); l.openTooltip(anchorOf(z)); }
-    function unpeekZone(z) { const l = zoneLayers.get(z.code); if (!l) return; l.setStyle({ weight: 1.5, color: '#D7263D' }); l.closeTooltip(); }
+    function unpeekZone(z) { const l = zoneLayers.get(z.code); if (!l) return; l.setStyle({ weight: 1.5, color: COLOR[z.type] || '#D7263D' }); l.closeTooltip(); }
     function focusZone(z) { map.flyTo(anchorOf(z), 19, { duration: 0.8 }); zoneLayers.get(z.code)?.openTooltip(anchorOf(z)); }
 
     /* ---------- 警示後的選擇 ---------- */

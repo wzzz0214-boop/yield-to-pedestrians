@@ -307,3 +307,19 @@ artifact 只能放靜態檔案，沒有 Express 後端；網站裡全部是絕�
 **Solving**
 
 Service Worker 改版號（ytp-v2，啟用時刪除舊快取）；只有 /vendor 函式庫維持快取優先，網站自己的 CSS、JS、圖片與頁面改為網路優先、離線才用快取，並以 <code>fetch(request, { cache: 'no-cache' })</code> 略過瀏覽器 HTTP 快取。伺服器對網站檔案改送 <code>Cache-Control: no-cache</code>，每次以 ETag 向伺服器確認（沒改就回 304）。註冊時加上 <code>updateViaCache: 'none'</code>，偵測到新版 Service Worker 接手（controllerchange）就自動重新整理一次。圖層方面，<code>.check</code> 與 <code>.leaflet-container</code> 加上 <code>isolation: isolate</code> 自成堆疊情境，內部再高的 z-index 都不會蓋過頁首與選單。以 Playwright 持久化瀏覽器設定檔重跑升級情境：舊訪客重新整理一次即換成新版，並用 <code>elementFromPoint</code> 確認選單位於最上層。
+
+## 20. 停車前檢查地圖的禁停區對不上街道：改用 OpenStreetMap 實際資料產生
+
+**階段：** 老師回饋　**標籤：** OpenStreetMap、Node.js、道路交通安全規則
+
+**Prompt**
+
+> Park Check 的禁停區怪怪的，不夠全面。
+
+**Problem**
+
+底圖修好、看得到街道後才發現：原本的 10 個禁停區是用估計的座標手動畫的，和實際道路對不上，例如「一中街 × 育才街口」其實落在約 110 公尺外的三民路口，有些紅線甚至畫進臺科大校園；而且只涵蓋少數幾個點。查詢 OpenStreetMap 時，Overpass API 的連線在建立階段一直被中斷，改用 OSM 官方 API 才取得資料。產生資料時又遇到兩個問題：三民路三段是雙向分隔道路，同一個路口有好幾個交點，被算成兩個路口；示意罰單用固定亂數產生，第三名變成隨機的路口，不是企劃書的熱點。
+
+**Solving**
+
+從 OSM 官方 API（<code>/api/0.6/map</code>）取得一中商圈範圍的資料，只保留需要的道路、路口、斑馬線、公車站、消防栓與停車場，存成 <code>data/osm/yizhong.json</code>，並標示 © OpenStreetMap contributors（ODbL）。寫 <code>scripts/build-zones.js</code>（<code>npm run zones</code>）自動產生禁停區：主要道路的共用節點就是路口（同名路口 60 公尺內合併），依《道路交通安全規則》第 111、112 條畫出路口 10 公尺、行人穿越道 10 公尺、公車站 10 公尺、消防栓 5 公尺的範圍；紅線、雙黃線、標線型人行道依企劃書的三個熱點，沿實際道路的節點畫線（三民路三段取東側北上車道）。結果從 10 處增加到 82 處，地圖依種類上色並加上圖例。示意罰單數依種類設定範圍，讓前三名維持企劃書的三個熱點（58、46、37）。熱點與停車場座標也一起對齊 OSM，從實際路口計算的步行時間（2、5、5、6、8 分鐘）和簡報一致。以 Playwright 截圖確認禁停區與街道重合，並測試四個快速情境的判定結果。

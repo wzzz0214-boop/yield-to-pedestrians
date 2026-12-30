@@ -1,7 +1,72 @@
 [
-  { "code": "B", "name": "育才街停車場", "address": "臺中市北區育才街周邊", "lat": 24.14890, "lng": 120.68500, "type": "汽機車", "carSpaces": null, "scooterSpaces": null, "rate": "依現場公告", "hours": "依現場公告", "proposalDistance": "直線約 120 m・步行約 2 分", "tdxId": null },
-  { "code": "A", "name": "中友百貨地下停車場", "address": "臺中市北區三民路三段（中友百貨）", "lat": 24.15230, "lng": 120.68460, "type": "汽機車", "carSpaces": null, "scooterSpaces": null, "rate": "依現場公告", "hours": "依百貨營業時間", "proposalDistance": "直線約 320 m・步行約 5 分", "tdxId": null },
-  { "code": "C", "name": "新興停車場", "address": "臺中市北區一中商圈南側", "lat": 24.14660, "lng": 120.68450, "type": "汽機車", "carSpaces": null, "scooterSpaces": null, "rate": "依現場公告", "hours": "依現場公告", "proposalDistance": "直線約 330 m・步行約 5 分", "tdxId": null },
-  { "code": "E", "name": "精武停車場", "address": "臺中市東區精武路周邊", "lat": 24.14590, "lng": 120.68530, "type": "汽機車", "carSpaces": null, "scooterSpaces": null, "rate": "依現場公告", "hours": "依現場公告", "proposalDistance": "直線約 430 m・步行約 6 分", "tdxId": null },
-  { "code": "D", "name": "臺中公園地下停車場", "address": "臺中市北區三民路（臺中公園旁）", "lat": 24.14450, "lng": 120.68400, "type": "汽機車", "carSpaces": null, "scooterSpaces": null, "rate": "依現場公告", "hours": "依現場公告", "proposalDistance": "直線約 560 m・步行約 8 分", "tdxId": null }
+  {
+    "code": "B",
+    "name": "育才街停車場",
+    "address": "臺中市北區育才街周邊",
+    "lat": 24.1489,
+    "lng": 120.685,
+    "type": "汽機車",
+    "carSpaces": null,
+    "scooterSpaces": null,
+    "rate": "依現場公告",
+    "hours": "依現場公告",
+    "proposalDistance": "直線約 120 m・步行約 2 分",
+    "tdxId": null
+  },
+  {
+    "code": "A",
+    "name": "中友百貨地下停車場",
+    "address": "臺中市北區三民路三段（中友百貨）",
+    "lat": 24.152387,
+    "lng": 120.68469,
+    "type": "汽機車",
+    "carSpaces": null,
+    "scooterSpaces": null,
+    "rate": "依現場公告",
+    "hours": "依百貨營業時間",
+    "proposalDistance": "直線約 320 m・步行約 5 分",
+    "tdxId": null
+  },
+  {
+    "code": "C",
+    "name": "新興停車場",
+    "address": "臺中市北區一中商圈南側",
+    "lat": 24.146657,
+    "lng": 120.684966,
+    "type": "汽機車",
+    "carSpaces": null,
+    "scooterSpaces": null,
+    "rate": "依現場公告",
+    "hours": "依現場公告",
+    "proposalDistance": "直線約 330 m・步行約 5 分",
+    "tdxId": null
+  },
+  {
+    "code": "E",
+    "name": "精武停車場",
+    "address": "臺中市東區精武路周邊",
+    "lat": 24.146021,
+    "lng": 120.686694,
+    "type": "汽機車",
+    "carSpaces": null,
+    "scooterSpaces": null,
+    "rate": "依現場公告",
+    "hours": "依現場公告",
+    "proposalDistance": "直線約 430 m・步行約 6 分",
+    "tdxId": null
+  },
+  {
+    "code": "D",
+    "name": "臺中公園地下停車場",
+    "address": "臺中市北區三民路（臺中公園旁）",
+    "lat": 24.144964,
+    "lng": 120.682717,
+    "type": "汽機車",
+    "carSpaces": null,
+    "scooterSpaces": null,
+    "rate": "依現場公告",
+    "hours": "依現場公告",
+    "proposalDistance": "直線約 560 m・步行約 8 分",
+    "tdxId": null
+  }
 ]

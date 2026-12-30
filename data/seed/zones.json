@@ -1,12 +1,1710 @@
 [
-  { "code": "Z-01", "name": "一中街 × 育才街口（路口 10 公尺內）", "type": "junction", "hotspot": "HS-1", "film": 1, "rule": "交岔路口 10 公尺內禁止臨時停車", "geom": { "kind": "circle", "center": [24.14950, 120.68400], "radius": 12 }, "tickets30d": 46, "ticketsYear": 512 },
-  { "code": "Z-02", "name": "育才街北側紅線", "type": "redline", "hotspot": "HS-1", "film": 1, "rule": "紅線：禁止臨時停車及停車", "geom": { "kind": "line", "coords": [[24.14958, 120.68412], [24.14972, 120.68470]], "buffer": 3.5 }, "tickets30d": 31, "ticketsYear": 348 },
-  { "code": "Z-03", "name": "一中街東側紅線", "type": "redline", "hotspot": "HS-1", "film": 1, "rule": "紅線：禁止臨時停車及停車", "geom": { "kind": "line", "coords": [[24.14962, 120.68396], [24.15010, 120.68376]], "buffer": 3.5 }, "tickets30d": 27, "ticketsYear": 301 },
-  { "code": "Z-04", "name": "一中街行人穿越道", "type": "crosswalk", "hotspot": "HS-1", "film": 1, "rule": "行人穿越道禁止臨時停車", "geom": { "kind": "line", "coords": [[24.14934, 120.68388], [24.14939, 120.68413]], "buffer": 3 }, "tickets30d": 19, "ticketsYear": 207 },
-  { "code": "Z-05", "name": "育才街消防栓", "type": "hydrant", "hotspot": "HS-1", "film": 1, "rule": "消防栓前 5 公尺內禁止停車", "geom": { "kind": "circle", "center": [24.14985, 120.68440], "radius": 5 }, "tickets30d": 8, "ticketsYear": 86 },
-  { "code": "Z-06", "name": "三民路三段標線型人行道", "type": "walkway", "hotspot": "HS-2", "film": 2, "rule": "人行道（含標線型人行道）禁止停車", "geom": { "kind": "line", "coords": [[24.15020, 120.68345], [24.15140, 120.68378]], "buffer": 2.5 }, "tickets30d": 58, "ticketsYear": 655 },
-  { "code": "Z-07", "name": "三民路三段公車站", "type": "busstop", "hotspot": "HS-2", "film": 2, "rule": "公車站 10 公尺內禁止臨時停車", "geom": { "kind": "circle", "center": [24.15112, 120.68356], "radius": 10 }, "tickets30d": 22, "ticketsYear": 240 },
-  { "code": "Z-08", "name": "太平路雙黃線（飲料店段）", "type": "yellow2", "hotspot": "HS-3", "film": 3, "rule": "雙黃線禁止臨時停車；不得並排停車", "geom": { "kind": "line", "coords": [[24.14790, 120.68195], [24.14890, 120.68248]], "buffer": 4 }, "tickets30d": 37, "ticketsYear": 419 },
-  { "code": "Z-09", "name": "太平路路口（10 公尺內）", "type": "junction", "hotspot": "HS-3", "film": 3, "rule": "交岔路口 10 公尺內禁止臨時停車", "geom": { "kind": "circle", "center": [24.14897, 120.68253], "radius": 12 }, "tickets30d": 24, "ticketsYear": 262 },
-  { "code": "Z-10", "name": "太平路消防栓", "type": "hydrant", "hotspot": "HS-3", "film": 3, "rule": "消防栓前 5 公尺內禁止停車", "geom": { "kind": "circle", "center": [24.14818, 120.68209], "radius": 5 }, "tickets30d": 6, "ticketsYear": 71 }
+  {
+    "code": "Z-01",
+    "name": "雙十路 × 育才街 路口（10 公尺內）",
+    "type": "junction",
+    "hotspot": "HS-1",
+    "film": 1,
+    "rule": "交岔路口 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.148857,
+        120.687186
+      ],
+      "radius": 12
+    },
+    "tickets30d": 17,
+    "ticketsYear": 196
+  },
+  {
+    "code": "Z-02",
+    "name": "一中街 × 育才街 路口（10 公尺內）",
+    "type": "junction",
+    "hotspot": "HS-1",
+    "film": 1,
+    "rule": "交岔路口 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.14954,
+        120.685141
+      ],
+      "radius": 12
+    },
+    "tickets30d": 46,
+    "ticketsYear": 542
+  },
+  {
+    "code": "Z-03",
+    "name": "育才街 × 三民路三段 路口（10 公尺內）",
+    "type": "junction",
+    "hotspot": "HS-2",
+    "film": 2,
+    "rule": "交岔路口 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.149875,
+        120.684154
+      ],
+      "radius": 12
+    },
+    "tickets30d": 26,
+    "ticketsYear": 299
+  },
+  {
+    "code": "Z-04",
+    "name": "育才北路 × 三民路三段 路口（10 公尺內）",
+    "type": "junction",
+    "hotspot": "HS-2",
+    "film": 2,
+    "rule": "交岔路口 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.152816,
+        120.685383
+      ],
+      "radius": 12
+    },
+    "tickets30d": 21,
+    "ticketsYear": 240
+  },
+  {
+    "code": "Z-05",
+    "name": "一中街 × 育才北路 路口（10 公尺內）",
+    "type": "junction",
+    "hotspot": "HS-2",
+    "film": 2,
+    "rule": "交岔路口 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.152455,
+        120.686353
+      ],
+      "radius": 12
+    },
+    "tickets30d": 26,
+    "ticketsYear": 311
+  },
+  {
+    "code": "Z-06",
+    "name": "雙十路 × 育才北路 路口（10 公尺內）",
+    "type": "junction",
+    "hotspot": "HS-2",
+    "film": 2,
+    "rule": "交岔路口 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.151739,
+        120.688426
+      ],
+      "radius": 12
+    },
+    "tickets30d": 16,
+    "ticketsYear": 184
+  },
+  {
+    "code": "Z-07",
+    "name": "三民路三段 × 錦平街 路口（10 公尺內）",
+    "type": "junction",
+    "hotspot": "HS-2",
+    "film": 2,
+    "rule": "交岔路口 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.151532,
+        120.684784
+      ],
+      "radius": 12
+    },
+    "tickets30d": 28,
+    "ticketsYear": 297
+  },
+  {
+    "code": "Z-08",
+    "name": "三民路三段 × 太平路 路口（10 公尺內）",
+    "type": "junction",
+    "hotspot": "HS-3",
+    "film": 3,
+    "rule": "交岔路口 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.148292,
+        120.68349
+      ],
+      "radius": 12
+    },
+    "tickets30d": 32,
+    "ticketsYear": 339
+  },
+  {
+    "code": "Z-09",
+    "name": "三民路三段 × 精武路 路口（10 公尺內）",
+    "type": "junction",
+    "hotspot": "HS-3",
+    "film": 3,
+    "rule": "交岔路口 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.145967,
+        120.682506
+      ],
+      "radius": 12
+    },
+    "tickets30d": 17,
+    "ticketsYear": 202
+  },
+  {
+    "code": "Z-10",
+    "name": "雙十路 × 太平路 路口（10 公尺內）",
+    "type": "junction",
+    "hotspot": "HS-3",
+    "film": 3,
+    "rule": "交岔路口 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.147216,
+        120.68645
+      ],
+      "radius": 12
+    },
+    "tickets30d": 27,
+    "ticketsYear": 306
+  },
+  {
+    "code": "Z-11",
+    "name": "一中街 × 太平路 路口（10 公尺內）",
+    "type": "junction",
+    "hotspot": "HS-3",
+    "film": 3,
+    "rule": "交岔路口 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.147937,
+        120.68447
+      ],
+      "radius": 12
+    },
+    "tickets30d": 25,
+    "ticketsYear": 297
+  },
+  {
+    "code": "Z-12",
+    "name": "一中街 × 精武路 路口（10 公尺內）",
+    "type": "junction",
+    "hotspot": "HS-3",
+    "film": 3,
+    "rule": "交岔路口 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.146274,
+        120.683851
+      ],
+      "radius": 12
+    },
+    "tickets30d": 27,
+    "ticketsYear": 308
+  },
+  {
+    "code": "Z-13",
+    "name": "雙十路 × 精武路 路口（10 公尺內）",
+    "type": "junction",
+    "hotspot": "HS-3",
+    "film": 3,
+    "rule": "交岔路口 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.146209,
+        120.686124
+      ],
+      "radius": 12
+    },
+    "tickets30d": 26,
+    "ticketsYear": 296
+  },
+  {
+    "code": "Z-14",
+    "name": "雙十路 × 育才南街 路口（10 公尺內）",
+    "type": "junction",
+    "hotspot": "HS-1",
+    "film": 1,
+    "rule": "交岔路口 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.147887,
+        120.686767
+      ],
+      "radius": 12
+    },
+    "tickets30d": 32,
+    "ticketsYear": 357
+  },
+  {
+    "code": "Z-15",
+    "name": "一中街 × 育才南街 路口（10 公尺內）",
+    "type": "junction",
+    "hotspot": "HS-3",
+    "film": 3,
+    "rule": "交岔路口 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.148621,
+        120.684756
+      ],
+      "radius": 12
+    },
+    "tickets30d": 29,
+    "ticketsYear": 309
+  },
+  {
+    "code": "Z-16",
+    "name": "一中街紅線（太平路—育才街）",
+    "type": "redline",
+    "hotspot": "HS-1",
+    "film": 1,
+    "rule": "紅線：禁止臨時停車及停車",
+    "geom": {
+      "kind": "line",
+      "coords": [
+        [
+          24.147937,
+          120.68447
+        ],
+        [
+          24.148332,
+          120.684629
+        ],
+        [
+          24.148621,
+          120.684756
+        ],
+        [
+          24.148719,
+          120.684797
+        ],
+        [
+          24.149133,
+          120.68497
+        ],
+        [
+          24.149496,
+          120.685122
+        ],
+        [
+          24.14954,
+          120.685141
+        ]
+      ],
+      "buffer": 4.5
+    },
+    "tickets30d": 26,
+    "ticketsYear": 290
+  },
+  {
+    "code": "Z-17",
+    "name": "一中街紅線（育才街—育才北路）",
+    "type": "redline",
+    "hotspot": "HS-2",
+    "film": 2,
+    "rule": "紅線：禁止臨時停車及停車",
+    "geom": {
+      "kind": "line",
+      "coords": [
+        [
+          24.14954,
+          120.685141
+        ],
+        [
+          24.149615,
+          120.685172
+        ],
+        [
+          24.150529,
+          120.685554
+        ],
+        [
+          24.15098,
+          120.685743
+        ],
+        [
+          24.151215,
+          120.685841
+        ],
+        [
+          24.151674,
+          120.686033
+        ],
+        [
+          24.152455,
+          120.686353
+        ]
+      ],
+      "buffer": 4.5
+    },
+    "tickets30d": 15,
+    "ticketsYear": 176
+  },
+  {
+    "code": "Z-18",
+    "name": "一中街紅線（精武路—太平路）",
+    "type": "redline",
+    "hotspot": "HS-3",
+    "film": 3,
+    "rule": "紅線：禁止臨時停車及停車",
+    "geom": {
+      "kind": "line",
+      "coords": [
+        [
+          24.146325,
+          120.683835
+        ],
+        [
+          24.14642,
+          120.683835
+        ],
+        [
+          24.146668,
+          120.683939
+        ],
+        [
+          24.146805,
+          120.683996
+        ],
+        [
+          24.147148,
+          120.68414
+        ],
+        [
+          24.147399,
+          120.684245
+        ],
+        [
+          24.147616,
+          120.684336
+        ],
+        [
+          24.147707,
+          120.684374
+        ],
+        [
+          24.147937,
+          120.68447
+        ]
+      ],
+      "buffer": 4.5
+    },
+    "tickets30d": 26,
+    "ticketsYear": 280
+  },
+  {
+    "code": "Z-19",
+    "name": "育才街紅線（三民路—一中街）",
+    "type": "redline",
+    "hotspot": "HS-1",
+    "film": 1,
+    "rule": "紅線：禁止臨時停車及停車",
+    "geom": {
+      "kind": "line",
+      "coords": [
+        [
+          24.14954,
+          120.685141
+        ],
+        [
+          24.14956,
+          120.685083
+        ],
+        [
+          24.149622,
+          120.684903
+        ],
+        [
+          24.149729,
+          120.684516
+        ],
+        [
+          24.149802,
+          120.68435
+        ],
+        [
+          24.149856,
+          120.684207
+        ],
+        [
+          24.149893,
+          120.684101
+        ]
+      ],
+      "buffer": 4
+    },
+    "tickets30d": 20,
+    "ticketsYear": 219
+  },
+  {
+    "code": "Z-20",
+    "name": "育才街紅線（一中街—雙十路）",
+    "type": "redline",
+    "hotspot": "HS-1",
+    "film": 1,
+    "rule": "紅線：禁止臨時停車及停車",
+    "geom": {
+      "kind": "line",
+      "coords": [
+        [
+          24.148872,
+          120.687143
+        ],
+        [
+          24.149223,
+          120.686093
+        ],
+        [
+          24.149518,
+          120.685209
+        ],
+        [
+          24.14954,
+          120.685141
+        ]
+      ],
+      "buffer": 4
+    },
+    "tickets30d": 17,
+    "ticketsYear": 185
+  },
+  {
+    "code": "Z-21",
+    "name": "三民路三段標線型人行道（太平路—育才北路）",
+    "type": "walkway",
+    "hotspot": "HS-2",
+    "film": 2,
+    "rule": "人行道（含標線型人行道）禁止停車",
+    "geom": {
+      "kind": "line",
+      "coords": [
+        [
+          24.148273,
+          120.683541
+        ],
+        [
+          24.148822,
+          120.683772
+        ],
+        [
+          24.149025,
+          120.683857
+        ],
+        [
+          24.149287,
+          120.683966
+        ],
+        [
+          24.149464,
+          120.684041
+        ],
+        [
+          24.14964,
+          120.684116
+        ],
+        [
+          24.149804,
+          120.684188
+        ],
+        [
+          24.149856,
+          120.684207
+        ],
+        [
+          24.150001,
+          120.68427
+        ],
+        [
+          24.150174,
+          120.684337
+        ],
+        [
+          24.150421,
+          120.684442
+        ],
+        [
+          24.150723,
+          120.684569
+        ],
+        [
+          24.151551,
+          120.68492
+        ],
+        [
+          24.151986,
+          120.685099
+        ],
+        [
+          24.152457,
+          120.685296
+        ],
+        [
+          24.152699,
+          120.685398
+        ],
+        [
+          24.152799,
+          120.68544
+        ]
+      ],
+      "buffer": 4
+    },
+    "tickets30d": 58,
+    "ticketsYear": 647
+  },
+  {
+    "code": "Z-22",
+    "name": "太平路雙黃線（三民路—一中街，飲料店段）",
+    "type": "yellow2",
+    "hotspot": "HS-3",
+    "film": 3,
+    "rule": "雙黃線：禁止臨時停車；不得並排停車",
+    "geom": {
+      "kind": "line",
+      "coords": [
+        [
+          24.147937,
+          120.68447
+        ],
+        [
+          24.148055,
+          120.684145
+        ],
+        [
+          24.148158,
+          120.683858
+        ],
+        [
+          24.148273,
+          120.683541
+        ],
+        [
+          24.14831,
+          120.683439
+        ]
+      ],
+      "buffer": 4.5
+    },
+    "tickets30d": 37,
+    "ticketsYear": 422
+  },
+  {
+    "code": "Z-23",
+    "name": "太平路雙黃線（一中街—雙十路）",
+    "type": "yellow2",
+    "hotspot": "HS-3",
+    "film": 3,
+    "rule": "雙黃線：禁止臨時停車；不得並排停車",
+    "geom": {
+      "kind": "line",
+      "coords": [
+        [
+          24.147199,
+          120.686496
+        ],
+        [
+          24.147233,
+          120.686403
+        ],
+        [
+          24.147575,
+          120.685472
+        ],
+        [
+          24.147586,
+          120.68544
+        ],
+        [
+          24.147664,
+          120.685227
+        ],
+        [
+          24.147937,
+          120.68447
+        ]
+      ],
+      "buffer": 4.5
+    },
+    "tickets30d": 24,
+    "ticketsYear": 284
+  },
+  {
+    "code": "Z-24",
+    "name": "三民路三段行人穿越道",
+    "type": "crosswalk",
+    "hotspot": "HS-2",
+    "film": 2,
+    "rule": "行人穿越道 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.152936,
+        120.685372
+      ],
+      "radius": 10
+    },
+    "tickets30d": 17,
+    "ticketsYear": 199
+  },
+  {
+    "code": "Z-25",
+    "name": "育才北路行人穿越道",
+    "type": "crosswalk",
+    "hotspot": "HS-2",
+    "film": 2,
+    "rule": "行人穿越道 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.152864,
+        120.685243
+      ],
+      "radius": 10
+    },
+    "tickets30d": 7,
+    "ticketsYear": 74
+  },
+  {
+    "code": "Z-26",
+    "name": "育才北路行人穿越道 2",
+    "type": "crosswalk",
+    "hotspot": "HS-2",
+    "film": 2,
+    "rule": "行人穿越道 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.152754,
+        120.685563
+      ],
+      "radius": 10
+    },
+    "tickets30d": 12,
+    "ticketsYear": 131
+  },
+  {
+    "code": "Z-27",
+    "name": "三民路三段行人穿越道 2",
+    "type": "crosswalk",
+    "hotspot": "HS-2",
+    "film": 2,
+    "rule": "行人穿越道 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.152739,
+        120.685288
+      ],
+      "radius": 10
+    },
+    "tickets30d": 16,
+    "ticketsYear": 174
+  },
+  {
+    "code": "Z-28",
+    "name": "三民路三段行人穿越道 3",
+    "type": "crosswalk",
+    "hotspot": "HS-2",
+    "film": 2,
+    "rule": "行人穿越道 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.152699,
+        120.685398
+      ],
+      "radius": 10
+    },
+    "tickets30d": 13,
+    "ticketsYear": 143
+  },
+  {
+    "code": "Z-29",
+    "name": "錦平街行人穿越道",
+    "type": "crosswalk",
+    "hotspot": "HS-2",
+    "film": 2,
+    "rule": "行人穿越道 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.151552,
+        120.684731
+      ],
+      "radius": 10
+    },
+    "tickets30d": 10,
+    "ticketsYear": 107
+  },
+  {
+    "code": "Z-30",
+    "name": "三民路三段行人穿越道 4",
+    "type": "crosswalk",
+    "hotspot": "HS-2",
+    "film": 2,
+    "rule": "行人穿越道 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.150036,
+        120.684163
+      ],
+      "radius": 10
+    },
+    "tickets30d": 10,
+    "ticketsYear": 118
+  },
+  {
+    "code": "Z-31",
+    "name": "三民路三段行人穿越道 5",
+    "type": "crosswalk",
+    "hotspot": "HS-2",
+    "film": 2,
+    "rule": "行人穿越道 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.149836,
+        120.68408
+      ],
+      "radius": 10
+    },
+    "tickets30d": 7,
+    "ticketsYear": 78
+  },
+  {
+    "code": "Z-32",
+    "name": "育才街行人穿越道",
+    "type": "crosswalk",
+    "hotspot": "HS-1",
+    "film": 1,
+    "rule": "行人穿越道 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.149802,
+        120.68435
+      ],
+      "radius": 10
+    },
+    "tickets30d": 7,
+    "ticketsYear": 75
+  },
+  {
+    "code": "Z-33",
+    "name": "一中街行人穿越道",
+    "type": "crosswalk",
+    "hotspot": "HS-1",
+    "film": 1,
+    "rule": "行人穿越道 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.149615,
+        120.685172
+      ],
+      "radius": 10
+    },
+    "tickets30d": 6,
+    "ticketsYear": 71
+  },
+  {
+    "code": "Z-34",
+    "name": "一中街行人穿越道 2",
+    "type": "crosswalk",
+    "hotspot": "HS-1",
+    "film": 1,
+    "rule": "行人穿越道 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.149496,
+        120.685122
+      ],
+      "radius": 10
+    },
+    "tickets30d": 6,
+    "ticketsYear": 71
+  },
+  {
+    "code": "Z-35",
+    "name": "精武路行人穿越道",
+    "type": "crosswalk",
+    "hotspot": "HS-3",
+    "film": 3,
+    "rule": "行人穿越道 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.145988,
+        120.682674
+      ],
+      "radius": 10
+    },
+    "tickets30d": 11,
+    "ticketsYear": 129
+  },
+  {
+    "code": "Z-36",
+    "name": "精武路行人穿越道 2",
+    "type": "crosswalk",
+    "hotspot": "HS-3",
+    "film": 3,
+    "rule": "行人穿越道 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.145847,
+        120.682596
+      ],
+      "radius": 10
+    },
+    "tickets30d": 7,
+    "ticketsYear": 78
+  },
+  {
+    "code": "Z-37",
+    "name": "三民路三段行人穿越道 6",
+    "type": "crosswalk",
+    "hotspot": "HS-3",
+    "film": 3,
+    "rule": "行人穿越道 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.145771,
+        120.682343
+      ],
+      "radius": 10
+    },
+    "tickets30d": 16,
+    "ticketsYear": 175
+  },
+  {
+    "code": "Z-38",
+    "name": "三民路三段公車站",
+    "type": "busstop",
+    "hotspot": "HS-2",
+    "film": 2,
+    "rule": "公車招呼站 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.152442,
+        120.685371
+      ],
+      "radius": 10
+    },
+    "tickets30d": 10,
+    "ticketsYear": 116
+  },
+  {
+    "code": "Z-39",
+    "name": "三民路三段公車站 2",
+    "type": "busstop",
+    "hotspot": "HS-2",
+    "film": 2,
+    "rule": "公車招呼站 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.151785,
+        120.684838
+      ],
+      "radius": 10
+    },
+    "tickets30d": 10,
+    "ticketsYear": 111
+  },
+  {
+    "code": "Z-40",
+    "name": "三民路三段公車站 3",
+    "type": "busstop",
+    "hotspot": "HS-1",
+    "film": 1,
+    "rule": "公車招呼站 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.14963,
+        120.684168
+      ],
+      "radius": 10
+    },
+    "tickets30d": 13,
+    "ticketsYear": 146
+  },
+  {
+    "code": "Z-41",
+    "name": "雙十路公車站",
+    "type": "busstop",
+    "hotspot": "HS-1",
+    "film": 1,
+    "rule": "公車招呼站 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.149444,
+        120.687267
+      ],
+      "radius": 10
+    },
+    "tickets30d": 15,
+    "ticketsYear": 170
+  },
+  {
+    "code": "Z-42",
+    "name": "三民路三段公車站 4",
+    "type": "busstop",
+    "hotspot": "HS-1",
+    "film": 1,
+    "rule": "公車招呼站 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.149441,
+        120.683856
+      ],
+      "radius": 10
+    },
+    "tickets30d": 17,
+    "ticketsYear": 202
+  },
+  {
+    "code": "Z-43",
+    "name": "雙十路公車站 2",
+    "type": "busstop",
+    "hotspot": "HS-1",
+    "film": 1,
+    "rule": "公車招呼站 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.149374,
+        120.687526
+      ],
+      "radius": 10
+    },
+    "tickets30d": 18,
+    "ticketsYear": 207
+  },
+  {
+    "code": "Z-44",
+    "name": "三民路三段公車站 5",
+    "type": "busstop",
+    "hotspot": "HS-1",
+    "film": 1,
+    "rule": "公車招呼站 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.149278,
+        120.684046
+      ],
+      "radius": 10
+    },
+    "tickets30d": 20,
+    "ticketsYear": 215
+  },
+  {
+    "code": "Z-45",
+    "name": "三民路三段公車站 6",
+    "type": "busstop",
+    "hotspot": "HS-3",
+    "film": 3,
+    "rule": "公車招呼站 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.14881,
+        120.683825
+      ],
+      "radius": 10
+    },
+    "tickets30d": 10,
+    "ticketsYear": 110
+  },
+  {
+    "code": "Z-46",
+    "name": "育才南街公車站",
+    "type": "busstop",
+    "hotspot": "HS-1",
+    "film": 1,
+    "rule": "公車招呼站 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.147553,
+        120.686756
+      ],
+      "radius": 10
+    },
+    "tickets30d": 8,
+    "ticketsYear": 87
+  },
+  {
+    "code": "Z-47",
+    "name": "雙十路公車站 3",
+    "type": "busstop",
+    "hotspot": "HS-3",
+    "film": 3,
+    "rule": "公車招呼站 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.14687,
+        120.686172
+      ],
+      "radius": 10
+    },
+    "tickets30d": 21,
+    "ticketsYear": 249
+  },
+  {
+    "code": "Z-48",
+    "name": "精武路公車站",
+    "type": "busstop",
+    "hotspot": "HS-3",
+    "film": 3,
+    "rule": "公車招呼站 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.146393,
+        120.684563
+      ],
+      "radius": 10
+    },
+    "tickets30d": 11,
+    "ticketsYear": 117
+  },
+  {
+    "code": "Z-49",
+    "name": "精武路公車站 2",
+    "type": "busstop",
+    "hotspot": "HS-3",
+    "film": 3,
+    "rule": "公車招呼站 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.146173,
+        120.684564
+      ],
+      "radius": 10
+    },
+    "tickets30d": 14,
+    "ticketsYear": 152
+  },
+  {
+    "code": "Z-50",
+    "name": "三民路三段公車站 7",
+    "type": "busstop",
+    "hotspot": "HS-3",
+    "film": 3,
+    "rule": "公車招呼站 10 公尺內禁止臨時停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.145582,
+        120.682189
+      ],
+      "radius": 10
+    },
+    "tickets30d": 14,
+    "ticketsYear": 159
+  },
+  {
+    "code": "Z-51",
+    "name": "育才北路消防栓",
+    "type": "hydrant",
+    "hotspot": "HS-2",
+    "film": 2,
+    "rule": "消防栓前 5 公尺內禁止停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.152438,
+        120.686354
+      ],
+      "radius": 5
+    },
+    "tickets30d": 2,
+    "ticketsYear": 23
+  },
+  {
+    "code": "Z-52",
+    "name": "育才北路消防栓 2",
+    "type": "hydrant",
+    "hotspot": "HS-2",
+    "film": 2,
+    "rule": "消防栓前 5 公尺內禁止停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.152397,
+        120.686314
+      ],
+      "radius": 5
+    },
+    "tickets30d": 9,
+    "ticketsYear": 107
+  },
+  {
+    "code": "Z-53",
+    "name": "育才北路消防栓 3",
+    "type": "hydrant",
+    "hotspot": "HS-2",
+    "film": 2,
+    "rule": "消防栓前 5 公尺內禁止停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.152329,
+        120.686773
+      ],
+      "radius": 5
+    },
+    "tickets30d": 3,
+    "ticketsYear": 32
+  },
+  {
+    "code": "Z-54",
+    "name": "三民路三段消防栓",
+    "type": "hydrant",
+    "hotspot": "HS-2",
+    "film": 2,
+    "rule": "消防栓前 5 公尺內禁止停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.151937,
+        120.685115
+      ],
+      "radius": 5
+    },
+    "tickets30d": 3,
+    "ticketsYear": 35
+  },
+  {
+    "code": "Z-55",
+    "name": "錦平街消防栓",
+    "type": "hydrant",
+    "hotspot": "HS-2",
+    "film": 2,
+    "rule": "消防栓前 5 公尺內禁止停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.15158,
+        120.684766
+      ],
+      "radius": 5
+    },
+    "tickets30d": 5,
+    "ticketsYear": 54
+  },
+  {
+    "code": "Z-56",
+    "name": "三民路三段消防栓 2",
+    "type": "hydrant",
+    "hotspot": "HS-2",
+    "film": 2,
+    "rule": "消防栓前 5 公尺內禁止停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.150752,
+        120.684608
+      ],
+      "radius": 5
+    },
+    "tickets30d": 5,
+    "ticketsYear": 54
+  },
+  {
+    "code": "Z-57",
+    "name": "雙十路消防栓",
+    "type": "hydrant",
+    "hotspot": "HS-1",
+    "film": 1,
+    "rule": "消防栓前 5 公尺內禁止停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.149935,
+        120.687585
+      ],
+      "radius": 5
+    },
+    "tickets30d": 6,
+    "ticketsYear": 69
+  },
+  {
+    "code": "Z-58",
+    "name": "育才街消防栓",
+    "type": "hydrant",
+    "hotspot": "HS-2",
+    "film": 2,
+    "rule": "消防栓前 5 公尺內禁止停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.149921,
+        120.684096
+      ],
+      "radius": 5
+    },
+    "tickets30d": 7,
+    "ticketsYear": 74
+  },
+  {
+    "code": "Z-59",
+    "name": "一中街消防栓",
+    "type": "hydrant",
+    "hotspot": "HS-1",
+    "film": 1,
+    "rule": "消防栓前 5 公尺內禁止停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.149883,
+        120.685242
+      ],
+      "radius": 5
+    },
+    "tickets30d": 2,
+    "ticketsYear": 24
+  },
+  {
+    "code": "Z-60",
+    "name": "育才街消防栓 2",
+    "type": "hydrant",
+    "hotspot": "HS-2",
+    "film": 2,
+    "rule": "消防栓前 5 公尺內禁止停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.149831,
+        120.684198
+      ],
+      "radius": 5
+    },
+    "tickets30d": 7,
+    "ticketsYear": 76
+  },
+  {
+    "code": "Z-61",
+    "name": "育才街消防栓 3",
+    "type": "hydrant",
+    "hotspot": "HS-1",
+    "film": 1,
+    "rule": "消防栓前 5 公尺內禁止停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.149601,
+        120.684923
+      ],
+      "radius": 5
+    },
+    "tickets30d": 5,
+    "ticketsYear": 53
+  },
+  {
+    "code": "Z-62",
+    "name": "育才街消防栓 4",
+    "type": "hydrant",
+    "hotspot": "HS-1",
+    "film": 1,
+    "rule": "消防栓前 5 公尺內禁止停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.149177,
+        120.686013
+      ],
+      "radius": 5
+    },
+    "tickets30d": 3,
+    "ticketsYear": 34
+  },
+  {
+    "code": "Z-63",
+    "name": "三民路三段消防栓 3",
+    "type": "hydrant",
+    "hotspot": "HS-3",
+    "film": 3,
+    "rule": "消防栓前 5 公尺內禁止停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.148992,
+        120.684
+      ],
+      "radius": 5
+    },
+    "tickets30d": 7,
+    "ticketsYear": 78
+  },
+  {
+    "code": "Z-64",
+    "name": "育才街消防栓 5",
+    "type": "hydrant",
+    "hotspot": "HS-1",
+    "film": 1,
+    "rule": "消防栓前 5 公尺內禁止停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.148923,
+        120.687029
+      ],
+      "radius": 5
+    },
+    "tickets30d": 8,
+    "ticketsYear": 89
+  },
+  {
+    "code": "Z-65",
+    "name": "三民路三段消防栓 4",
+    "type": "hydrant",
+    "hotspot": "HS-3",
+    "film": 3,
+    "rule": "消防栓前 5 公尺內禁止停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.148687,
+        120.683744
+      ],
+      "radius": 5
+    },
+    "tickets30d": 8,
+    "ticketsYear": 91
+  },
+  {
+    "code": "Z-66",
+    "name": "三民路三段消防栓 5",
+    "type": "hydrant",
+    "hotspot": "HS-3",
+    "film": 3,
+    "rule": "消防栓前 5 公尺內禁止停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.148614,
+        120.683516
+      ],
+      "radius": 5
+    },
+    "tickets30d": 3,
+    "ticketsYear": 32
+  },
+  {
+    "code": "Z-67",
+    "name": "太平路消防栓",
+    "type": "hydrant",
+    "hotspot": "HS-3",
+    "film": 3,
+    "rule": "消防栓前 5 公尺內禁止停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.148272,
+        120.683508
+      ],
+      "radius": 5
+    },
+    "tickets30d": 7,
+    "ticketsYear": 76
+  },
+  {
+    "code": "Z-68",
+    "name": "太平路消防栓 2",
+    "type": "hydrant",
+    "hotspot": "HS-3",
+    "film": 3,
+    "rule": "消防栓前 5 公尺內禁止停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.148219,
+        120.683723
+      ],
+      "radius": 5
+    },
+    "tickets30d": 4,
+    "ticketsYear": 48
+  },
+  {
+    "code": "Z-69",
+    "name": "太平路消防栓 3",
+    "type": "hydrant",
+    "hotspot": "HS-3",
+    "film": 3,
+    "rule": "消防栓前 5 公尺內禁止停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.148042,
+        120.684454
+      ],
+      "radius": 5
+    },
+    "tickets30d": 2,
+    "ticketsYear": 23
+  },
+  {
+    "code": "Z-70",
+    "name": "太平路消防栓 4",
+    "type": "hydrant",
+    "hotspot": "HS-3",
+    "film": 3,
+    "rule": "消防栓前 5 公尺內禁止停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.148021,
+        120.68412
+      ],
+      "radius": 5
+    },
+    "tickets30d": 7,
+    "ticketsYear": 77
+  },
+  {
+    "code": "Z-71",
+    "name": "太平路消防栓 5",
+    "type": "hydrant",
+    "hotspot": "HS-3",
+    "film": 3,
+    "rule": "消防栓前 5 公尺內禁止停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.147982,
+        120.684391
+      ],
+      "radius": 5
+    },
+    "tickets30d": 6,
+    "ticketsYear": 65
+  },
+  {
+    "code": "Z-72",
+    "name": "一中街消防栓 2",
+    "type": "hydrant",
+    "hotspot": "HS-3",
+    "film": 3,
+    "rule": "消防栓前 5 公尺內禁止停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.147641,
+        120.68431
+      ],
+      "radius": 5
+    },
+    "tickets30d": 7,
+    "ticketsYear": 77
+  },
+  {
+    "code": "Z-73",
+    "name": "太平路消防栓 6",
+    "type": "hydrant",
+    "hotspot": "HS-3",
+    "film": 3,
+    "rule": "消防栓前 5 公尺內禁止停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.14763,
+        120.685399
+      ],
+      "radius": 5
+    },
+    "tickets30d": 4,
+    "ticketsYear": 46
+  },
+  {
+    "code": "Z-74",
+    "name": "三民路三段消防栓 6",
+    "type": "hydrant",
+    "hotspot": "HS-3",
+    "film": 3,
+    "rule": "消防栓前 5 公尺內禁止停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.147375,
+        120.683189
+      ],
+      "radius": 5
+    },
+    "tickets30d": 5,
+    "ticketsYear": 54
+  },
+  {
+    "code": "Z-75",
+    "name": "太平路消防栓 7",
+    "type": "hydrant",
+    "hotspot": "HS-3",
+    "film": 3,
+    "rule": "消防栓前 5 公尺內禁止停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.14726,
+        120.686484
+      ],
+      "radius": 5
+    },
+    "tickets30d": 2,
+    "ticketsYear": 22
+  },
+  {
+    "code": "Z-76",
+    "name": "三民路三段消防栓 7",
+    "type": "hydrant",
+    "hotspot": "HS-3",
+    "film": 3,
+    "rule": "消防栓前 5 公尺內禁止停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.147181,
+        120.682904
+      ],
+      "radius": 5
+    },
+    "tickets30d": 6,
+    "ticketsYear": 67
+  },
+  {
+    "code": "Z-77",
+    "name": "精武路消防栓",
+    "type": "hydrant",
+    "hotspot": "HS-3",
+    "film": 3,
+    "rule": "消防栓前 5 公尺內禁止停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.146384,
+        120.684637
+      ],
+      "radius": 5
+    },
+    "tickets30d": 4,
+    "ticketsYear": 48
+  },
+  {
+    "code": "Z-78",
+    "name": "精武路消防栓 2",
+    "type": "hydrant",
+    "hotspot": "HS-3",
+    "film": 3,
+    "rule": "消防栓前 5 公尺內禁止停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.14627,
+        120.686142
+      ],
+      "radius": 5
+    },
+    "tickets30d": 8,
+    "ticketsYear": 84
+  },
+  {
+    "code": "Z-79",
+    "name": "精武路消防栓 3",
+    "type": "hydrant",
+    "hotspot": "HS-3",
+    "film": 3,
+    "rule": "消防栓前 5 公尺內禁止停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.146267,
+        120.682547
+      ],
+      "radius": 5
+    },
+    "tickets30d": 3,
+    "ticketsYear": 33
+  },
+  {
+    "code": "Z-80",
+    "name": "精武路消防栓 4",
+    "type": "hydrant",
+    "hotspot": "HS-3",
+    "film": 3,
+    "rule": "消防栓前 5 公尺內禁止停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.146213,
+        120.682447
+      ],
+      "radius": 5
+    },
+    "tickets30d": 5,
+    "ticketsYear": 57
+  },
+  {
+    "code": "Z-81",
+    "name": "精武路消防栓 5",
+    "type": "hydrant",
+    "hotspot": "HS-3",
+    "film": 3,
+    "rule": "消防栓前 5 公尺內禁止停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.146122,
+        120.684868
+      ],
+      "radius": 5
+    },
+    "tickets30d": 7,
+    "ticketsYear": 83
+  },
+  {
+    "code": "Z-82",
+    "name": "精武路消防栓 6",
+    "type": "hydrant",
+    "hotspot": "HS-3",
+    "film": 3,
+    "rule": "消防栓前 5 公尺內禁止停車",
+    "geom": {
+      "kind": "circle",
+      "center": [
+        24.145971,
+        120.682652
+      ],
+      "radius": 5
+    },
+    "tickets30d": 9,
+    "ticketsYear": 107
+  }
 ]

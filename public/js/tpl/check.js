@@ -1,5 +1,5 @@
 // 由 scripts/build-templates.js 自動產生，請勿手動修改
-import { toDisplayString as _toDisplayString, createElementVNode as _createElementVNode, createTextVNode as _createTextVNode, normalizeClass as _normalizeClass, renderList as _renderList, Fragment as _Fragment, openBlock as _openBlock, createElementBlock as _createElementBlock, createCommentVNode as _createCommentVNode } from "vue"
+import { toDisplayString as _toDisplayString, createElementVNode as _createElementVNode, createTextVNode as _createTextVNode, normalizeClass as _normalizeClass, renderList as _renderList, Fragment as _Fragment, openBlock as _openBlock, createElementBlock as _createElementBlock, createCommentVNode as _createCommentVNode, createStaticVNode as _createStaticVNode } from "vue"
 
 const _hoisted_1 = {
   class: "modes",
@@ -145,7 +145,7 @@ export function render(_ctx, _cache) {
             _createElementVNode("div", _hoisted_5, [
               (_openBlock(true), _createElementBlock(_Fragment, null, _renderList(_ctx.scenarios, (s) => {
                 return (_openBlock(), _createElementBlock("button", {
-                  key: s.code,
+                  key: s.label,
                   class: "chip",
                   onClick: $event => (_ctx.jump(s))
                 }, _toDisplayString(s.label), 9 /* TEXT, PROPS */, _hoisted_6))
@@ -223,6 +223,7 @@ export function render(_ctx, _cache) {
         _cache[19] || (_cache[19] = _createElementVNode("p", { class: "hint hint--map" }, "滑鼠移到地圖上的紅色區域，看每一處的規定與罰單數。", -1 /* CACHED */))
       ])
     ], 2 /* CLASS */),
+    _cache[36] || (_cache[36] = _createStaticVNode("<div class=\"zlegend mono\" aria-label=\"禁停區圖例\"><span><i style=\"background:#D7263D;\"></i>紅線・路口・人行道</span><span><i style=\"background:#E8B30B;\"></i>雙黃線・公車站</span><span><i style=\"background:#F4F2EC;\"></i>斑馬線</span><span><i style=\"background:#FF7A45;\"></i>消防栓</span><small>位置：OpenStreetMap｜罰單數：示意</small></div>", 1)),
     (_ctx.warn)
       ? (_openBlock(), _createElementBlock("div", _hoisted_15, [
           _createElementVNode("div", _hoisted_16, [

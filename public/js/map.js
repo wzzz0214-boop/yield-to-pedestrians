@@ -5,7 +5,7 @@ import { FILMS } from './films.js';
 import { addBasemap } from './basemap.js';
 
 const L = window.L;
-const CENTER = [24.1495, 120.684]; // 一中街 × 育才街口（近似）
+const CENTER = [24.14954, 120.685141]; // 一中街 × 育才街口（OpenStreetMap 路口節點）
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const dist = (a, b) => { const R = 6371000; const t = (d) => (d * Math.PI) / 180; const h = Math.sin(t(b[0] - a[0]) / 2) ** 2 + Math.cos(t(a[0])) * Math.cos(t(b[0])) * Math.sin(t(b[1] - a[1]) / 2) ** 2; return Math.round(2 * R * Math.asin(Math.sqrt(h))); };
 
