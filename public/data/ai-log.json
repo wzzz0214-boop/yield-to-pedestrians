@@ -214,5 +214,17 @@
     "prompt": "老師覺得首頁宣言字太多，希望捲動時一句一句出現；地圖沒有顯示出來，請修正，其他頁面的地圖也一起處理；停車前檢查地圖的側欄字太多，希望滑鼠移到某個點才顯示內容。",
     "problem": "宣言原本是一整段逐字亮起，五句話擠在一起不好讀。所有地圖頁都只顯示「API KEY REQUIRED」浮水印：查證後發現 CARTO 從 2026 年 9 月起，免費底圖也必須帶 API 金鑰。改寫宣言時又遇到兩個問題：GSAP 的 snap 會依捲動速度推算目標，快速捲動會一次跳過好幾句，而且搭配 Lenis 平滑捲動時 snap 沒有作用；計數器掛在 ScrollTrigger 的 onUpdate 上，比 scrub 的動畫早更新，畫面已出現三句時還顯示 01。側欄的說明改成浮動提示後，提示框會被側欄的捲動區域裁掉。",
     "solving": "宣言拆成五句，用 GSAP ScrollTrigger 的 <code>pin</code> 把畫面固定，時間軸上每句是「短促蹦出（back.out）＋較長停留」，往下捲一次就出現一句，前面的句子變暗保留，最後整段一起亮起；移除 snap，計數器改用時間軸本身的 <code>onUpdate</code>，並以 Playwright 模擬滑鼠滾輪逐步驗證。底圖改用不需要金鑰的 OpenStreetMap 標準圖磚，抽成共用模組 <code>public/js/basemap.js</code> 給四個地圖頁使用，用 CSS <code>filter</code> 轉成深色以配合網站色調；依 OSM 圖磚使用規範標示出處並送出 Referer，CSP 的 img-src 改為只允許 OSM 圖磚網域。側欄只保留標題、模式切換、情境按鈕、狀態與罰單前三名，其餘說明收進「i」提示，滑鼠移上或手機點一下才顯示；滑到前三名時，地圖同步標亮該禁停區並打開說明。提示框改以側欄為定位容器並撐滿側欄寬度，解決被裁切的問題。"
+  },
+  {
+    "phase": "老師回饋",
+    "title": "改版後使用者看不到新畫面：Service Worker 與瀏覽器快取",
+    "tags": [
+      "Service Worker",
+      "HTTP 快取",
+      "CSS 堆疊情境"
+    ],
+    "prompt": "首頁的捲動動畫和 Park Check 的地圖還是沒有更新出來，而且左邊的側欄會蓋在最上層，擋住漢堡選單。",
+    "problem": "伺服器上已經是新版，但使用者的瀏覽器仍執行舊程式：網站的 Service Worker 對 CSS／JS 採「快取優先」，而且快取名稱固定、永不更新；伺服器又對網站檔案設定了 1 小時的瀏覽器快取。頁面 HTML 是新的、程式卻是舊的，所以首頁動畫找不到新結構、地圖仍載入需要金鑰的 CARTO。用 Playwright 模擬「先看過舊版、再部署新版」重現問題時，也發現就算 Service Worker 改成網路優先，fetch 仍會拿到瀏覽器 HTTP 快取裡的舊檔。側欄擋住選單則是 z-index 問題：漢堡選單是 70、頁首 80，側欄卻是 1050，Leaflet 自己的圖層也有 400–1000，全部在同一個堆疊情境裡比較。",
+    "solving": "Service Worker 改版號（ytp-v2，啟用時刪除舊快取）；只有 /vendor 函式庫維持快取優先，網站自己的 CSS、JS、圖片與頁面改為網路優先、離線才用快取，並以 <code>fetch(request, { cache: 'no-cache' })</code> 略過瀏覽器 HTTP 快取。伺服器對網站檔案改送 <code>Cache-Control: no-cache</code>，每次以 ETag 向伺服器確認（沒改就回 304）。註冊時加上 <code>updateViaCache: 'none'</code>，偵測到新版 Service Worker 接手（controllerchange）就自動重新整理一次。圖層方面，<code>.check</code> 與 <code>.leaflet-container</code> 加上 <code>isolation: isolate</code> 自成堆疊情境，內部再高的 z-index 都不會蓋過頁首與選單。以 Playwright 持久化瀏覽器設定檔重跑升級情境：舊訪客重新整理一次即換成新版，並用 <code>elementFromPoint</code> 確認選單位於最上層。"
   }
 ]

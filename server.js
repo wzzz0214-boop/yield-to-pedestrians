@@ -37,7 +37,8 @@ app.get(['/security/zap-report.html', '/security/zap-report-before.html'], (req,
   res.setHeader('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'; img-src data:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
   res.sendFile(path.join(__dirname, 'security', path.basename(req.path)));
 });
-app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'], maxAge: '1h' }));
+// 網站自己的檔案：每次向伺服器確認是否有新版（ETag，沒改就回 304），改版後使用者立刻拿到新程式
+app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'], setHeaders: (res) => res.setHeader('Cache-Control', 'no-cache') }));
 
 app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));
 app.use((req, res) => res.status(404).sendFile(path.join(__dirname, 'public', '404.html')));

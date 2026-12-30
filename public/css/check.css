@@ -1,6 +1,6 @@
 /* =========================== /check 停車前檢查地圖 =========================== */
 body[data-page="check"] { overflow: hidden; }
-.check { position: relative; height: 100vh; height: 100dvh; }
+.check { position: relative; height: 100vh; height: 100dvh; isolation: isolate; } /* 內部 z-index（側欄 1050、Leaflet 400–1000）不會蓋過頁首與漢堡選單 */
 .check__map { position: absolute; inset: 0; }
 .check__ui { position: absolute; inset: 0; pointer-events: none; }
 .check__ui > * { pointer-events: auto; }

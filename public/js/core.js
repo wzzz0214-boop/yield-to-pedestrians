@@ -327,7 +327,11 @@ export const intro = new Promise((r) => { introResolve = r; });
 // PWA：註冊 Service Worker（可加到主畫面）
 function registerSW() {
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+    // 已經有舊版 Service Worker 時，新版接手後自動重新整理一次，避免新頁面配到舊程式
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController && !reloaded) { reloaded = true; location.reload(); } });
+    window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then((r) => r.update()).catch(() => {}));
   }
 }
 
